@@ -175,3 +175,18 @@ report at `docs/verbatim-report.md`.
 - **Success criteria:** repo verified (exists, Go, not archived); card renders (dark mode intact,
   zero console errors); 52 existing tests preserved + new assertions green; build clean; pushed
   and live; QA evidence + check mark logged in docs/verbatim-goals.md.
+
+## Goal 9 — Print/PDF export QA of the shone resume (end-to-end, live)
+
+- [x] **Extracted from:** cycle-2 verbatim + continuation "set the goal and do not stop ... worth my
+  value" + reality after Goal 8: the cycle-1 print stylesheet was authored for 5 project cards;
+  the resume now renders 10 cards + new sections. A resume site's real-world value includes being
+  printed / exported to PDF for applications — that path must be verified, not assumed.
+- **Objective:** emulate print media on the live site (browser, Playwright emulatedMedia print /
+  page.pdf), assert the Goal-2 print CSS still holds: light ink-saving palette (no dark-mode
+  leak), non-essentials hidden, 10 project cards and sections not clipped/overlapping; capture
+  screenshots + a PDF as evidence; CSS-only fixes if a genuine defect appears (content
+  byte-identical).
+- **Success criteria:** print emulation PASS on the live site (evidence: screenshot + PDF saved),
+  or defect found -> fixed (CSS only) -> 54/54 tests green -> build clean -> pushed -> live print
+  re-verified; evidence + check mark logged in docs/verbatim-goals.md.
