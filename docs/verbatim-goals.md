@@ -197,7 +197,7 @@ report at `docs/verbatim-report.md`.
 
 ## Goal 10 — Live context-dependent resume: data pipeline from GitHub + MySQL activity, scheduled self-refresh
 
-- [ ] **Extracted from:** cycle-3 verbatim — "you just made some style change common you must think
+- [x] **Extracted from:** cycle-3 verbatim — "you just made some style change common you must think
   bigger install what ever skill helps you using npx skills and then make my resume the context is
   dependant on my github repo and my activities in mysql".
 - **Reality:** cycle 2 shipped verified content but it is STATIC — typed once in src/data/resume.ts.
@@ -218,3 +218,19 @@ report at `docs/verbatim-report.md`.
   data baked in; deploy.yml has a schedule trigger; pushed; scheduled Actions run succeeds; live
   site shows fetched context (project stars/updated + MySQL status + fetched-at line), verified
   via browser QA; check mark + report.
+
+## Goal 11 — Live "GitHub Activity" strip: surface the fetched repo list
+
+- [ ] **Extracted from:** cycle-3 verbatim ("make my resume the context is dependant on my github
+  repo ...") + extraction #1: the pipeline fetches 24 public repos each build, but the renderer
+  only shows badges on 3 cards — Reza's freshest, most-demonstrative activity (ui2api — TS,
+  updated today; goal-driven-parallel-agents — Python; telegram-client; teleframe; phrase) is
+  fetched and thrown away. A resume claiming GitHub context must show the context.
+- **Objective:** new GitHubActivity component fed from live.json.github, rendering the top ~6 repos
+  by updatedAt (name → linked htmlUrl, language chip, stars if > 0, "Updated <date>") with an
+  honest "GitHub Activity" heading + "More on GitHub" link to https://github.com/MeRezaRezaei;
+  wired into App.vue; null-safe (no invented text); existing content untouched.
+- **Success criteria:** strip renders live repos incl. current-activity repos, all links to real
+  public repos (each entry forced from api.github.com data — nothing fabricated); 77 existing
+  tests preserved + new component tests green; build clean; pushed + live; survives the daily
+  cron (data-driven, no dates hardcoded); browser QA; check mark logged.

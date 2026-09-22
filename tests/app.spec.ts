@@ -41,6 +41,7 @@ describe('App', () => {
       'about',
       'skills',
       'projects',
+      'github-activity',
       'research',
       'experience',
       'education',
@@ -52,6 +53,7 @@ describe('App', () => {
       'About Me',
       'Skills',
       'Projects & Initiatives',
+      'GitHub Activity',
       'Research and Publications',
       'Professional Experience',
       'Education & Certifications',
@@ -91,6 +93,16 @@ describe('App', () => {
     const wrapper = mount(App)
     expect(wrapper.find('header[role="banner"]').exists()).toBe(true)
     expect(wrapper.find('footer[role="contentinfo"]').exists()).toBe(true)
+  })
+
+  it('renders the GitHub Activity section when live data is present', () => {
+    const wrapper = mount(App)
+    const section = wrapper.get('section#github-activity')
+    expect(section.find('h2.section-title').text()).toBe('GitHub Activity')
+    const ui2api = section.findAll('a').find((a) => a.text() === 'ui2api')
+    expect(ui2api?.attributes('href')).toBe('https://github.com/MeRezaRezaei/ui2api')
+    expect(section.find('.gh-chip-language').text()).toBe('TypeScript')
+    expect(section.text()).toContain('More on GitHub')
   })
 
   it('shows the freshness line when live data is present', () => {

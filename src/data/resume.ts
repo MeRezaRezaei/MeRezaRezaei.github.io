@@ -417,4 +417,8 @@ export const live = {
   },
 }
 
+export function liveReposForStrip(count = 6): LiveGithubEntry[] {
+  return parsedLive.github?.slice(0, count) ?? []
+}
+
 export const liveJson: LiveData = parsedLive

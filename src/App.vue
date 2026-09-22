@@ -3,6 +3,7 @@ import SiteHeader from './components/SiteHeader.vue'
 import AboutSection from './components/AboutSection.vue'
 import SkillsSection from './components/SkillsSection.vue'
 import ProjectsSection from './components/ProjectsSection.vue'
+import GitHubActivity from './components/GitHubActivity.vue'
 import ResearchSection from './components/ResearchSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
 import EducationSection from './components/EducationSection.vue'
@@ -18,6 +19,7 @@ import SiteFooter from './components/SiteFooter.vue'
       <AboutSection />
       <SkillsSection />
       <ProjectsSection />
+      <GitHubActivity />
       <ResearchSection />
       <ExperienceSection />
       <EducationSection />
