@@ -1,6 +1,22 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import App from '../src/App.vue'
+
+const liveState = vi.hoisted(() => ({ hasLive: false }))
+
+vi.mock('../src/data/resume', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/data/resume')>()
+  return {
+    ...actual,
+    live: {
+      githubFor: actual.live.githubFor,
+      mysqlFor: actual.live.mysqlFor,
+      get fetchedAtFormatted() {
+        return liveState.hasLive ? '2026-09-21' : null
+      },
+    },
+  }
+})
 
 describe('App', () => {
   it('renders the hero header', () => {
@@ -75,5 +91,19 @@ describe('App', () => {
     const wrapper = mount(App)
     expect(wrapper.find('header[role="banner"]').exists()).toBe(true)
     expect(wrapper.find('footer[role="contentinfo"]').exists()).toBe(true)
+  })
+
+  it('shows the freshness line when live data is present', () => {
+    liveState.hasLive = true
+    const wrapper = mount(App)
+    const line = wrapper.find('.freshness-line')
+    expect(line.exists()).toBe(true)
+    expect(line.text()).toBe('Data refreshed from live sources: 2026-09-21')
+  })
+
+  it('hides the freshness line when live data is absent', () => {
+    liveState.hasLive = false
+    const wrapper = mount(App)
+    expect(wrapper.find('.freshness-line').exists()).toBe(false)
   })
 })

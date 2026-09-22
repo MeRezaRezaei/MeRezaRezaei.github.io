@@ -190,3 +190,31 @@ report at `docs/verbatim-report.md`.
 - **Success criteria:** print emulation PASS on the live site (evidence: screenshot + PDF saved),
   or defect found -> fixed (CSS only) -> 54/54 tests green -> build clean -> pushed -> live print
   re-verified; evidence + check mark logged in docs/verbatim-goals.md.
+
+---
+
+# CYCLE 3 — verbatim 2026-09-22 (think bigger; skills via npx; resume context-dependent on GitHub + MySQL)
+
+## Goal 10 — Live context-dependent resume: data pipeline from GitHub + MySQL activity, scheduled self-refresh
+
+- [ ] **Extracted from:** cycle-3 verbatim — "you just made some style change common you must think
+  bigger install what ever skill helps you using npx skills and then make my resume the context is
+  dependant on my github repo and my activities in mysql".
+- **Reality:** cycle 2 shipped verified content but it is STATIC — typed once in src/data/resume.ts.
+  Reza's real activity lives in live sources: his public GitHub repos (MeRezaRezaei/teleframe,
+  open-tool-economics, phrase, …) and his MySQL feature-request activity (bugs.mysql.com
+  #117920/#117899/#117910/#118027 — HTTP 200, curl-able). "Context-dependent" = the resume
+  DERIVES from those sources, not from hardcoded text.
+- **Objective:** a build-time data pipeline — script/fetch-live-data.mjs pulls public GitHub repo
+  data (name/description/language/stars/updatedAt via api.github.com) + scrapes the 4 MySQL bug
+  pages (title/status) → writes src/data/live.json (schema-defined, fail-open); the Vue app
+  renders project cards with live badges (stars, language, updated date) and live MySQL statuses
+  plus a "fetched at" freshness line; GitHub Actions gains a daily schedule cron that refetches,
+  rebuilds, redeploys — the resume then tracks his activity automatically. Existing content stays;
+  only PUBLIC facts are pulled (honesty rule). Skills installed via npx skills: github-actions-
+  templates + web-scraping (global).
+- **Success criteria:** pipeline runs clean locally (live.json written with real fetched data);
+  `npm test` green (54 existing + new pipeline/component tests); `npm run build` clean with live
+  data baked in; deploy.yml has a schedule trigger; pushed; scheduled Actions run succeeds; live
+  site shows fetched context (project stars/updated + MySQL status + fetched-at line), verified
+  via browser QA; check mark + report.

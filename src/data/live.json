@@ -1,0 +1,223 @@
+{
+  "fetchedAt": "2026-09-22T06:09:34.927Z",
+  "github": [
+    {
+      "name": "ui2api",
+      "description": "Turn any site you use into AI tools — analyze a website once, then generate a per-site MCP or ACP server so your AI agent can drive it by calling tools.",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-09-22T05:27:43.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/ui2api"
+    },
+    {
+      "name": "goal-driven-parallel-agents",
+      "description": "Goal-driven parallel subagent orchestration skill stack — master orchestrator + 15 supporting skills (parcadei, ruflo, jssblck, orchestkit, superpowers), MIT",
+      "language": "Python",
+      "stars": 0,
+      "updatedAt": "2026-09-21T14:10:56.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/goal-driven-parallel-agents"
+    },
+    {
+      "name": "teleframe",
+      "description": "Unified Telegram engine & framework — MTProto 2.0 + Bot API in one package (Core, Bot, Laravel, Schema)",
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2026-09-21T13:13:05.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/teleframe"
+    },
+    {
+      "name": "ui2api-registry",
+      "description": "Community site-as-API packages for UI2API (authorized use only)",
+      "language": "TypeScript",
+      "stars": 0,
+      "updatedAt": "2026-09-21T11:23:56.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/ui2api-registry"
+    },
+    {
+      "name": "telegram-client",
+      "description": "Telegram client for Laravel — updates to Postgres truth, Redis hot-reload bus, daemon, backfill, encrypted channel backups (built on teleproto)",
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2026-09-07T17:56:53.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/telegram-client"
+    },
+    {
+      "name": "phrase",
+      "description": "A proof-first programming language — it runs only what it can prove.",
+      "language": "Go",
+      "stars": 0,
+      "updatedAt": "2026-09-06T17:58:29.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/phrase"
+    },
+    {
+      "name": "open-tool-economics",
+      "description": "Separate tools from performance: open tools for everyone, performance as the money gate. Ends monopoly, sustains open projects.",
+      "language": "TeX",
+      "stars": 0,
+      "updatedAt": "2026-09-02T17:34:02.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/open-tool-economics"
+    },
+    {
+      "name": "internet-delivery-network",
+      "description": null,
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2026-05-31T04:05:59.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/internet-delivery-network"
+    },
+    {
+      "name": "VPNUserManager",
+      "description": null,
+      "language": null,
+      "stars": 1,
+      "updatedAt": "2026-03-22T01:52:10.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/VPNUserManager"
+    },
+    {
+      "name": "Mermaid-Cheat-Sheet",
+      "description": "I am trying to make a cheat sheet to let us learn by DOING.",
+      "language": "Mermaid",
+      "stars": 0,
+      "updatedAt": "2026-01-05T08:57:15.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/Mermaid-Cheat-Sheet"
+    },
+    {
+      "name": "docker-xray-warp-gateway",
+      "description": null,
+      "language": "Shell",
+      "stars": 0,
+      "updatedAt": "2025-12-07T09:54:45.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/docker-xray-warp-gateway"
+    },
+    {
+      "name": "blog",
+      "description": null,
+      "language": "HTML",
+      "stars": 0,
+      "updatedAt": "2025-04-19T08:43:03.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/blog"
+    },
+    {
+      "name": "install-scripts",
+      "description": null,
+      "language": "Shell",
+      "stars": 0,
+      "updatedAt": "2025-03-19T09:42:22.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/install-scripts"
+    },
+    {
+      "name": "learnWordpressTheme",
+      "description": null,
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2023-02-12T03:10:32.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/learnWordpressTheme"
+    },
+    {
+      "name": "VPNUserManagerr",
+      "description": null,
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2022-12-21T15:00:20.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/VPNUserManagerr"
+    },
+    {
+      "name": "Instagram",
+      "description": null,
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2022-09-18T12:53:14.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/Instagram"
+    },
+    {
+      "name": "openvpnPHP",
+      "description": "php library for managing openvpn connections",
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2022-06-01T12:26:57.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/openvpnPHP"
+    },
+    {
+      "name": "josi",
+      "description": null,
+      "language": null,
+      "stars": 0,
+      "updatedAt": "2022-02-14T16:17:22.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/josi"
+    },
+    {
+      "name": "divar",
+      "description": null,
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2021-08-03T05:30:35.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/divar"
+    },
+    {
+      "name": "Practice_PHP",
+      "description": "some programing practices writen in php ",
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2021-07-27T05:12:14.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/Practice_PHP"
+    },
+    {
+      "name": "Learning_API_Accounting",
+      "description": null,
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2021-07-12T13:20:07.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/Learning_API_Accounting"
+    },
+    {
+      "name": "ShareYourLinkBody",
+      "description": "Telegram share link bot using madeline ",
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2021-04-08T11:46:26.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/ShareYourLinkBody"
+    },
+    {
+      "name": "SimpleBank",
+      "description": "Creating Simple bank operating for learning the process",
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2021-01-23T19:23:10.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/SimpleBank"
+    },
+    {
+      "name": "RealEstateAdvisor",
+      "description": "this project is an automatic system that makes the process of real estate consulting online and reliable for the customer to see and chose the best for them",
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2021-01-23T19:03:40.000Z",
+      "htmlUrl": "https://github.com/MeRezaRezaei/RealEstateAdvisor"
+    }
+  ],
+  "mysql": [
+    {
+      "id": 117899,
+      "title": "Feature Request: Type-Hinted Dynamic Columns for Flexible Data Storage",
+      "status": "Verified",
+      "lastModified": "8 Apr 2025 6:43"
+    },
+    {
+      "id": 117910,
+      "title": "InnoDB v2: Hardware-Accelerated Relational Data via Symbolic Links (Extending Dynamic Data Types)",
+      "status": "Verified",
+      "lastModified": "8 Apr 2025 14:56"
+    },
+    {
+      "id": 117920,
+      "title": "Addressing Developer Pain & Future AI Needs: Integrated Data Management & Storage",
+      "status": "Verified",
+      "lastModified": "9 Apr 2025 13:03"
+    },
+    {
+      "id": 118027,
+      "title": "Transform MySQL into a Structure-Aware, Flexible, AI-Compatible Engine with Infinite Grouping, Symbolic Linking, and Loc",
+      "status": "Verified",
+      "lastModified": "22 Apr 2025 11:37"
+    }
+  ]
+}

@@ -40,3 +40,13 @@ about me in knowledge mem"]
 [reading: the cycle must RUN, not stop at Goal 5; deliverables must carry
 real value for Reza — verified substance, working end to end]
 
+
+## User's directive (2026-09-22) — Cycle 3
+
+> you just made some style change common you must think bigger install what
+> ever skill helps you using npx skills and then make my resume the context
+> is dependant on my github repo and my activities in mysql
+
+[reading: cycle-2 output is judged "common style change"; think bigger. Install whatever
+skills help, using `npx skills`. Make the resume CONTEXT-DEPENDENT — derived from Reza's
+GitHub repo(s) and his MySQL activities (bugs.mysql.com feature requests), not static content.]

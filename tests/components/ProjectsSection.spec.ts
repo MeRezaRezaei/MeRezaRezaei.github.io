@@ -1,6 +1,23 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ProjectsSection from '../../src/components/ProjectsSection.vue'
+import type { LiveGithubEntry } from '../../src/data/resume'
+
+const githubLive = vi.hoisted(() => new Map<string, LiveGithubEntry>())
+
+vi.mock('../../src/data/resume', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../src/data/resume')>()
+  return {
+    ...actual,
+    live: {
+      githubFor: (name: string) => githubLive.get(name) ?? undefined,
+      mysqlFor: actual.live.mysqlFor,
+      get fetchedAtFormatted() {
+        return actual.live.fetchedAtFormatted
+      },
+    },
+  }
+})
 
 describe('ProjectsSection', () => {
   const wrapper = mount(ProjectsSection)
@@ -85,5 +102,54 @@ describe('ProjectsSection', () => {
   it('renders the OBJECT table type highlight and its bug id', () => {
     expect(wrapper.text()).toContain('OBJECT Table Type for AI-Centric Symbolic Databases')
     expect(wrapper.html()).toContain('117920')
+  })
+
+  it('renders live language, stars and updated badges for a repo with live data', () => {
+    githubLive.set('teleframe', {
+      name: 'teleframe',
+      description: null,
+      language: 'PHP',
+      stars: 12,
+      updatedAt: '2026-09-21T12:00:00Z',
+      htmlUrl: 'https://github.com/MeRezaRezaei/teleframe',
+    })
+    const wrapper = mount(ProjectsSection)
+    const card = wrapper
+      .findAll('article.card')
+      .find((c) => c.find('h3.card-title').text().includes('teleframe'))
+    expect(card).toBeDefined()
+    expect(card!.find('.live-badge-language').text()).toBe('PHP')
+    expect(card!.find('.live-badge-stars').text()).toBe('12 ★')
+    expect(card!.find('.live-badge-updated').text()).toMatch(/^Updated \d{4}-\d{2}-\d{2}$/)
+  })
+
+  it('omits stars and updated chips when a repo has no stars or update date', () => {
+    githubLive.set('phrase', {
+      name: 'phrase',
+      description: null,
+      language: 'Go',
+      stars: 0,
+      updatedAt: null,
+      htmlUrl: 'https://github.com/MeRezaRezaei/phrase',
+    })
+    const wrapper = mount(ProjectsSection)
+    const card = wrapper
+      .findAll('article.card')
+      .find((c) => c.find('h3.card-title').text().includes('phrase'))
+    expect(card).toBeDefined()
+    expect(card!.find('.live-badge-language').text()).toBe('Go')
+    expect(card!.find('.live-badge-stars').exists()).toBe(false)
+    expect(card!.find('.live-badge-updated').exists()).toBe(false)
+  })
+
+  it('renders no live badges for lawsearch when no live entry exists', () => {
+    githubLive.delete('teleframe')
+    githubLive.delete('phrase')
+    const wrapper = mount(ProjectsSection)
+    const card = wrapper
+      .findAll('article.card')
+      .find((c) => c.find('h3.card-title').text().includes('lawsearch'))
+    expect(card).toBeDefined()
+    expect(card!.find('.live-badges').exists()).toBe(false)
   })
 })

@@ -1,3 +1,5 @@
+import rawLive from './live.json'
+
 export interface Profile {
   name: string
   tagline: string
@@ -366,3 +368,53 @@ export const research: ResearchPaper[] = [
     doiUrl: 'https://doi.org/10.17605/OSF.IO/NQSE8',
   },
 ]
+
+export interface LiveGithubEntry {
+  name: string
+  description: string | null
+  language: string | null
+  stars: number
+  updatedAt: string | null
+  htmlUrl: string
+}
+
+export interface LiveMysqlEntry {
+  id: number
+  title: string | null
+  status: string | null
+  lastModified: string | null
+}
+
+export interface LiveData {
+  fetchedAt: string
+  github: LiveGithubEntry[]
+  mysql: LiveMysqlEntry[]
+}
+
+export function formatDate(iso: string | null | undefined): string | null {
+  if (!iso) return null
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return null
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+export const formatFetchedAt = formatDate
+
+const parsedLive = rawLive as LiveData
+
+export const live = {
+  githubFor(name: string): LiveGithubEntry | undefined {
+    return parsedLive.github?.find((entry) => entry.name === name)
+  },
+  mysqlFor(id: number): LiveMysqlEntry | undefined {
+    return parsedLive.mysql?.find((entry) => entry.id === id)
+  },
+  get fetchedAtFormatted(): string | null {
+    return formatFetchedAt(parsedLive.fetchedAt)
+  },
+}
+
+export const liveJson: LiveData = parsedLive

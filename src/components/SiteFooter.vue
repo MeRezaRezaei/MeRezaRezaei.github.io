@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { contact } from '../data/resume'
+import { contact, live } from '../data/resume'
 </script>
 
 <template>
@@ -7,6 +7,9 @@ import { contact } from '../data/resume'
     <p>
       Contact:
       <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
+    </p>
+    <p v-if="live.fetchedAtFormatted" class="freshness-line">
+      Data refreshed from live sources: {{ live.fetchedAtFormatted }}
     </p>
   </footer>
 </template>

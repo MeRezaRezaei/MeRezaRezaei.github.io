@@ -4,7 +4,10 @@ import {
   contact,
   education,
   experience,
+  formatFetchedAt,
   languages,
+  live,
+  liveJson,
   profile,
   projects,
   research,
@@ -103,5 +106,29 @@ describe('resume data', () => {
     expect(phrase!.links).toHaveLength(1)
     expect(phrase!.links![0].url).toBe('https://github.com/MeRezaRezaei/phrase')
     expect(phrase!.skills).toContain('Go')
+  })
+
+  it('exposes typed live helpers that stay safe when live data is absent', () => {
+    expect(typeof live.githubFor).toBe('function')
+    expect(typeof live.mysqlFor).toBe('function')
+    expect(live.githubFor('definitely-not-a-repo-xyz')).toBeUndefined()
+    expect(live.mysqlFor(999999)).toBeUndefined()
+    expect(live.fetchedAtFormatted === null || typeof live.fetchedAtFormatted === 'string').toBe(true)
+  })
+
+  it('exposes the raw live.json payload with the contract shape', () => {
+    expect(typeof liveJson.fetchedAt).toBe('string')
+    expect(Array.isArray(liveJson.github)).toBe(true)
+    expect(Array.isArray(liveJson.mysql)).toBe(true)
+  })
+
+  it('formats fetchedAt deterministically as YYYY-MM-DD when present', () => {
+    if (live.fetchedAtFormatted !== null) {
+      expect(live.fetchedAtFormatted).toBe(formatFetchedAt(liveJson.fetchedAt))
+      expect(live.fetchedAtFormatted).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    } else {
+      expect(formatFetchedAt('')).toBeNull()
+      expect(formatFetchedAt('not-a-date')).toBeNull()
+    }
   })
 })
