@@ -38,7 +38,7 @@ describe('resume data', () => {
   })
 
   it('has five projects with the four MySQL bug-report highlights', () => {
-    expect(projects).toHaveLength(9)
+    expect(projects).toHaveLength(10)
     const mysql = projects[0]
     expect(mysql.title).toBe('MySQL Database Innovation')
     const highlights = mysql.highlights!
@@ -93,5 +93,15 @@ describe('resume data', () => {
     expect(titles).toContain('teleframe — Telegram Engine & Framework (open source)')
     expect(titles).toContain('open-tool-economics (open source, research)')
     expect(titles).toContain('lawsearch — Legal Semantic Search (private)')
+  })
+
+  it('includes the phrase proof-first language interpreter entry with its GitHub link', () => {
+    const phrase = projects.find(
+      (p) => p.title === 'phrase — Proof-First Language Interpreter (open source)',
+    )
+    expect(phrase).toBeDefined()
+    expect(phrase!.links).toHaveLength(1)
+    expect(phrase!.links![0].url).toBe('https://github.com/MeRezaRezaei/phrase')
+    expect(phrase!.skills).toContain('Go')
   })
 })

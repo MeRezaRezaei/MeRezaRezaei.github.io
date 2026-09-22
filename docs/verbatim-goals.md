@@ -145,3 +145,33 @@ report at `docs/verbatim-report.md`.
 - **Success criteria:** new group renders in the Skills section; tests updated (existing 2-groups
   assertions preserved + new group asserted, 50 → ~56); `npm test` fully green; `npm run build`
   clean; no fabricated titles (each skill traceable to Nowledge Mem facts); site live after push.
+
+## Goal 7 — Browser QA of Goals 5–6 on the live site (end-to-end proof)
+
+- [x] **Extracted from:** cycle-2 verbatim + continuation "set the goal and do not stop until you
+  make something worth my value" + reality after Goals 5–6: the new shine content (production
+  projects, infra skill group, corrected research title, now-focus line, JSON-LD) is verified by
+  tests+build, but its LIVE PAINT was never browser-verified — Goal 4 QA predates it. A resume
+  that is worth Reza's value must be verified end to end on the actual live page.
+- **Objective:** open https://MeRezaRezaei.github.io/ in a real browser; assert the hero now-focus
+  line, the 4 new project cards, the Infrastructure & DevOps group, the corrected research title,
+  JSON-LD sameAs; zero console/page errors; all 10 linked URLs live; dark mode intact; collect
+  screenshots as evidence. Fix any defect found (rerun 52 tests, build clean, push, re-verify
+  live). Then log the result in the index.
+- **Success criteria:** every assertion PASS on the LIVE site with evidence (screenshots + status
+  codes), or a defect found → fixed → 52+ tests green → pushed → live re-verified; QA result
+  logged in docs/verbatim-goals.md.
+
+## Goal 8 — Surface "phrase": Reza's published Go language project
+
+- [ ] **Extracted from:** cycle-2 verbatim ("make my rsume shine ... you ahve all info about me in
+  knowldgemem") + extraction #3: an independent repo scan contradicts "no facts left" — the entire
+  resume lacks Go / language-design, yet MeRezaRezaei/phrase is public, verifiable (lexer, gate
+  evaluator, internal/algebra/) and is the strongest available differentiator.
+- **Objective:** verify https://github.com/MeRezaRezaei/phrase via GitHub API (description,
+  language, stars, archived), then add ONE data-driven Project card (title/details/chips/links in
+  Resume.ts) with honest framing matching the repo's true description; Go + compiler/interpreter
+  chips on the card (skill groups stay byte-identical); existing entries byte-identical.
+- **Success criteria:** repo verified (exists, Go, not archived); card renders (dark mode intact,
+  zero console errors); 52 existing tests preserved + new assertions green; build clean; pushed
+  and live; QA evidence + check mark logged in docs/verbatim-goals.md.

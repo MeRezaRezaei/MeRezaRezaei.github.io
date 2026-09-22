@@ -250,6 +250,13 @@ export const projects: Project[] = [
     links: [],
     skills: ['Laravel', 'Qdrant', 'Meilisearch', 'Semantic Search'],
   },
+  {
+    title: 'phrase — Proof-First Language Interpreter (open source)',
+    summary:
+      'A proof-first programming language — it runs only what it can prove; built in Go with a lexer, gate evaluator and proof-first execution model.',
+    links: [{ label: 'GitHub — MeRezaRezaei/phrase', url: 'https://github.com/MeRezaRezaei/phrase' }],
+    skills: ['Go', 'Compilers & Interpreters', 'Open Source'],
+  },
 ]
 
 export const experience: Experience[] = [

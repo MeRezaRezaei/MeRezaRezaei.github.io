@@ -20,17 +20,28 @@ describe('ProjectsSection', () => {
     ])
   })
 
-  it('renders all project cards including the four new entries', () => {
+  it('renders all project cards including the five new entries', () => {
     const titles = wrapper.findAll('h3.card-title').map((h) => h.text())
-    expect(titles).toHaveLength(9)
+    expect(titles).toHaveLength(10)
     for (const title of [
       'pubg-sell.ir — Production Laravel Marketplace',
       'teleframe — Telegram Engine & Framework (open source)',
       'open-tool-economics (open source, research)',
       'lawsearch — Legal Semantic Search (private)',
+      'phrase — Proof-First Language Interpreter (open source)',
     ]) {
       expect(titles).toContain(title)
     }
+  })
+
+  it('renders the phrase card with its GitHub link', () => {
+    const phraseCard = wrapper
+      .findAll('article.card')
+      .find((card) => card.find('h3.card-title').text() === 'phrase — Proof-First Language Interpreter (open source)')
+    expect(phraseCard).toBeDefined()
+    const link = phraseCard!.find('a[href="https://github.com/MeRezaRezaei/phrase"]')
+    expect(link.exists()).toBe(true)
+    expect(link.attributes('href')).toBe('https://github.com/MeRezaRezaei/phrase')
   })
 
   it('links to all four MySQL bug reports, EconoVerse and MenuDigi', () => {
