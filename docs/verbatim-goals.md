@@ -237,7 +237,7 @@ report at `docs/verbatim-report.md`.
 
 ## Goal 12 — Complete the MySQL context surface (live per-bug fields + canonical reporter link)
 
-- [ ] **Extracted from:** cycle-3 verbatim ("... my activities in mysql") + extraction #2: GitHub
+- [x] **Extracted from:** cycle-3 verbatim ("... my activities in mysql") + extraction #2: GitHub
   now has a first-class live surface, but "activities in mysql" is still 4 pinned status strings.
   Verified: the 4 bugs share stable reporter id 18381328; the search page renders rows via AJAX
   (a live COUNT is infeasible — no fabricated numbers).
@@ -249,3 +249,10 @@ report at `docs/verbatim-report.md`.
 - **Success criteria:** live.json gains additive mysql fields with REAL parsed values; 84 existing
   tests + new green; build clean; pushed + live; browser QA shows live MySQL fields + reporter
   link (HTTP 200); README documents it; check mark logged.
+
+### Cycle 3 stop-condition (2026-09-22)
+Extraction runs: #1 → Goal 11 · #2 → Goal 12 · #3 → EMPTY · #4 → EMPTY · #5 → EMPTY
+(3× consecutive empty extractions). Double check: verbatim's "think bigger + npx skills +
+context-dependent on GitHub repo and MySQL activities" vs verified reality (pipeline, live
+badges/strip/MySQL surface/cron/README, 93/93 tests, clean builds, 3 live deploys, browser QA
+0-console-errors, print QA) — vision fully realized. Report at docs/verbatim-report.md (cycle 3).
