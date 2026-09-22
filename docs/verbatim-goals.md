@@ -67,7 +67,14 @@ report at `docs/verbatim-report.md`.
 
 ## Goal 3 — Ship it: commit, push to GitHub, verify the improved resume goes live
 
-- [ ] **Extracted from:** verbatim — "its my resoume that hosted as static page in github" + "you have full permission".
+- [x] **Extracted from:** verbatim — "its my resoume that hosted as static page in github" + "you have full permission".
+  - **DONE 2026-09-22.** Evidence: commit `e87bd5e` (53 files, +1536/−59) pushed
+    `bca8b10..e87bd5e main -> main`; GitHub Actions run 35687585557 "Deploy to GitHub Pages" succeeded
+    (gh run watch exit 0); live https://MeRezaRezaei.github.io/ returns HTTP 200 with
+    `<title>Reza Rezaei — Backend Developer · Economics Student · Problem Solver</title>`;
+    live assets match local dist hashes (index-DE4GxwRD.js 77.1KB, index-DMkLY-sg.css 4.2KB);
+    favicon.svg + robots.txt 200. External note: Pages Source = "GitHub Actions" was already
+    configured (deploy run executed), so no manual step outstanding.
 - **Objective:** commit the Goals 1–2 work (src/, tests/, index.html, public/, .github/, docs/, .gitignore,
   .opencode/ untracking) in a clean commit; push `main` to
   https://github.com/MeRezaRezaei/MeRezaRezaei.github.io.git; confirm the pipeline
@@ -76,3 +83,28 @@ report at `docs/verbatim-report.md`.
   https://MeRezaRezaei.github.io/ serves the new title/header (not the scaffold);
   note the one-time manual GitHub setting (Pages Source = "GitHub Actions") as the
   only tolerated external dependency.
+
+---
+
+## Goal 4 — Browser-level QA of the live rendered resume
+
+- [ ] **Extracted from:** verbatim — "i need you to improve it how you can and you have full permission"
+  + reality gap: only unit tests exist; the client-rendered Vue body has never been verified to paint.
+- **Objective:** open https://MeRezaRezaei.github.io/ in a real browser; verify all sections render
+  (header + Academic Profiles, About, Skills, Projects, Research, Experience, Education, Languages,
+  footer), landmarks + skip link, zero console errors/failed resources, dark mode under
+  prefers-color-scheme, print CSS present, favicon OK. Fix any defect found, commit, re-verify live.
+- **Success criteria:** browser snapshot shows every section with real content; console clean;
+  live CSS contains prefers-color-scheme/print/focus-visible/reduced-motion rules; evidence collected.
+- [x] **DONE 2026-09-22.** Browser QA via Playwright+system Chrome against the LIVE site:
+  status 200, title correct; all 7 sections render (About 678ch, Skills 515ch, Projects 3214ch —
+  incl. 4 bug links + Research 344ch + Experience 803ch + Education 1264ch + Languages 47ch);
+  7 sections / 11 links / 29 chips; h1 "Reza Rezaei"; skip-link focusable & visible on focus,
+  href #main-content; main#main-content, header[role=banner], footer[role=contentinfo]
+  ("Contact: merezarezaei@gmail.com"), nav[aria-label="Academic profiles"] → OSF + ORCID;
+  **0 console messages, 0 page errors**; dark mode live: bodyBg rgb(15,23,42)=#0f172a, white header
+  text, gradient intact; live CSS contains prefers-color-scheme/print/:focus-visible/reduced-motion/.skip-link;
+  favicon 200. No defects found → no fix wave needed. QA notes: the lone "failed request" is the GA
+  beacon (region1.google-analytics.com) aborting — headless-environment artifact (no consent), the
+  gtag tag itself loads; first-focusable probe false-positive due to <link rel=... href> in head
+  matching [href] — skip-link confirmed OK via real focus test.
