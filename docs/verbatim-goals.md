@@ -221,7 +221,7 @@ report at `docs/verbatim-report.md`.
 
 ## Goal 11 — Live "GitHub Activity" strip: surface the fetched repo list
 
-- [ ] **Extracted from:** cycle-3 verbatim ("make my resume the context is dependant on my github
+- [x] **Extracted from:** cycle-3 verbatim ("make my resume the context is dependant on my github
   repo ...") + extraction #1: the pipeline fetches 24 public repos each build, but the renderer
   only shows badges on 3 cards — Reza's freshest, most-demonstrative activity (ui2api — TS,
   updated today; goal-driven-parallel-agents — Python; telegram-client; teleframe; phrase) is
@@ -234,3 +234,18 @@ report at `docs/verbatim-report.md`.
   public repos (each entry forced from api.github.com data — nothing fabricated); 77 existing
   tests preserved + new component tests green; build clean; pushed + live; survives the daily
   cron (data-driven, no dates hardcoded); browser QA; check mark logged.
+
+## Goal 12 — Complete the MySQL context surface (live per-bug fields + canonical reporter link)
+
+- [ ] **Extracted from:** cycle-3 verbatim ("... my activities in mysql") + extraction #2: GitHub
+  now has a first-class live surface, but "activities in mysql" is still 4 pinned status strings.
+  Verified: the 4 bugs share stable reporter id 18381328; the search page renders rows via AJAX
+  (a live COUNT is infeasible — no fabricated numbers).
+- **Objective:** pipeline additionally extracts per-bug lastModified / version (when present) and
+  carries the canonical reporterUrl (https://bugs.mysql.com/search.php?reporter=18381328) into
+  live.json (additive fields; fail-open); the MySQL block in Research & Publications renders the
+  live fields + a real "All reports by Reza Rezaei" link; minimal README section documents the
+  pipeline (how live.json is produced + the cron). Existing content untouched.
+- **Success criteria:** live.json gains additive mysql fields with REAL parsed values; 84 existing
+  tests + new green; build clean; pushed + live; browser QA shows live MySQL fields + reporter
+  link (HTTP 200); README documents it; check mark logged.

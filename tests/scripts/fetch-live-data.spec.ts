@@ -4,6 +4,10 @@ import {
   sortGithub,
   sortMysql,
   parseMysqlHtml,
+  parseMysqlVersion,
+  parseMysqlReporterId,
+  MYSQL_REPORTER_ID,
+  MYSQL_REPORTER_URL,
   fetchGithubSection,
   fetchMysqlSection,
   decodeEntities,
@@ -23,7 +27,8 @@ function okResponse(body: unknown) {
   return { ok: true, status: 200, text: async () => body as string, json: async () => body };
 }
 
-function mysqlHtml(overrides: { status?: string } = {}) {
+function mysqlHtml(overrides: { status?: string; version?: string } = {}) {
+  const version = overrides.version ?? 'All MySQL versions, 8.x, 9.x';
   return `
 <html>
   <head><title>MySQL Bugs: #117920: Addressing Developer Pain &amp; Future AI Needs: Integrated Data Management &amp; Storage</title></head>
@@ -35,6 +40,10 @@ function mysqlHtml(overrides: { status?: string } = {}) {
         <td colspan="3">Addressing Developer Pain &amp; Future AI Needs: Integrated Data Management &amp; Storage</td>
        </tr>
        <tr>
+        <th>Reporter:</th>
+        <td colspan="3"><a href="/search.php?cmd=display&status=All&severity=all&reporter=18381328">Reza Rezaei</a></td>
+       </tr>
+       <tr>
         <th>Submitted:</th> <td>9 Apr 2025 7:13</td>
         <th>Modified:</th> <td>9 Apr 2025 13:03</td>
        </tr>
@@ -43,6 +52,10 @@ function mysqlHtml(overrides: { status?: string } = {}) {
         <td>
         Verified  </td>
         <th>Impact on me:</th><td>None</td>
+       </tr>
+       <tr>
+        <th>Version:</th><td>${version}</td>
+        <th>OS:</th><td>Any</td>
        </tr>
       </table>
     </div>
@@ -98,16 +111,56 @@ describe('sortMysql', () => {
 });
 
 describe('parseMysqlHtml', () => {
-  it('extracts title, status and lastModified from bugs.mysql.com HTML', () => {
+  it('extracts title, status, lastModified, version and reporter data from bugs.mysql.com HTML', () => {
     const parsed = parseMysqlHtml(mysqlHtml());
     expect(parsed.title).toBe('Addressing Developer Pain & Future AI Needs: Integrated Data Management & Storage');
     expect(parsed.status).toBe('Verified');
     expect(parsed.lastModified).toBe('9 Apr 2025 13:03');
+    expect(parsed.version).toBe('All MySQL versions, 8.x, 9.x');
+    expect(parsed.reporterId).toBe(MYSQL_REPORTER_ID);
+    expect(parsed.reporterUrl).toBe(MYSQL_REPORTER_URL);
   });
 
   it('returns nulls instead of crashing on unrecognizable HTML', () => {
     const parsed = parseMysqlHtml('<html><body><p>CAPTCHA / maintenance</p></body></html>');
-    expect(parsed).toEqual({ title: null, status: null, lastModified: null });
+    expect(parsed).toEqual({
+      title: null,
+      status: null,
+      lastModified: null,
+      version: null,
+      reporterId: MYSQL_REPORTER_ID,
+      reporterUrl: MYSQL_REPORTER_URL,
+    });
+  });
+
+  it('parses the version row into a string (mirroring real bug 118027)', () => {
+    const parsed = parseMysqlHtml(mysqlHtml({ version: '10.x (Future Planning / Major Architecture)' }));
+    expect(parsed.version).toBe('10.x (Future Planning / Major Architecture)');
+  });
+
+  it('returns null version when no Version row exists', () => {
+    const html = mysqlHtml().replace(/<th>Version:<\/th><td>.*?<\/td>/i, '');
+    expect(parseMysqlHtml(html).version).toBeNull();
+    expect(parseMysqlVersion(html)).toBeNull();
+  });
+
+  it('warns and nulls version when the Version row is present but empty', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const html = mysqlHtml().replace('All MySQL versions, 8.x, 9.x', '&nbsp;');
+    expect(parseMysqlVersion(html)).toBeNull();
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+
+  it('falls back to the verified constants when the reporter link is absent', () => {
+    const html = mysqlHtml().replace(/<a href="\/search\.php\?[^"]*reporter=\d+"[^>]*>Reza Rezaei<\/a>/i, '');
+    expect(parseMysqlReporterId(html)).toBe(MYSQL_REPORTER_ID);
+    expect(parseMysqlHtml(html).reporterId).toBe(MYSQL_REPORTER_ID);
+  });
+
+  it('exposes the canonical reporter constants', () => {
+    expect(MYSQL_REPORTER_ID).toBe(18381328);
+    expect(MYSQL_REPORTER_URL).toBe('https://bugs.mysql.com/search.php?reporter=18381328');
   });
 
   it('decodes HTML entities in titles', () => {

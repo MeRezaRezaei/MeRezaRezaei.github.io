@@ -383,6 +383,9 @@ export interface LiveMysqlEntry {
   title: string | null
   status: string | null
   lastModified: string | null
+  version?: string | null
+  reporterId?: number
+  reporterUrl?: string
 }
 
 export interface LiveData {
@@ -422,3 +425,9 @@ export function liveReposForStrip(count = 6): LiveGithubEntry[] {
 }
 
 export const liveJson: LiveData = parsedLive
+
+export function mysqlReporterUrl(): string | null {
+  if (!parsedLive.mysql?.length) return null
+  const entry = parsedLive.mysql.find((item) => item.reporterUrl)
+  return entry?.reporterUrl ?? 'https://bugs.mysql.com/search.php?reporter=18381328'
+}

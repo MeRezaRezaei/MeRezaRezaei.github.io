@@ -1,40 +1,39 @@
 # MeRezaRezaei.github.io
 
-Portfolio and resume of Reza Rezaei — backend developer (PHP/Laravel), economics student and problem solver. Deployed to GitHub Pages at https://merezarezaei.github.io/.
+Personal resume site for Reza Rezaei — static, hosted on GitHub Pages, with content that tracks live public activity (GitHub repos + MySQL feature-request statuses).
 
-## Tech
+## Features
 
-- Vue 3 + TypeScript
-- Vite 7
-- Vitest
-- GitHub Actions (deploy to GitHub Pages)
+- Resume content lives in [`src/data/resume.ts`](src/data/resume.ts) as typed, exported data, exercised by unit tests.
+- LIVE context from [`src/data/live.json`](src/data/live.json), generated at build time, rendered as badges plus a GitHub Activity strip and MySQL status cards:
+  - `live.json.github` — public repos of `MeRezaRezaei` (lang, stars, last update, link).
+  - `live.json.mysql` — requested MySQL features: number, title, status, last modified, one feature request per row.
+- Dark mode, accessibility (ARIA) and print stylesheet support.
 
-## Development
+## The live-data pipeline
+
+[`scripts/fetch-live-data.mjs`](scripts/fetch-live-data.mjs) fetches public data and writes `src/data/live.json`:
+
+- **GitHub**: `https://api.github.com/users/MeRezaRezaei/repos` — public repos only, unauthenticated (60 req/hr limit, fine for build + cron), excludes forks and the `MeRezaRezaei.github.io` repo itself.
+- **MySQL**: `https://bugs.mysql.com/bug.php?id={117920,117899,117910,118027}` — title, status and last-modified scraped from bug-header HTML (regex-only, zero runtime deps; the site's WAF may require IPv6 or system-curl fallbacks).
+- **Fail-open**: a failed section reuses the existing `live.json` entry, else falls back to `[]`, and logs a warning — a fetch failure never breaks the build.
+
+Run it manually: `npm run fetch:live`.
+
+## Deploy + refresh
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to GitHub Pages on every push to `main` and on a daily schedule (`cron: '17 4 * * *'`). Each run: `npm ci` → `npm test` → `npm run fetch:live && npm run build` → upload `dist/` as a Pages artifact. The daily cron keeps the resume self-refreshing.
+
+## Local development
 
 ```bash
 npm install
-npm run dev
-```
-
-## Testing
-
-```bash
-npm test
-```
-
-## Build
-
-```bash
-npm run build
-npm run preview
+npm run dev          # Vite dev server
+npm test -- --run    # Vitest suite
+npm run build        # vue-tsc typecheck + vite build
+npm run preview      # serve the built site
 ```
 
 ## Editing content
 
-Resume content (projects, research, experience, education) lives in [`src/data/resume.ts`](src/data/resume.ts). Edit that file and rebuild.
-
-## Deployment
-
-`.github/workflows/deploy.yml` runs on every push to `main` (and via manual `workflow_dispatch`): it installs dependencies, runs the test suite, builds the site into `dist/`, and deploys it to GitHub Pages.
-
-One-time setup requirement: in the repository, go to **Settings → Pages** and set the Source to **"GitHub Actions"** so Pages serves the workflow's artifact.
+Edit `src/data/resume.ts`, then rebuild. Nothing is ever fabricated — the only external data pulled is public (GitHub API, bugs.mysql.com).

@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-09-22T06:09:34.927Z",
+  "fetchedAt": "2026-09-22T06:19:51.444Z",
   "github": [
     {
       "name": "ui2api",
       "description": "Turn any site you use into AI tools — analyze a website once, then generate a per-site MCP or ACP server so your AI agent can drive it by calling tools.",
       "language": "TypeScript",
       "stars": 0,
-      "updatedAt": "2026-09-22T05:27:43.000Z",
+      "updatedAt": "2026-09-22T06:13:26.000Z",
       "htmlUrl": "https://github.com/MeRezaRezaei/ui2api"
     },
     {
@@ -199,25 +199,37 @@
       "id": 117899,
       "title": "Feature Request: Type-Hinted Dynamic Columns for Flexible Data Storage",
       "status": "Verified",
-      "lastModified": "8 Apr 2025 6:43"
+      "lastModified": "8 Apr 2025 6:43",
+      "version": "All MySQL versions, 8.x, 9.x",
+      "reporterId": 18381328,
+      "reporterUrl": "https://bugs.mysql.com/search.php?reporter=18381328"
     },
     {
       "id": 117910,
       "title": "InnoDB v2: Hardware-Accelerated Relational Data via Symbolic Links (Extending Dynamic Data Types)",
       "status": "Verified",
-      "lastModified": "8 Apr 2025 14:56"
+      "lastModified": "8 Apr 2025 14:56",
+      "version": "All MySQL versions, 8.x, 9.x",
+      "reporterId": 18381328,
+      "reporterUrl": "https://bugs.mysql.com/search.php?reporter=18381328"
     },
     {
       "id": 117920,
       "title": "Addressing Developer Pain & Future AI Needs: Integrated Data Management & Storage",
       "status": "Verified",
-      "lastModified": "9 Apr 2025 13:03"
+      "lastModified": "9 Apr 2025 13:03",
+      "version": "All MySQL versions, 8.x, 9.x",
+      "reporterId": 18381328,
+      "reporterUrl": "https://bugs.mysql.com/search.php?reporter=18381328"
     },
     {
       "id": 118027,
       "title": "Transform MySQL into a Structure-Aware, Flexible, AI-Compatible Engine with Infinite Grouping, Symbolic Linking, and Loc",
       "status": "Verified",
-      "lastModified": "22 Apr 2025 11:37"
+      "lastModified": "22 Apr 2025 11:37",
+      "version": "10.x (Future Planning / Major Architectu",
+      "reporterId": 18381328,
+      "reporterUrl": "https://bugs.mysql.com/search.php?reporter=18381328"
     }
   ]
 }

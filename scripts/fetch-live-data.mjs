@@ -27,6 +27,11 @@ const GITHUB_REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_
 const MYSQL_IDS = [117920, 117899, 117910, 118027];
 const MYSQL_BUG_URL = (id) => `https://bugs.mysql.com/bug.php?id=${id}`;
 
+// Reza's verified stable reporter id on bugs.mysql.com — used when the HTML
+// does not carry a reporter= link, and to build the canonical reporter URL.
+export const MYSQL_REPORTER_ID = 18381328;
+export const MYSQL_REPORTER_URL = `https://bugs.mysql.com/search.php?reporter=${MYSQL_REPORTER_ID}`;
+
 const FETCH_TIMEOUT_MS = 10000;
 
 const GITHUB_UA = `node-fetch-live-data/${process.env.npm_package_version ?? '0.0.0'}`;
@@ -184,9 +189,10 @@ export function sortMysql(bugs) {
 // bugs.mysql.com renders each bug as a <table id="bugheader">: the title is a
 // <tr id="title"> row and every attribute is a <th>Label:</th><td>Value</td>
 // pair (e.g. <th>Status:</th> <td>Verified</td>, <th>Modified:</th>
-// <td>9 Apr 2025 13:03</td>). We slice leniently: tolerate attributes on
-// <th>/<td>, arbitrary whitespace, duplicated whitespace and HTML entities;
-// always return null instead of crashing when a piece is missing.
+// <td>9 Apr 2025 13:03</td>, <th>Version:</th> <td>8.4</td>). We slice
+// leniently: tolerate attributes on <th>/<td>, arbitrary whitespace,
+// duplicated whitespace and HTML entities; always return null instead of
+// crashing when a piece is missing.
 export function parseMysqlHtml(html) {
   const source = String(html);
 
@@ -212,7 +218,34 @@ export function parseMysqlHtml(html) {
   );
   const lastModified = modifiedMatch ? cleanText(modifiedMatch[1]) : null;
 
-  return { title, status, lastModified };
+  const version = parseMysqlVersion(source);
+  const reporterId = parseMysqlReporterId(source);
+
+  return { title, status, lastModified, version, reporterId, reporterUrl: MYSQL_REPORTER_URL };
+}
+
+// The "Version" the bug affects, from the <th>Version:</th><td>…</td> header
+// row. Absent row → null. Row present but value empty/unparseable → warn and
+// null (regex-only pipeline means an exhausted WAF page can slip a header in).
+export function parseMysqlVersion(html) {
+  const match = String(html).match(/<th[^>]*>\s*Version\s*:\s*<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+  if (match == null) return null;
+  const value = cleanText(match[1]);
+  if (value == null || value.trim() === '') {
+    console.warn('[fetch-live-data] mysql Version row present but value unparseable — version set to null');
+    return null;
+  }
+  return value;
+}
+
+// Reza's stable reporter id, from the reporter search link when it is
+// statically present (e.g. <a href="/search.php?…&reporter=18381328">), else the
+// verified constant.
+export function parseMysqlReporterId(html) {
+  const match = String(html).match(/(?:[?&]|^)reporter=(\d+)/i);
+  if (match == null) return MYSQL_REPORTER_ID;
+  const id = Number.parseInt(match[1], 10);
+  return Number.isInteger(id) && id > 0 ? id : MYSQL_REPORTER_ID;
 }
 
 function sliceBetween(source, start, end) {
@@ -256,14 +289,14 @@ async function downloadMysqlBug({ id, ipv6Fallback = true, systemCurlFallback = 
   }
 
   if (html != null) {
-    const { title, status, lastModified } = parseMysqlHtml(html);
-    if (title == null || status == null) {
+    const parsed = parseMysqlHtml(html);
+    if (parsed.title == null || parsed.status == null) {
       // A page we fetched but cannot make sense of is a WAF block / maintenance
       // page, not real bug data — fail so the retry/fallback logic engages
       // instead of silently storing nulls.
       throw new Error(`blocked or unparseable page for #${id}`);
     }
-    return { id, title, status, lastModified };
+    return { id, ...parsed };
   }
 
   throw new Error(`bugs.mysql.com unreachable for #${id} (${statusText})`);
@@ -294,7 +327,7 @@ function sleep(ms) {
  * Fetches are sequential + throttled: bugs.mysql.com WAF rate-limits bursty
  * requests per IP, so we stay well under the limit.
  * @param {{
- *   existing?: Array<{ id: number, title: string|null, status: string|null, lastModified: string|null }>,
+ *   existing?: Array<{ id: number, title: string|null, status: string|null, lastModified: string|null, version?: string|null, reporterId?: number, reporterUrl?: string }>,
  *   attempts?: number,
  *   retryDelayMs?: number,
  *   betweenDelayMs?: number,

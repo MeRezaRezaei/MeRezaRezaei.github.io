@@ -5,6 +5,7 @@ import type { LiveMysqlEntry } from '../../src/data/resume'
 
 const mysqlLive = vi.hoisted(() => new Map<number, LiveMysqlEntry>())
 const fetchedAtValue = vi.hoisted(() => ({ value: null as string | null }))
+const reporterUrlValue = vi.hoisted(() => ({ value: null as string | null }))
 
 vi.mock('../../src/data/resume', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../src/data/resume')>()
@@ -17,6 +18,7 @@ vi.mock('../../src/data/resume', async (importOriginal) => {
         return fetchedAtValue.value
       },
     },
+    mysqlReporterUrl: () => reporterUrlValue.value,
   }
 })
 
@@ -75,5 +77,50 @@ describe('ResearchSection', () => {
     expect(card.exists()).toBe(true)
     expect(card.find('.mysql-static-status').text()).toBe('Status: Verified')
     expect(card.find('.mysql-live-status').exists()).toBe(false)
+  })
+
+  it('renders version and lastModified when present on a live entry', () => {
+    mysqlLive.set(117920, {
+      id: 117920,
+      title: 'Integrated Data Management',
+      status: 'Verified',
+      lastModified: '9 Apr 2025 13:03',
+      version: '8.4',
+    })
+    const wrapper = mount(ResearchSection)
+    const card = wrapper.find('[data-bug-id="117920"]')
+    const metas = card.findAll('.mysql-meta')
+    expect(metas[0]!.text()).toBe('Version: 8.4')
+    expect(metas[1]!.text()).toBe('Modified: 9 Apr 2025 13:03')
+  })
+
+  it('renders nothing for absent version and lastModified fields', () => {
+    mysqlLive.set(117920, {
+      id: 117920,
+      title: 'Integrated Data Management',
+      status: 'Verified',
+      lastModified: null,
+      version: null,
+    })
+    const wrapper = mount(ResearchSection)
+    const card = wrapper.find('[data-bug-id="117920"]')
+    expect(card.find('.mysql-meta').exists()).toBe(false)
+  })
+
+  it('renders the reporter link with the exact href when live mysql data exists', () => {
+    reporterUrlValue.value = 'https://bugs.mysql.com/search.php?reporter=18381328'
+    const wrapper = mount(ResearchSection)
+    const link = wrapper.find('a.mysql-reporter-link')
+    expect(link.exists()).toBe(true)
+    expect(link.attributes('href')).toBe('https://bugs.mysql.com/search.php?reporter=18381328')
+    expect(link.attributes('target')).toBe('_blank')
+    expect(link.attributes('rel')).toBe('noopener noreferrer')
+    expect(link.text()).toBe('All reports by Reza Rezaei →')
+  })
+
+  it('omits the reporter link when there is no live mysql data', () => {
+    reporterUrlValue.value = null
+    const wrapper = mount(ResearchSection)
+    expect(wrapper.find('a.mysql-reporter-link').exists()).toBe(false)
   })
 })

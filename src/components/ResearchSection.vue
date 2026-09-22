@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import SectionShell from './SectionShell.vue'
-import { live, projects, research } from '../data/resume'
+import { live, mysqlReporterUrl, projects, research } from '../data/resume'
 
 interface MysqlRow {
   id: number
@@ -22,6 +22,8 @@ const mysqlRows: MysqlRow[] = (projects[0]?.highlights ?? []).map((highlight) =>
 function mysqlLive(id: number) {
   return live.mysqlFor(id)
 }
+
+const reporter = mysqlReporterUrl()
 </script>
 
 <template>
@@ -38,7 +40,16 @@ function mysqlLive(id: number) {
     </article>
 
     <div class="mysql-block">
-      <h3 class="mysql-block-title">MySQL Bug Reports</h3>
+      <h3 class="mysql-block-title">
+        MySQL Bug Reports
+        <a
+          v-if="reporter"
+          class="mysql-reporter-link"
+          :href="reporter"
+          target="_blank"
+          rel="noopener noreferrer"
+        >All reports by Reza Rezaei →</a>
+      </h3>
       <article v-for="row in mysqlRows" :key="row.id" :data-bug-id="row.id" class="card mysql-card">
         <h4 class="card-title mysql-title">{{ row.title }}</h4>
         <p class="mysql-status-line">
@@ -51,6 +62,12 @@ function mysqlLive(id: number) {
             class="mysql-fetched"
             title="Data fetched from bugs.mysql.com"
           >fetched {{ live.fetchedAtFormatted }}</span>
+          <span v-if="mysqlLive(row.id)?.version" class="mysql-meta">
+            Version: {{ mysqlLive(row.id)?.version }}
+          </span>
+          <span v-if="mysqlLive(row.id)?.lastModified" class="mysql-meta">
+            Modified: {{ mysqlLive(row.id)?.lastModified }}
+          </span>
         </p>
         <a :href="row.url" target="_blank" rel="noopener noreferrer">bugs.mysql.com #{{ row.id }}</a>
       </article>
@@ -103,6 +120,20 @@ function mysqlLive(id: number) {
 .mysql-fetched {
   color: var(--text-muted);
   font-size: 0.78rem;
+}
+
+.mysql-meta {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.mysql-reporter-link {
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--accent-dark);
+  margin-left: 0.75rem;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
 }
 
 .research-description {
