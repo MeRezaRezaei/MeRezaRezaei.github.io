@@ -6,6 +6,7 @@ import { academicProfiles, profile } from '../data/resume'
   <header class="site-header" role="banner">
     <h1 class="site-header-name">{{ profile.name }}</h1>
     <p class="site-header-tagline">{{ profile.tagline }}</p>
+    <p v-if="profile.nowFocus" class="now-focus">{{ profile.nowFocus }}</p>
     <nav v-if="academicProfiles.length" aria-label="Academic profiles" class="academic-profiles">
       <a
         v-for="entry in academicProfiles"
@@ -39,6 +40,15 @@ import { academicProfiles, profile } from '../data/resume'
   margin: 0.5rem 0 0;
   font-size: 1.05rem;
   opacity: 0.9;
+}
+
+.now-focus {
+  margin: 0.75rem auto 0;
+  max-width: 44ch;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #dbeafe;
+  opacity: 0.85;
 }
 
 .academic-profiles {

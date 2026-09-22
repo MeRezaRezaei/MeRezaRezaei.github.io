@@ -3,11 +3,21 @@
 > Raw user words, kept whole. Spelling fixes only, never paraphrased.
 > Re-read this file at every goal boundary and after every context compaction.
 
-## User's goal (2026-09-22)
+## User's goal (2026-09-22) — Cycle 1
 
 > the thing is this project is not a project with full verbatim its my resoume
 > that hosted as static page in github and i need you to improve it how you can
 > and you have full permission
+
+## User's goal (2026-09-22) — Cycle 2
+
+> sotre my past vverbatim and this verbatim and ocntinue i assume you are me
+> and you want to make my rsume shine and you ahve all info about me in
+> knowldgemem
+
+[cleaned reading: "store my past verbatim and this verbatim and continue. I
+assume you are me and you want to make my resume shine and you have all info
+about me in knowledge mem"]
 
 ## Site identity
 
@@ -23,3 +33,10 @@
   contains typed data + components, but its `resume.ts` **drops content present
   in the final old page** (Academic Profiles, 4th MySQL highlight, Research and
   Publications section). The rebuilt site MUST carry the full final old content.
+## User's directive (2026-09-22) — Cycle 2, continuation
+
+> set the goal and do not stop until you make something worth my value
+
+[reading: the cycle must RUN, not stop at Goal 5; deliverables must carry
+real value for Reza — verified substance, working end to end]
+

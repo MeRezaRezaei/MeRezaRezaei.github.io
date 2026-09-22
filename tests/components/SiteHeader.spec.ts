@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import SiteHeader from '../../src/components/SiteHeader.vue'
+import { profile } from '../../src/data/resume'
 
 describe('SiteHeader', () => {
   it('renders name, tagline and academic profile links', () => {
@@ -24,5 +25,23 @@ describe('SiteHeader', () => {
     expect(nav.exists()).toBe(true)
     expect(nav.find('a[href="https://osf.io/nqse8"]').exists()).toBe(true)
     expect(nav.find('a[href="https://orcid.org/0009-0001-7225-2608"]').exists()).toBe(true)
+  })
+
+  it('renders the now-focus line with the profile.nowFocus value', () => {
+    const wrapper = mount(SiteHeader)
+    const line = wrapper.find('p.now-focus')
+    expect(line.exists()).toBe(true)
+    expect(line.text()).toBe(
+      'Now: operating pubg-sell.ir in production, publishing open-source via teleframe, researching incentive economics.',
+    )
+  })
+
+  it('renders nothing in place of the now-focus line when nowFocus is absent', () => {
+    const original = profile.nowFocus
+    ;(profile as { nowFocus?: string }).nowFocus = undefined
+    const wrapper = mount(SiteHeader)
+    expect(wrapper.find('p.now-focus').exists()).toBe(false)
+    expect(wrapper.find('h1').text()).toBe('Reza Rezaei')
+    ;(profile as { nowFocus?: string }).nowFocus = original
   })
 })

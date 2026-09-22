@@ -12,7 +12,7 @@ describe('ResearchSection', () => {
 
   it('renders the paper details', () => {
     expect(wrapper.find('h3').text()).toBe(
-      'Redefining Incentive: A Theory of Subjective Risk and Marginal Opportunities',
+      'Redefining Incentive: A Theory of Competing Marginal Opportunities',
     )
     expect(wrapper.text()).toContain('2025 | Preprint')
     expect(wrapper.text()).toContain('Open Science Framework (OSF)')

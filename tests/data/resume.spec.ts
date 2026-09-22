@@ -16,6 +16,9 @@ describe('resume data', () => {
     expect(profile.name).toBe('Reza Rezaei')
     expect(profile.tagline).toBe('Backend Developer | Economics Student | Problem Solver')
     expect(profile.summary.length).toBeGreaterThan(200)
+    expect(profile.nowFocus).toBe(
+      'Now: operating pubg-sell.ir in production, publishing open-source via teleframe, researching incentive economics.',
+    )
   })
 
   it('has two complete skill groups', () => {
@@ -27,7 +30,7 @@ describe('resume data', () => {
   })
 
   it('has five projects with the four MySQL bug-report highlights', () => {
-    expect(projects).toHaveLength(5)
+    expect(projects).toHaveLength(9)
     const mysql = projects[0]
     expect(mysql.title).toBe('MySQL Database Innovation')
     const highlights = mysql.highlights!
@@ -68,7 +71,16 @@ describe('resume data', () => {
 
   it('has one research paper with the OSF DOI url', () => {
     expect(research).toHaveLength(1)
+    expect(research[0].title).toBe('Redefining Incentive: A Theory of Competing Marginal Opportunities')
     expect(research[0].doiUrl).toBe('https://doi.org/10.17605/OSF.IO/NQSE8')
     expect(research[0].repository).toBe('Open Science Framework (OSF)')
+  })
+
+  it('includes the four verified projects appended to the existing list', () => {
+    const titles = projects.map((p) => p.title)
+    expect(titles).toContain('pubg-sell.ir — Production Laravel Marketplace')
+    expect(titles).toContain('teleframe — Telegram Engine & Framework (open source)')
+    expect(titles).toContain('open-tool-economics (open source, research)')
+    expect(titles).toContain('lawsearch — Legal Semantic Search (private)')
   })
 })

@@ -2,6 +2,7 @@ export interface Profile {
   name: string
   tagline: string
   summary: string
+  nowFocus: string
 }
 
 export interface Skill {
@@ -68,6 +69,8 @@ export const profile: Profile = {
   tagline: 'Backend Developer | Economics Student | Problem Solver',
   summary:
     "A highly analytical and driven individual with expertise in backend development and a strong foundation in economics. Passionate about leveraging technology to solve complex problems and create innovative solutions. My unique ability to analyze technological challenges through an economic framework, and conversely, evaluate economic scenarios with a technical perspective, provides a distinct advantage. This allows me to approach challenges with both efficiency and strategic insight, identifying opportunities and solutions often overlooked by those with a singular focus. I'm driven to \"compose\" technology, orchestrating various tools to achieve impactful results.",
+  nowFocus:
+    'Now: operating pubg-sell.ir in production, publishing open-source via teleframe, researching incentive economics.',
 }
 
 export const skillGroups: SkillGroup[] = [
@@ -202,6 +205,37 @@ export const projects: Project[] = [
       'Business Model Evaluation',
     ],
   },
+  {
+    title: 'pubg-sell.ir — Production Laravel Marketplace',
+    summary:
+      'A live Laravel marketplace I built and operate — game accounts, UC and courses — with unified payment settlement (Saman + BluePay), wallet balance guards and Jalali-month settlement cycles; DDD refactor guarded by 95 parity tests / 618 assertions.',
+    links: [{ label: 'pubg-sell.ir', url: 'https://pubg-sell.ir' }],
+    skills: ['Laravel', 'MySQL', 'Payment Gateways', 'DDD'],
+  },
+  {
+    title: 'teleframe — Telegram Engine & Framework (open source)',
+    summary:
+      'Unified Telegram engine & framework — MTProto 2.0 + Bot API in one package; published under MeRezaRezaei/teleframe.',
+    links: [{ label: 'GitHub — MeRezaRezaei/teleframe', url: 'https://github.com/MeRezaRezaei/teleframe' }],
+    skills: ['PHP', 'MTProto', 'Bot API', 'Open Source'],
+  },
+  {
+    title: 'open-tool-economics (open source, research)',
+    summary:
+      "Public economics research project — 'The Missing Key: the path, not the tool' — arguing openness is the only stable long-term strategy for tool economics.",
+    links: [
+      { label: 'GitHub — MeRezaRezaei/open-tool-economics', url: 'https://github.com/MeRezaRezaei/open-tool-economics' },
+      { label: 'Project site', url: 'https://merezarezaei.github.io/open-tool-economics/' },
+    ],
+    skills: ['Economics', 'Research', 'Writing'],
+  },
+  {
+    title: 'lawsearch — Legal Semantic Search (private)',
+    summary:
+      'Internal tool — Laravel semantic search over Iranian legal texts with Qdrant + Meilisearch and an embedding sidecar.',
+    links: [],
+    skills: ['Laravel', 'Qdrant', 'Meilisearch', 'Semantic Search'],
+  },
 ]
 
 export const experience: Experience[] = [
@@ -303,7 +337,7 @@ export const academicProfiles: AcademicProfile[] = [
 
 export const research: ResearchPaper[] = [
   {
-    title: 'Redefining Incentive: A Theory of Subjective Risk and Marginal Opportunities',
+    title: 'Redefining Incentive: A Theory of Competing Marginal Opportunities',
     period: '2025 | Preprint',
     description:
       'A comprehensive theoretical framework that redefines economic incentive as an internal, cognitive output based on a multi-layered behavioral model.',

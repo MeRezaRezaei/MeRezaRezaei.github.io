@@ -48,7 +48,7 @@ describe('App', () => {
     const text = wrapper.text()
     expect(text).toContain('MySQL Database Innovation')
     expect(text).toContain('OBJECT Table Type for AI-Centric Symbolic Databases')
-    expect(text).toContain('Redefining Incentive: A Theory of Subjective Risk and Marginal Opportunities')
+    expect(text).toContain('Redefining Incentive: A Theory of Competing Marginal Opportunities')
   })
 
   it('renders the footer with the contact email', () => {

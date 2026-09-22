@@ -18,6 +18,9 @@ import { projects } from '../data/resume'
           rel="noopener noreferrer"
         >{{ link.label }}</a>
       </div>
+      <div v-else-if="project.links && project.links.length === 0" class="project-links project-private">
+        Private
+      </div>
 
       <ul v-if="project.highlights && project.highlights.length" class="highlight-list">
         <li v-for="highlight in project.highlights" :key="highlight.url">

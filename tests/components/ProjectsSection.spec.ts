@@ -9,15 +9,28 @@ describe('ProjectsSection', () => {
     expect(wrapper.find('section#projects').exists()).toBe(true)
   })
 
-  it('renders all project titles in order', () => {
+  it('renders the original five project titles first, in order', () => {
     const titles = wrapper.findAll('h3.card-title').map((h) => h.text())
-    expect(titles).toEqual([
+    expect(titles.slice(0, 5)).toEqual([
       'MySQL Database Innovation',
       'Forex Trading Bots',
       'EconoVerse Community',
       'MenuDigi',
       'Entrepreneurial Exploration',
     ])
+  })
+
+  it('renders all project cards including the four new entries', () => {
+    const titles = wrapper.findAll('h3.card-title').map((h) => h.text())
+    expect(titles).toHaveLength(9)
+    for (const title of [
+      'pubg-sell.ir — Production Laravel Marketplace',
+      'teleframe — Telegram Engine & Framework (open source)',
+      'open-tool-economics (open source, research)',
+      'lawsearch — Legal Semantic Search (private)',
+    ]) {
+      expect(titles).toContain(title)
+    }
   })
 
   it('links to all four MySQL bug reports, EconoVerse and MenuDigi', () => {
@@ -33,6 +46,23 @@ describe('ProjectsSection', () => {
     }
     expect(hrefs).toContain('https://t.me/s/EconoVerseir')
     expect(hrefs).toContain('https://menudigi.ir/demo')
+  })
+
+  it('renders the links carried by the new project entries', () => {
+    const hrefs = wrapper.findAll('a').map((a) => a.attributes('href'))
+    expect(hrefs).toContain('https://pubg-sell.ir')
+    expect(hrefs).toContain('https://github.com/MeRezaRezaei/teleframe')
+    expect(hrefs).toContain('https://github.com/MeRezaRezaei/open-tool-economics')
+    expect(hrefs).toContain('https://merezarezaei.github.io/open-tool-economics/')
+  })
+
+  it('shows a Private indicator for the empty-links entry without crashing', () => {
+    const lawsearchCard = wrapper
+      .findAll('article.card')
+      .find((card) => card.find('h3.card-title').text() === 'lawsearch — Legal Semantic Search (private)')
+    expect(lawsearchCard).toBeDefined()
+    expect(lawsearchCard!.find('.project-private').text()).toBe('Private')
+    expect(lawsearchCard!.findAll('a')).toHaveLength(0)
   })
 
   it('renders skill chips with the first being Database Architecture', () => {

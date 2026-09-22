@@ -108,3 +108,24 @@ report at `docs/verbatim-report.md`.
   beacon (region1.google-analytics.com) aborting — headless-environment artifact (no consent), the
   gtag tag itself loads; first-focusable probe false-positive due to <link rel=... href> in head
   matching [href] — skip-link confirmed OK via real focus test.
+---
+
+# CYCLE 2 — verbatim 2026-09-22 (resume must shine; act as Reza; use knowledge-mem facts)
+
+## Goal 5 — Make the resume shine: surface Reza's real, verifiable substance from Nowledge Mem
+
+- [x] **Extracted from:** cycle-2 verbatim — "i assume you are me and you want to make my rsume
+  shine and you ahve all info about me in knowldgemem".
+- **Reality:** the live site (cycle 1) faithfully shows the old resume content, but Nowledge Mem
+  holds real, verifiable accomplishments the resume undersells. Acting as Reza (pragmatic,
+  result-driven), "shine" = the strongest true story: a production Laravel marketplace he built
+  and operates (pubg-sell.ir — game-account market, Saman payment settlement, 151 tests), an
+  open-source Laravel package (MeRezaRezaei/teleproto — Telegram MTProto facades), and a public
+  economics research project (MeRezaRezaei/open-tool-economics + subpage), beside the existing
+  MySQL feature requests and "Redefining Incentive" preprint.
+- **Objective:** VERIFY each candidate fact/link (HTTP 200, repo exists, real project) then add
+  the verified ones to the resume as real content — a production-experience/projects story told
+  in Reza's voice, with honest framing (side projects / open source / production systems),
+  keeping all existing content intact; data-driven (src/data/resume.ts), typed, tested.
+- **Success criteria:** every new link verified live (200) before inclusion; `npm test` passes
+  (existing 44 + new data/component tests); `npm run build` clean; site live after push.
