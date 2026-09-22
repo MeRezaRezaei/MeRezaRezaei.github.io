@@ -91,3 +91,107 @@ h3 {
   font-size: 0.78rem;
   padding: 0.15rem 0.65rem;
 }
+
+/* ---------------------------------------------------------------
+   Theme system
+---------------------------------------------------------------- */
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Dark mode — all components consume --* custom properties, so only
+   the tokens need overriding. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-dark: #93c5fd;
+    --border: #334155;
+    --chip-bg: #1e293b;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* Skip link — visually hidden until focused. Markup is injected by
+   App.vue; this stylesheet only styles the class. */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Small hero refinement within the existing design language */
+.site-header {
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print stylesheet — clean one-page resume */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .site-header {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 0 1rem !important;
+    padding: 0.5rem 0 !important;
+    text-shadow: none;
+  }
+
+  .site-header .academic-profiles a {
+    color: #000 !important;
+  }
+
+  .skip-link {
+    display: none;
+  }
+
+  .site-footer {
+    border-top: none !important;
+    color: #000;
+  }
+
+  .card {
+    box-shadow: none;
+  }
+
+  .section {
+    margin-top: 1rem;
+  }
+
+  .container {
+    padding: 0 0 1rem;
+  }
+}

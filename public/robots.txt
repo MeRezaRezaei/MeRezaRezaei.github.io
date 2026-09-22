@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://merezarezaei.github.io/sitemap.xml

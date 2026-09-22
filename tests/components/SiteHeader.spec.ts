@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest'
+import { mount } from '@vue/test-utils'
+import SiteHeader from '../../src/components/SiteHeader.vue'
+
+describe('SiteHeader', () => {
+  it('renders name, tagline and academic profile links', () => {
+    const wrapper = mount(SiteHeader)
+    expect(wrapper.find('h1').text()).toBe('Reza Rezaei')
+    expect(wrapper.text()).toContain('Backend Developer | Economics Student | Problem Solver')
+
+    const links = wrapper.findAll('a').map((a) => a.attributes('href'))
+    expect(links).toContain('https://osf.io/nqse8')
+    expect(links).toContain('https://orcid.org/0009-0001-7225-2608')
+    wrapper.findAll('a').forEach((a) => {
+      expect(a.attributes('target')).toBe('_blank')
+    })
+  })
+
+  it('renders a banner landmark with a labelled academic profiles nav', () => {
+    const wrapper = mount(SiteHeader)
+    expect(wrapper.find('header[role="banner"]').exists()).toBe(true)
+
+    const nav = wrapper.find('nav[aria-label="Academic profiles"]')
+    expect(nav.exists()).toBe(true)
+    expect(nav.find('a[href="https://osf.io/nqse8"]').exists()).toBe(true)
+    expect(nav.find('a[href="https://orcid.org/0009-0001-7225-2608"]').exists()).toBe(true)
+  })
+})

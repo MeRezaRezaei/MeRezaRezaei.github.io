@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest'
+import {
+  academicProfiles,
+  contact,
+  education,
+  experience,
+  languages,
+  profile,
+  projects,
+  research,
+  skillGroups,
+} from '../../src/data/resume'
+
+describe('resume data', () => {
+  it('has profile identity', () => {
+    expect(profile.name).toBe('Reza Rezaei')
+    expect(profile.tagline).toBe('Backend Developer | Economics Student | Problem Solver')
+    expect(profile.summary.length).toBeGreaterThan(200)
+  })
+
+  it('has two complete skill groups', () => {
+    expect(skillGroups).toHaveLength(2)
+    expect(skillGroups[0].title).toBe('Technical')
+    expect(skillGroups[0].skills).toHaveLength(9)
+    expect(skillGroups[1].title).toBe('Economic & Analytical')
+    expect(skillGroups[1].skills).toHaveLength(9)
+  })
+
+  it('has five projects with the four MySQL bug-report highlights', () => {
+    expect(projects).toHaveLength(5)
+    const mysql = projects[0]
+    expect(mysql.title).toBe('MySQL Database Innovation')
+    const highlights = mysql.highlights!
+    expect(highlights).toHaveLength(4)
+    expect(highlights.map((h) => h.url)).toEqual([
+      'https://bugs.mysql.com/bug.php?id=117920',
+      'https://bugs.mysql.com/bug.php?id=117899',
+      'https://bugs.mysql.com/bug.php?id=117910',
+      'https://bugs.mysql.com/bug.php?id=118027',
+    ])
+    expect(highlights.every((h) => h.verified)).toBe(true)
+  })
+
+  it('has four experience entries, freelance first', () => {
+    expect(experience).toHaveLength(4)
+    expect(experience[0].role).toBe('Freelance Backend Developer')
+    expect(experience[0].period).toBe('September 2021 - Present')
+  })
+
+  it('has eight education entries including certification refs', () => {
+    expect(education).toHaveLength(8)
+    const certs = education.find((e) => e.title === 'Technical Certifications')
+    expect(certs?.items).toHaveLength(6)
+  })
+
+  it('has languages and contact', () => {
+    expect(languages).toEqual(['English (Professional)', 'Persian (Native)'])
+    expect(contact.email).toBe('merezarezaei@gmail.com')
+  })
+
+  it('has two academic profiles with OSF and ORCID urls', () => {
+    expect(academicProfiles).toHaveLength(2)
+    expect(academicProfiles.map((a) => a.url)).toEqual([
+      'https://osf.io/nqse8',
+      'https://orcid.org/0009-0001-7225-2608',
+    ])
+  })
+
+  it('has one research paper with the OSF DOI url', () => {
+    expect(research).toHaveLength(1)
+    expect(research[0].doiUrl).toBe('https://doi.org/10.17605/OSF.IO/NQSE8')
+    expect(research[0].repository).toBe('Open Science Framework (OSF)')
+  })
+})
