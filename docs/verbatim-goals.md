@@ -164,7 +164,7 @@ report at `docs/verbatim-report.md`.
 
 ## Goal 8 — Surface "phrase": Reza's published Go language project
 
-- [ ] **Extracted from:** cycle-2 verbatim ("make my rsume shine ... you ahve all info about me in
+- [x] **Extracted from:** cycle-2 verbatim ("make my rsume shine ... you ahve all info about me in
   knowldgemem") + extraction #3: an independent repo scan contradicts "no facts left" — the entire
   resume lacks Go / language-design, yet MeRezaRezaei/phrase is public, verifiable (lexer, gate
   evaluator, internal/algebra/) and is the strongest available differentiator.
