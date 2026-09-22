@@ -22,11 +22,19 @@ describe('resume data', () => {
   })
 
   it('has two complete skill groups', () => {
-    expect(skillGroups).toHaveLength(2)
+    expect(skillGroups).toHaveLength(3)
     expect(skillGroups[0].title).toBe('Technical')
     expect(skillGroups[0].skills).toHaveLength(9)
     expect(skillGroups[1].title).toBe('Economic & Analytical')
     expect(skillGroups[1].skills).toHaveLength(9)
+  })
+
+  it('has an Infrastructure & DevOps skill group with the nine production-stack items', () => {
+    expect(skillGroups[2].title).toBe('Infrastructure & DevOps')
+    expect(skillGroups[2].skills).toHaveLength(9)
+    expect(skillGroups[2].skills.map((s) => s.name)).toContain('Nginx / HAProxy / Caddy')
+    expect(skillGroups[2].skills.map((s) => s.name)).toContain('Redis + Kafka Event Pipelines')
+    expect(skillGroups[2].skills.map((s) => s.name)).toContain('nftables + fail2ban Hardening')
   })
 
   it('has five projects with the four MySQL bug-report highlights', () => {
@@ -79,6 +87,9 @@ describe('resume data', () => {
   it('includes the four verified projects appended to the existing list', () => {
     const titles = projects.map((p) => p.title)
     expect(titles).toContain('pubg-sell.ir — Production Laravel Marketplace')
+    expect(projects.find((p) => p.title === 'pubg-sell.ir — Production Laravel Marketplace')?.summary).toContain(
+      'Operated on a 3-node Ubuntu 24.04 cluster',
+    )
     expect(titles).toContain('teleframe — Telegram Engine & Framework (open source)')
     expect(titles).toContain('open-tool-economics (open source, research)')
     expect(titles).toContain('lawsearch — Legal Semantic Search (private)')

@@ -129,3 +129,19 @@ report at `docs/verbatim-report.md`.
   keeping all existing content intact; data-driven (src/data/resume.ts), typed, tested.
 - **Success criteria:** every new link verified live (200) before inclusion; `npm test` passes
   (existing 44 + new data/component tests); `npm run build` clean; site live after push.
+
+## Goal 6 — Infrastructure & Ops depth story (skills-level truth)
+
+- [x] **Extracted from:** cycle-2 verbatim ("make my rsume shine ... you ahve all info about me in
+  knowldgemem") + reality after Goal 5: projects now show production substance, but the Technical
+  skills group still reads generic while Nowledge Mem holds the real ops story. A resume that shines
+  must tell that story where it is true.
+- **Objective:** add a data-driven **Infrastructure & DevOps** skill group to src/data/resume.ts
+  (3-node Ubuntu 24.04 baremetal cluster; Nginx/HAProxy/Caddy; Tailscale; nftables CDN whitelisting;
+  fail2ban; systemd automation; Redis + Kafka pipeline), rendered by the existing Skills section,
+  with honest framing (practiced at production scale, not job titles); keep the existing 2 skill
+  groups byte-identical. Also a one-line ops note under the pubg-sell.ir project (settlement
+  gateway + wallet internals stay REDACTED — public-facing framing only).
+- **Success criteria:** new group renders in the Skills section; tests updated (existing 2-groups
+  assertions preserved + new group asserted, 50 → ~56); `npm test` fully green; `npm run build`
+  clean; no fabricated titles (each skill traceable to Nowledge Mem facts); site live after push.

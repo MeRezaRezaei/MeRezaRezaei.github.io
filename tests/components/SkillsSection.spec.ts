@@ -7,12 +7,20 @@ describe('SkillsSection', () => {
     const wrapper = mount(SkillsSection)
     expect(wrapper.find('section#skills').exists()).toBe(true)
     const headings = wrapper.findAll('h3')
-    expect(headings.map((h) => h.text())).toEqual(['Technical', 'Economic & Analytical'])
+    expect(headings.map((h) => h.text())).toEqual(['Technical', 'Economic & Analytical', 'Infrastructure & DevOps'])
     const items = wrapper.findAll('li')
-    expect(items).toHaveLength(18)
+    expect(items).toHaveLength(27)
     expect(wrapper.text()).toContain('PHP (Laravel)')
     expect(wrapper.text()).toContain('MadelineProto')
     expect(wrapper.text()).toContain('Cross-Disciplinary Analysis')
+  })
+
+  it('renders the Infrastructure & DevOps group', () => {
+    const wrapper = mount(SkillsSection)
+    expect(wrapper.text()).toContain('Infrastructure & DevOps')
+    expect(wrapper.text()).toContain('Nginx / HAProxy / Caddy')
+    expect(wrapper.text()).toContain('Redis + Kafka Event Pipelines')
+    expect(wrapper.text()).toContain('Vault Secrets Management')
   })
 
   it('renders the cross-disciplinary entry with bold name and detail', () => {

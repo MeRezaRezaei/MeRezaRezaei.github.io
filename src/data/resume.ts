@@ -106,6 +106,20 @@ export const skillGroups: SkillGroup[] = [
       },
     ],
   },
+  {
+    title: 'Infrastructure & DevOps',
+    skills: [
+      { name: '3-Node Ubuntu 24.04 Baremetal Cluster' },
+      { name: 'Nginx / HAProxy / Caddy' },
+      { name: 'Tailscale Mesh Networking' },
+      { name: 'nftables + fail2ban Hardening' },
+      { name: 'systemd Service Automation' },
+      { name: 'Redis + Kafka Event Pipelines' },
+      { name: 'PostgreSQL' },
+      { name: 'Elasticsearch / Qdrant / Neo4j' },
+      { name: 'Vault Secrets Management' },
+    ],
+  },
 ]
 
 export const projects: Project[] = [
@@ -208,7 +222,7 @@ export const projects: Project[] = [
   {
     title: 'pubg-sell.ir — Production Laravel Marketplace',
     summary:
-      'A live Laravel marketplace I built and operate — game accounts, UC and courses — with unified payment settlement (Saman + BluePay), wallet balance guards and Jalali-month settlement cycles; DDD refactor guarded by 95 parity tests / 618 assertions.',
+      'A live Laravel marketplace I built and operate — game accounts, UC and courses — with unified payment settlement (Saman + BluePay), wallet balance guards and Jalali-month settlement cycles; DDD refactor guarded by 95 parity tests / 618 assertions. Operated on a 3-node Ubuntu 24.04 cluster behind HAProxy with nftables + fail2ban.',
     links: [{ label: 'pubg-sell.ir', url: 'https://pubg-sell.ir' }],
     skills: ['Laravel', 'MySQL', 'Payment Gateways', 'DDD'],
   },
