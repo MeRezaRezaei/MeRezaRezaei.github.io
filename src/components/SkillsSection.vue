@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { usePreferredReducedMotion } from '@vueuse/core'
 import gsap from 'gsap'
 import { Flip } from 'gsap/Flip'
@@ -7,6 +7,7 @@ import SectionShell from './SectionShell.vue'
 import { useResumeContent } from '../i18n'
 import type { SkillGroup } from '../i18n/types'
 import { ensureGsapPlugins } from '../lib/gsap'
+import { PERSONA_SKILL_TAB, usePersona } from '../lib/persona'
 
 const svgAttrs =
   'width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
@@ -26,22 +27,36 @@ const prefersReducedMotion = usePreferredReducedMotion()
 const rootRef = ref<HTMLElement | null>(null)
 let barContext: gsap.Context | undefined
 
-const activeGroup = ref<string | null>(null)
+// Tabs are index-based so filtering survives locale switches (group titles
+// are localized; indices are not) and persona paths can preselect a group.
+const activeGroup = ref<number | null>(null)
 
 const tabs = computed(() => [
-  { value: null as string | null, label: content.value.ui.allSkills },
-  ...content.value.skillGroups.map((group) => ({ value: group.title as string | null, label: group.title })),
+  { value: null as number | null, label: content.value.ui.allSkills },
+  ...content.value.skillGroups.map((group, index) => ({
+    value: index as number | null,
+    label: group.title,
+  })),
 ])
 
 const visibleGroups = computed(() =>
-  activeGroup.value
-    ? content.value.skillGroups.filter((group) => group.title === activeGroup.value)
-    : content.value.skillGroups,
+  activeGroup.value === null
+    ? content.value.skillGroups
+    : content.value.skillGroups.filter((_, index) => index === activeGroup.value),
+)
+
+const { activePersona } = usePersona()
+watch(
+  activePersona,
+  (persona) => {
+    if (persona) activeGroup.value = PERSONA_SKILL_TAB[persona]
+  },
+  { immediate: true },
 )
 
 // MASTER motion preset (Complex): GSAP Flip shared-element reflow when the
 // filter changes the panel set; final state renders immediately if skipped.
-async function selectGroup(value: string | null): Promise<void> {
+async function selectGroup(value: number | null): Promise<void> {
   if (activeGroup.value === value) return
   if (prefersReducedMotion.value) {
     activeGroup.value = value

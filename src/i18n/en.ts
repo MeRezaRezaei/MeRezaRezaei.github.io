@@ -58,7 +58,55 @@ export const en: ResumeContent = {
     viewProjects: 'View projects',
     contactMe: 'Get in touch',
     archTitle: 'Production architecture',
+    personaHeading: 'Start with your goal',
+    personaLead:
+      'Choose the path that matches what you need — the resume rearranges itself around it. Nothing is hidden; the rest is simply dimmed.',
+    personaAll: 'Show everything',
+    canDoForYou: 'What I can do for you',
+    navPaths: 'Paths',
   },
+  personas: [
+    {
+      id: 'economics',
+      label: 'Economics & Research',
+      tagline: 'Theory, markets, and incentive design — backed by published research.',
+      offers: [
+        'Economic research & publications (OSF preprint on incentive theory)',
+        'Market analysis, forecasting & financial modeling',
+        'Algorithmic trading systems (forex bots, Pine Script & MQL5)',
+        'Economic insight applied to product and strategy decisions',
+      ],
+      ctaLabel: 'Read the research',
+      ctaTarget: 'research',
+    },
+    {
+      id: 'development',
+      label: 'Development',
+      tagline: 'Production backend systems in Laravel, PHP and Go — running live today.',
+      offers: [
+        'Production Laravel platforms (pubg-sell.ir marketplace, MenuDigi)',
+        'Telegram engines & bots (teleframe — MTProto 2.0 + Bot API)',
+        'Database architecture — 4 verified MySQL feature proposals',
+        'Semantic search & proof-first tooling (Qdrant, Go)',
+      ],
+      ctaLabel: 'See the projects',
+      ctaTarget: 'projects',
+    },
+    {
+      id: 'devops',
+      label: 'DevOps & Infrastructure',
+      tagline: 'Baremetal clusters, proxies, pipelines and hardening — operated in production.',
+      offers: [
+        '3-node Ubuntu 24.04 clusters behind HAProxy',
+        'Reverse proxies & mesh networking (Nginx, Caddy, Tailscale)',
+        'Event & data pipelines (Redis, Kafka, PostgreSQL)',
+        'Search, vector & graph infrastructure (Elasticsearch, Qdrant, Neo4j)',
+        'Hardening & secrets (nftables, fail2ban, Vault)',
+      ],
+      ctaLabel: 'See the experience',
+      ctaTarget: 'experience',
+    },
+  ],
   skillGroups: [
     {
       title: 'Technical',

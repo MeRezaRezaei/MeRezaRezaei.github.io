@@ -55,6 +55,22 @@ export interface UiStrings {
   viewProjects: string
   contactMe: string
   archTitle: string
+  personaHeading: string
+  personaLead: string
+  personaAll: string
+  canDoForYou: string
+  navPaths: string
+}
+
+export type PersonaId = 'economics' | 'development' | 'devops'
+
+export interface Persona {
+  id: PersonaId
+  label: string
+  tagline: string
+  offers: string[]
+  ctaLabel: string
+  ctaTarget: string
 }
 
 export interface Skill {
@@ -119,6 +135,7 @@ export interface ResearchPaper {
 export interface ResumeContent {
   profile: Profile
   ui: UiStrings
+  personas: Persona[]
   skillGroups: SkillGroup[]
   projects: Project[]
   experience: Experience[]

@@ -15,6 +15,7 @@ const progress = computed(() => {
 })
 
 const navLinks = computed(() => [
+  { href: '#paths', label: content.value.ui.navPaths },
   { href: '#about', label: content.value.ui.navAbout },
   { href: '#skills', label: content.value.ui.navSkills },
   { href: '#projects', label: content.value.ui.navProjects },

@@ -58,7 +58,55 @@ export const fa: ResumeContent = {
     viewProjects: 'مشاهده پروژه‌ها',
     contactMe: 'تماس با من',
     archTitle: 'معماری پروداکشن',
+    personaHeading: 'با هدف‌تان شروع کنید',
+    personaLead:
+      'مسیری را انتخاب کنید که با نیازتان جور است — رزومه خودش را دور آن می‌چیند. هیچ‌چیز پنهان نیست؛ بقیه فقط کم‌رنگ می‌شود.',
+    personaAll: 'نمایش همه',
+    canDoForYou: 'کاری که می‌توانم برای شما انجام دهم',
+    navPaths: 'مسیرها',
   },
+  personas: [
+    {
+      id: 'economics',
+      label: 'اقتصاد و پژوهش',
+      tagline: 'نظریه، بازار و طراحی مشوق — با پشتوانهٔ پژوهش منتشرشده.',
+      offers: [
+        'پژوهش و مقالات اقتصادی (پیش‌چاپ OSF دربارهٔ نظریهٔ انگیزه)',
+        'تحلیل بازار، پیش‌بینی و مدل‌سازی مالی',
+        'سیستم‌های معاملات الگوریتمی (ربات‌های فارکس، Pine Script و MQL5)',
+        'بینش اقتصادی برای تصمیم‌های محصول و راهبرد',
+      ],
+      ctaLabel: 'خواندن پژوهش',
+      ctaTarget: 'research',
+    },
+    {
+      id: 'development',
+      label: 'توسعه',
+      tagline: 'سیستم‌های بک‌اند پروداکشن با Laravel و PHP و Go — همین حالا در حال اجرا.',
+      offers: [
+        'پلتفرم‌های پروداکشن Laravel (بازارگاه pubg-sell.ir و MenuDigi)',
+        'موتور و ربات تلگرام teleframe — ‏MTProto 2.0 + Bot API',
+        'معماری پایگاه داده — ۴ پیشنهاد تأییدشدهٔ MySQL',
+        'جست‌وجوی معنایی و ابزار اثبات‌محور (Qdrant و Go)',
+      ],
+      ctaLabel: 'مشاهده پروژه‌ها',
+      ctaTarget: 'projects',
+    },
+    {
+      id: 'devops',
+      label: 'DevOps و زیرساخت',
+      tagline: 'کلاسترهای Baremetal، پروکسی، خطوط داده و سخت‌سازی — اداره‌شده در پروداکشن.',
+      offers: [
+        'کلاسترهای سه‌گره‌ای Ubuntu 24.04 پشت HAProxy',
+        'پروکسی معکوس و شبکهٔ مش (Nginx، Caddy و Tailscale)',
+        'خطوط رویداد و داده (Redis، Kafka و PostgreSQL)',
+        'زیرساخت جست‌وجو، بردار و گراف (Elasticsearch، Qdrant و Neo4j)',
+        'سخت‌سازی و مدیریت اسرار (nftables، fail2ban و Vault)',
+      ],
+      ctaLabel: 'مشاهده سوابق کاری',
+      ctaTarget: 'experience',
+    },
+  ],
   skillGroups: [
     {
       title: 'فنی',

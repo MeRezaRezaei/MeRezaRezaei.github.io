@@ -111,6 +111,19 @@ h4 {
 
 .section {
   margin-top: 3.25rem;
+  transition:
+    opacity 0.5s ease,
+    filter 0.5s ease;
+}
+
+/* Persona paths: sections outside the chosen path dim (never hidden) */
+.section--dimmed {
+  opacity: 0.42;
+  filter: saturate(0.35);
+}
+
+.section--matched .section-title::after {
+  width: 140px;
 }
 
 .section-eyebrow {
@@ -158,7 +171,8 @@ html[dir='rtl'] .section-eyebrow {
   width: 64px;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-dark), var(--accent), #38bdf8);
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  transition: width 0.5s ease;
 }
 
 .card {
@@ -383,6 +397,15 @@ button:focus-visible,
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .persona-paths {
+    display: none !important;
+  }
+
+  .section--dimmed {
+    opacity: 1 !important;
+    filter: none !important;
   }
 
   .section {
