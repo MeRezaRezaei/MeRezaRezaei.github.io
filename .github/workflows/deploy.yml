@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Daily refresh of live data. GitHub auto-disables schedules after 60
+  # days without repo activity — see keepalive.yml, which prevents that.
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:

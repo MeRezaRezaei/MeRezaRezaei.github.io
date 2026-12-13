@@ -1,0 +1,58 @@
+name: Keepalive
+
+# GitHub auto-disables scheduled workflows in public repositories after
+# 60 days without repository activity ("disabled_inactivity"). That is
+# what silently stopped the daily deploy cron. This weekly check keeps
+# the repository "active": if the newest commit is 30+ days old it makes
+# one empty commit (which resets GitHub's inactivity clock) and kicks a
+# fresh deployment. When real commits are flowing it does nothing.
+
+on:
+  schedule:
+    - cron: '23 5 * * 1' # Mondays 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the keepalive commit
+  actions: write # dispatch a fresh deployment afterwards
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Check repository activity
+        id: activity
+        run: |
+          last_commit="$(git log -1 --format=%ct)"
+          now="$(date +%s)"
+          age_days="$(( (now - last_commit) / 86400 ))"
+          echo "Newest commit age: ${age_days} day(s)"
+          if [ "${age_days}" -ge 30 ]; then
+            echo "Repository is stale — recording activity and redeploying."
+            echo "stale=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "Repository is active (${age_days}d < 30d); nothing to do."
+            echo "stale=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Record activity (empty commit)
+        if: steps.activity.outputs.stale == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: keepalive (prevent scheduled-workflow auto-disable)"
+          git push
+
+      - name: Redeploy the site
+        if: steps.activity.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        # Token pushes intentionally do not trigger workflows; an explicit
+        # workflow_dispatch is the documented exception and always runs.
+        run: gh workflow run deploy.yml --ref main
