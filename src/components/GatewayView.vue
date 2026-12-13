@@ -219,12 +219,12 @@ function enter(id: CriterionId): void {
   transform: translateX(8px);
 }
 
-:global(html[dir='rtl']) .gateway-world:hover .gw-arrow,
-:global(html[dir='rtl']) .gateway-world:focus-visible .gw-arrow {
+:global(html[dir='rtl'] .gateway-world:hover .gw-arrow),
+:global(html[dir='rtl'] .gateway-world:focus-visible .gw-arrow) {
   transform: translateX(-8px) scaleX(-1);
 }
 
-:global(html[dir='rtl']) .gw-arrow {
+:global(html[dir='rtl'] .gw-arrow) {
   transform: scaleX(-1);
 }
 

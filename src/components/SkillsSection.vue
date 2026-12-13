@@ -267,7 +267,7 @@ onUnmounted(() => {
   transform-origin: left center;
 }
 
-:global(html[dir='rtl']) .skill-bar-fill {
+:global(html[dir='rtl'] .skill-bar-fill) {
   transform-origin: right center;
 }
 

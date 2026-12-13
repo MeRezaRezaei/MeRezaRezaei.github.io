@@ -109,7 +109,7 @@ function go(id: string): void {
   color: var(--accent);
 }
 
-:global(html[dir='rtl']) .map-arrow {
+:global(html[dir='rtl'] .map-arrow) {
   transform: scaleX(-1);
 }
 
@@ -118,7 +118,7 @@ function go(id: string): void {
     transform: rotate(90deg);
   }
 
-  :global(html[dir='rtl']) .map-arrow {
+  :global(html[dir='rtl'] .map-arrow) {
     transform: rotate(90deg) scaleX(-1);
   }
 }

@@ -297,8 +297,8 @@ onBeforeUnmount(() => {
   right: 0.9rem;
 }
 
-:global(html[dir='rtl']) .deck-prev svg,
-:global(html[dir='rtl']) .deck-next svg {
+:global(html[dir='rtl'] .deck-prev svg),
+:global(html[dir='rtl'] .deck-next svg) {
   transform: scaleX(-1);
 }
 

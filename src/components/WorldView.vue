@@ -212,7 +212,7 @@ function toggleNeed(index: number, persona: string): void {
   transform: scaleX(1);
 }
 
-:global(html[dir='rtl']) .world-back-icon {
+:global(html[dir='rtl'] .world-back-icon) {
   transform: scaleX(-1);
 }
 

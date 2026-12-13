@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 
 const root = resolve(__dirname, '..')
 const css = readFileSync(resolve(root, 'src/assets/main.css'), 'utf8')
@@ -39,6 +39,22 @@ describe('index.html', () => {
   it('advertises light and dark color-scheme', () => {
     expect(html).toContain('name="color-scheme"')
     expect(html).toContain('content="light dark"')
+  })
+
+  it('never partially wraps :global() after html[dir=rtl] (compiler drops the descendant, flipping <html>)', () => {
+    const offenders: string[] = []
+    const walk = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = join(dir, entry.name)
+        if (entry.isDirectory()) walk(path)
+        else if (entry.name.endsWith('.vue')) {
+          const source = readFileSync(path, 'utf8')
+          if (/:global\(html\[dir='rtl'\]\)\s/.test(source)) offenders.push(path)
+        }
+      }
+    }
+    walk(resolve(root, 'src'))
+    expect(offenders).toEqual([])
   })
 
   it('ships a boot watchdog so a stale cached shell self-heals instead of blanking', () => {
