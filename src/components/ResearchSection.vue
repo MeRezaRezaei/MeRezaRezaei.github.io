@@ -148,6 +148,10 @@ const reporter = mysqlReporterUrl()
   padding: 0.85rem 1rem;
 }
 
+.mysql-card p {
+  font-size: 0.92rem;
+}
+
 .research-description {
   font-size: 0.95rem;
 }

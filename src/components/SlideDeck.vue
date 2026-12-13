@@ -352,20 +352,21 @@ onBeforeUnmount(() => {
    the fixed stage without internal scrolling at desktop heights. */
 .deck :deep(.education-grid .card),
 .deck :deep(.timeline-card) {
-  padding: 0.85rem 1.05rem;
+  padding: 0.75rem 0.95rem;
 }
 
 .deck :deep(.education-grid .card-title) {
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 .deck :deep(.education-grid .meta) {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .deck :deep(.education-grid p),
 .deck :deep(.timeline-card p) {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .deck :deep([data-slide-id='languages'] .site-footer) {

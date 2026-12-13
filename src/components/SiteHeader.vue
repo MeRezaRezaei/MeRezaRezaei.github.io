@@ -486,8 +486,8 @@ onUnmounted(() => {
   --card-accent-dark: #7dd3fc;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: 0.85rem 1.1rem;
+  gap: 0.45rem;
+  padding: 0.8rem 1.05rem;
   background: #1b2336;
   border: 2px solid #475569;
   border-top: 6px solid var(--card-accent);
@@ -635,8 +635,8 @@ onUnmounted(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1.3rem;
-  margin-top: 0.7rem;
-  padding-top: 0.6rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
   border-top: 1px solid rgba(148, 163, 184, 0.35);
 }
 

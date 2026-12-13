@@ -16,7 +16,8 @@ const content = useResumeContent()
 <style scoped>
 /* Scene-filling layout: vertically centered in its fixed stage. */
 .section {
-  min-height: 100%;
+  /* Leave room for the contact footer sharing this scene. */
+  min-height: calc(100% - 6.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
