@@ -6,6 +6,7 @@ import ParticleField from './ParticleField.vue'
 import { useLocale, useResumeContent } from '../i18n'
 import { ensureGsapPlugins } from '../lib/gsap'
 import { scrollToId } from '../lib/scroll'
+import { setPersona } from '../lib/persona'
 
 const content = useResumeContent()
 const { locale } = useLocale()
@@ -217,6 +218,11 @@ onUnmounted(() => {
 function scrollToIdFromHero(id: string): void {
   scrollToId(id)
 }
+
+function choosePath(id: 'economics' | 'development' | 'devops'): void {
+  setPersona(id)
+  scrollToId('paths')
+}
 </script>
 
 <template>
@@ -246,6 +252,17 @@ function scrollToIdFromHero(id: string): void {
             </button>
             <button type="button" class="btn-ghost magnetic" @click="scrollToIdFromHero('contact')">
               {{ content.ui.contactMe }}
+            </button>
+          </div>
+          <div class="hero-paths hero-fade" role="group" :aria-label="content.ui.personaHeading">
+            <button
+              v-for="persona in content.personas"
+              :key="persona.id"
+              type="button"
+              class="hero-path-chip"
+              @click="choosePath(persona.id)"
+            >
+              {{ persona.label }}
             </button>
           </div>
           <ul class="hero-stats">
@@ -558,6 +575,36 @@ function scrollToIdFromHero(id: string): void {
 
 .btn-ghost:hover {
   background: rgba(34, 197, 94, 0.14);
+}
+
+.hero-paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+
+.hero-path-chip {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.1);
+  border: 2px solid rgba(34, 197, 94, 0.45);
+  border-radius: 8px;
+  padding: 0.5rem 1.05rem;
+  min-height: 44px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.hero-path-chip:hover {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #22c55e;
+  transform: translateY(-1px);
 }
 
 .hero-stats {

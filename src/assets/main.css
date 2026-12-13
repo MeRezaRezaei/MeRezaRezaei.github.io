@@ -421,6 +421,7 @@ button:focus-visible,
   .projects-grid,
   .mysql-grid,
   .education-grid,
+  .evidence-grid,
   .gh-list {
     grid-template-columns: 1fr !important;
   }

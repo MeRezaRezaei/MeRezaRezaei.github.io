@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useResumeContent } from '../i18n'
 import type { PersonaId } from '../i18n/types'
+import { contact } from '../data/resume'
 import { scrollToId } from '../lib/scroll'
 import { setPersona, usePersona } from '../lib/persona'
 
@@ -18,6 +19,12 @@ const personaIcons: Record<PersonaId, string> = {
 
 const selected = computed(
   () => content.value.personas.find((persona) => persona.id === activePersona.value) ?? null,
+)
+
+const mailHref = computed(() =>
+  selected.value
+    ? `mailto:${contact.email}?subject=${encodeURIComponent(selected.value.mailSubject)}`
+    : '#',
 )
 
 function selectPersona(id: PersonaId): void {
@@ -43,7 +50,7 @@ function selectPersona(id: PersonaId): void {
       >
         <span class="persona-icon" aria-hidden="true" v-html="personaIcons[persona.id]" />
         <span class="persona-label">{{ persona.label }}</span>
-        <span class="persona-tagline">{{ persona.tagline }}</span>
+        <span class="persona-tagline">{{ persona.situation }}</span>
       </button>
     </div>
 
@@ -52,8 +59,13 @@ function selectPersona(id: PersonaId): void {
         <h3 class="persona-panel-title">
           {{ content.ui.canDoForYou }} — {{ selected.label }}
         </h3>
-        <ul class="persona-offers">
-          <li v-for="offer in selected.offers" :key="offer">
+        <p class="persona-situation">
+          <span class="persona-situation-kicker">{{ content.ui.situationForYou }}:</span>
+          {{ selected.situation }}
+        </p>
+        <h4 class="persona-evidence-title">{{ content.ui.evidenceHeading }}</h4>
+        <ul class="persona-evidence">
+          <li v-for="item in selected.evidence" :key="item.text">
             <svg
               class="offer-check"
               width="18"
@@ -68,12 +80,23 @@ function selectPersona(id: PersonaId): void {
             >
               <path d="M20 6 9 17l-5-5" />
             </svg>
-            <span>{{ offer }}</span>
+            <span>
+              <a
+                v-if="item.href"
+                :href="item.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="evidence-link"
+                >{{ item.text }}</a
+              >
+              <template v-else>{{ item.text }}</template>
+            </span>
           </li>
         </ul>
       </div>
       <div class="persona-panel-side">
-        <button type="button" class="persona-cta" @click="scrollToId(selected.ctaTarget)">
+        <a class="persona-cta" :href="mailHref">{{ content.ui.contactMe }}</a>
+        <button type="button" class="persona-ghost" @click="scrollToId(selected.ctaTarget)">
           {{ selected.ctaLabel }}
         </button>
         <button type="button" class="persona-reset" @click="setPersona(null)">
@@ -116,7 +139,7 @@ html[dir='rtl'] .persona-title {
 
 .persona-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1rem;
 }
 
@@ -203,11 +226,35 @@ html[dir='rtl'] .persona-title {
 }
 
 .persona-panel-title {
-  margin: 0 0 0.9rem;
-  font-size: 1.2rem;
+  margin: 0 0 0.7rem;
+  font-size: 1.25rem;
 }
 
-.persona-offers {
+.persona-situation {
+  margin: 0 0 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.persona-situation-kicker {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.persona-evidence-title {
+  margin: 0 0 0.6rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+html[dir='rtl'] .persona-evidence-title {
+  letter-spacing: 0.03em;
+}
+
+.persona-evidence {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -216,7 +263,7 @@ html[dir='rtl'] .persona-title {
   padding: 0;
 }
 
-.persona-offers li {
+.persona-evidence li {
   display: flex;
   gap: 0.65rem;
   align-items: flex-start;
@@ -229,6 +276,17 @@ html[dir='rtl'] .persona-title {
   color: var(--accent);
 }
 
+.evidence-link {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.evidence-link:hover {
+  color: var(--accent);
+}
+
 .persona-panel-side {
   display: flex;
   flex-direction: column;
@@ -238,6 +296,9 @@ html[dir='rtl'] .persona-title {
 }
 
 .persona-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font: inherit;
   font-weight: 700;
   font-size: 0.98rem;
@@ -248,6 +309,7 @@ html[dir='rtl'] .persona-title {
   border: 2px solid var(--accent);
   border-radius: 8px;
   cursor: pointer;
+  text-decoration: none;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -256,15 +318,16 @@ html[dir='rtl'] .persona-title {
 .persona-cta:hover {
   transform: translate(-2px, -2px);
   box-shadow: var(--shadow-lift);
+  color: var(--on-accent);
 }
 
+.persona-ghost,
 .persona-reset {
   font: inherit;
   font-weight: 600;
   font-size: 0.92rem;
   min-height: 44px;
   padding: 0.6rem 1.2rem;
-  color: var(--text-muted);
   background: transparent;
   border: 2px solid var(--border);
   border-radius: 8px;
@@ -274,6 +337,15 @@ html[dir='rtl'] .persona-title {
     border-color 0.2s ease;
 }
 
+.persona-ghost {
+  color: var(--text);
+}
+
+.persona-reset {
+  color: var(--text-muted);
+}
+
+.persona-ghost:hover,
 .persona-reset:hover {
   color: var(--accent-dark);
   border-color: var(--accent);

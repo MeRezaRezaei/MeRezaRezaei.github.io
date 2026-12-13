@@ -7,6 +7,7 @@ import AboutSection from './components/AboutSection.vue'
 import SkillsSection from './components/SkillsSection.vue'
 import ProjectsSection from './components/ProjectsSection.vue'
 import GitHubActivity from './components/GitHubActivity.vue'
+import EvidenceSection from './components/EvidenceSection.vue'
 import ResearchSection from './components/ResearchSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
 import EducationSection from './components/EducationSection.vue'
@@ -37,6 +38,7 @@ onUnmounted(() => {
       <SkillsSection />
       <ProjectsSection />
       <GitHubActivity />
+      <EvidenceSection />
       <ResearchSection />
       <ExperienceSection />
       <EducationSection />

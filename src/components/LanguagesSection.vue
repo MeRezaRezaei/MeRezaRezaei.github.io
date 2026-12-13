@@ -6,7 +6,7 @@ const content = useResumeContent()
 </script>
 
 <template>
-  <SectionShell id="languages" index="08" :title="content.ui.languages">
+  <SectionShell id="languages" index="09" :title="content.ui.languages">
     <ul class="language-list">
       <li v-for="language in content.languages" :key="language">{{ language }}</li>
     </ul>

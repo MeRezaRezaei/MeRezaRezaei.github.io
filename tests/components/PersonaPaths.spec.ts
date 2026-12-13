@@ -28,8 +28,12 @@ describe('PersonaPaths', () => {
     expect(economics.attributes('aria-pressed')).toBe('true')
     const panel = wrapper.get('.persona-panel')
     expect(panel.text()).toContain('What I can do for you')
-    expect(panel.text()).toContain('OSF preprint on incentive theory')
+    expect(panel.text()).toContain('Published preprint')
+    expect(panel.text()).toContain('Why believe me — the evidence')
     expect(panel.text()).toContain('Read the research')
+    const mailto = panel.get('a.persona-cta')
+    expect(mailto.attributes('href')).toContain('mailto:merezarezaei@gmail.com')
+    expect(mailto.attributes('href')).toContain('Economics%20research%20collaboration')
     expect(localStorage.getItem('resume-persona')).toBe('economics')
     wrapper.unmount()
   })
@@ -41,7 +45,7 @@ describe('PersonaPaths', () => {
       .find((b) => b.text().includes('DevOps & Infrastructure'))!
     await devops.trigger('click')
     expect(wrapper.find('.persona-panel').exists()).toBe(true)
-    expect(wrapper.text()).toContain('3-node Ubuntu 24.04 clusters behind HAProxy')
+    expect(wrapper.text()).toContain('baremetal cluster behind HAProxy')
     await wrapper.get('button.persona-reset').trigger('click')
     expect(wrapper.find('.persona-panel').exists()).toBe(false)
     expect(localStorage.getItem('resume-persona')).toBeNull()
@@ -51,9 +55,12 @@ describe('PersonaPaths', () => {
   it('keeps en/fa persona structures in parity', () => {
     expect(fa.personas.map((p) => p.id)).toEqual(en.personas.map((p) => p.id))
     fa.personas.forEach((persona, index) => {
-      expect(persona.offers).toHaveLength(en.personas[index].offers.length)
+      expect(persona.evidence).toHaveLength(en.personas[index].evidence.length)
       expect(persona.ctaTarget).toBe(en.personas[index].ctaTarget)
+      expect(persona.mailSubject.length).toBeGreaterThan(0)
     })
+    expect(fa.evidenceItems).toHaveLength(en.evidenceItems.length)
+    expect(fa.situationFacts).toHaveLength(en.situationFacts.length)
   })
 })
 

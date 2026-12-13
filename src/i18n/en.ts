@@ -64,48 +64,154 @@ export const en: ResumeContent = {
     personaAll: 'Show everything',
     canDoForYou: 'What I can do for you',
     navPaths: 'Paths',
+    evidence: 'Proof, not promises',
+    verifyLabel: 'Verify',
+    situationFactsTitle: 'Situation at a glance',
+    evidenceHeading: 'Why believe me — the evidence',
+    situationForYou: 'Your situation',
   },
   personas: [
     {
       id: 'economics',
       label: 'Economics & Research',
       tagline: 'Theory, markets, and incentive design — backed by published research.',
-      offers: [
-        'Economic research & publications (OSF preprint on incentive theory)',
-        'Market analysis, forecasting & financial modeling',
-        'Algorithmic trading systems (forex bots, Pine Script & MQL5)',
-        'Economic insight applied to product and strategy decisions',
+      situation:
+        'You need economic analysis from someone who also understands the systems being analyzed — markets, incentives and technology in one frame.',
+      evidence: [
+        {
+          text: 'Published preprint: “Redefining Incentive” — OSF, DOI 10.17605/OSF.IO/NQSE8 (2025)',
+          href: 'https://doi.org/10.17605/OSF.IO/NQSE8',
+        },
+        {
+          text: 'Formal training: Sharif OCW “Principles of Economics” (Masoud Nili) and Sharif control management & planning',
+        },
+        {
+          text: 'EconoVerse — economic analysis and market discussion with a live community',
+          href: 'https://t.me/s/EconoVerseir',
+        },
+        {
+          text: 'Cross-disciplinary method: technical problems read through economics, economic scenarios read through technology',
+        },
       ],
       ctaLabel: 'Read the research',
       ctaTarget: 'research',
+      mailSubject: 'Economics research collaboration',
     },
     {
       id: 'development',
       label: 'Development',
       tagline: 'Production backend systems in Laravel, PHP and Go — running live today.',
-      offers: [
-        'Production Laravel platforms (pubg-sell.ir marketplace, MenuDigi)',
-        'Telegram engines & bots (teleframe — MTProto 2.0 + Bot API)',
-        'Database architecture — 4 verified MySQL feature proposals',
-        'Semantic search & proof-first tooling (Qdrant, Go)',
+      situation:
+        'You need a backend that works in production, not a demo — someone who ships it, operates it, and can prove both.',
+      evidence: [
+        {
+          text: 'Live production marketplace — pubg-sell.ir (payments, wallets, settlement cycles)',
+          href: 'https://pubg-sell.ir',
+        },
+        {
+          text: 'teleframe — open-source Telegram engine & framework (MTProto 2.0 + Bot API)',
+          href: 'https://github.com/MeRezaRezaei/teleframe',
+        },
+        {
+          text: '4 feature proposals marked Verified by MySQL (bugs 117920, 117899, 117910, 118027)',
+          href: 'https://bugs.mysql.com/search.php?reporter=18381328',
+        },
+        {
+          text: 'Certified since 2016: PHP, web development, C#, database management (TVTC reference codes below)',
+        },
       ],
       ctaLabel: 'See the projects',
       ctaTarget: 'projects',
+      mailSubject: 'Backend development engagement',
     },
     {
       id: 'devops',
       label: 'DevOps & Infrastructure',
       tagline: 'Baremetal clusters, proxies, pipelines and hardening — operated in production.',
-      offers: [
-        '3-node Ubuntu 24.04 clusters behind HAProxy',
-        'Reverse proxies & mesh networking (Nginx, Caddy, Tailscale)',
-        'Event & data pipelines (Redis, Kafka, PostgreSQL)',
-        'Search, vector & graph infrastructure (Elasticsearch, Qdrant, Neo4j)',
-        'Hardening & secrets (nftables, fail2ban, Vault)',
+      situation:
+        'You need infrastructure that stays up and stays secure — operated by the same person who built the system on top of it.',
+      evidence: [
+        {
+          text: 'pubg-sell.ir is served by a 3-node Ubuntu 24.04 baremetal cluster behind HAProxy',
+          href: 'https://pubg-sell.ir',
+        },
+        {
+          text: 'Production hardening: nftables + fail2ban, Vault secrets management, systemd automation',
+        },
+        {
+          text: 'Production data stack: Redis + Kafka pipelines, PostgreSQL, Elasticsearch, Qdrant, Neo4j',
+        },
+        {
+          text: 'Linux administration before backend work — Hackwartz (2020–2021), IT training background',
+        },
       ],
       ctaLabel: 'See the experience',
       ctaTarget: 'experience',
+      mailSubject: 'Infrastructure / DevOps engagement',
     },
+  ],
+  evidenceItems: [
+    {
+      title: 'pubg-sell.ir — live in production',
+      description:
+        'Laravel marketplace (accounts, UC, courses) with unified payment settlement, wallet balance guards and Jalali-month settlement cycles — operated on a 3-node Ubuntu 24.04 cluster behind HAProxy.',
+      href: 'https://pubg-sell.ir',
+      tags: ['development', 'devops'],
+    },
+    {
+      title: 'teleframe — open-source Telegram engine',
+      description:
+        'Unified Telegram engine & framework — MTProto 2.0 and Bot API in one package, published on GitHub.',
+      href: 'https://github.com/MeRezaRezaei/teleframe',
+      tags: ['development'],
+    },
+    {
+      title: 'MySQL — 4 proposals marked Verified',
+      description:
+        'Integrated data management & storage for AI, type-hinted dynamic columns, InnoDB v2 via symbolic links, and the OBJECT table type — all accepted as Verified on bugs.mysql.com.',
+      href: 'https://bugs.mysql.com/search.php?reporter=18381328',
+      tags: ['development'],
+    },
+    {
+      title: 'OSF preprint — incentive theory (2025)',
+      description:
+        '“Redefining Incentive: A Theory of Competing Marginal Opportunities” — incentive reframed as an internal, cognitive output. DOI 10.17605/OSF.IO/NQSE8.',
+      href: 'https://doi.org/10.17605/OSF.IO/NQSE8',
+      tags: ['economics'],
+    },
+    {
+      title: 'ORCID researcher record',
+      description: 'Public researcher identity 0009-0001-7225-2608, linked from this site’s header.',
+      href: 'https://orcid.org/0009-0001-7225-2608',
+      tags: ['economics'],
+    },
+    {
+      title: 'EconoVerse community',
+      description:
+        'Telegram community curated for economic analysis, market insights and financial discussion.',
+      href: 'https://t.me/s/EconoVerseir',
+      tags: ['economics'],
+    },
+    {
+      title: 'MenuDigi — live demo',
+      description:
+        'Laravel-based restaurant menu management platform — a running demo of full-stack product work.',
+      href: 'https://menudigi.ir/demo',
+      tags: ['development'],
+    },
+    {
+      title: 'TVTC technical certifications (2016)',
+      description:
+        'PHP Programming, Web Development (HTML/CSS/JavaScript), C# Windows Applications, Database Management (SQL Server), Linux/Unix Fundamentals, Computer Networks — listed with reference codes in Education below.',
+      tags: ['development', 'devops'],
+    },
+  ],
+  situationFacts: [
+    { label: 'Current role', value: 'Freelance backend developer — since September 2021' },
+    { label: 'Studying', value: 'Bachelor of Economics, Payam Noor University of Shiraz (2021–present)' },
+    { label: 'Operating', value: 'pubg-sell.ir — live Laravel marketplace on a 3-node Ubuntu 24.04 cluster' },
+    { label: 'Researching', value: 'Incentive economics — OSF preprint (2025), public ORCID record' },
+    { label: 'Building in public', value: 'teleframe on GitHub, 4 Verified MySQL proposals, live GitHub activity below' },
   ],
   skillGroups: [
     {

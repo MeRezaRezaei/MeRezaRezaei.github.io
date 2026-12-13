@@ -7,7 +7,7 @@ const content = useResumeContent()
 </script>
 
 <template>
-  <SectionShell id="education" index="07" :title="content.ui.education">
+  <SectionShell id="education" index="08" :title="content.ui.education">
     <div class="education-grid">
       <EntryCard
         v-for="entry in content.education"

@@ -64,48 +64,152 @@ export const fa: ResumeContent = {
     personaAll: 'نمایش همه',
     canDoForYou: 'کاری که می‌توانم برای شما انجام دهم',
     navPaths: 'مسیرها',
+    evidence: 'شاهد، نه وعده',
+    verifyLabel: 'راستی‌آزمایی',
+    situationFactsTitle: 'وضعیت در یک نگاه',
+    evidenceHeading: 'چرا باور کنید — شواهد',
+    situationForYou: 'وضعیت شما',
   },
   personas: [
     {
       id: 'economics',
       label: 'اقتصاد و پژوهش',
       tagline: 'نظریه، بازار و طراحی مشوق — با پشتوانهٔ پژوهش منتشرشده.',
-      offers: [
-        'پژوهش و مقالات اقتصادی (پیش‌چاپ OSF دربارهٔ نظریهٔ انگیزه)',
-        'تحلیل بازار، پیش‌بینی و مدل‌سازی مالی',
-        'سیستم‌های معاملات الگوریتمی (ربات‌های فارکس، Pine Script و MQL5)',
-        'بینش اقتصادی برای تصمیم‌های محصول و راهبرد',
+      situation:
+        'شما به تحلیل اقتصادی نیاز دارید از کسی که سیستم‌های مورد تحلیل را هم می‌فهمد — بازار، مشوق و فناوری در یک چارچوب.',
+      evidence: [
+        {
+          text: 'پیش‌چاپ منتشرشده: «بازتعریف انگیزه» — OSF، DOI 10.17605/OSF.IO/NQSE8 (۲۰۲۵)',
+          href: 'https://doi.org/10.17605/OSF.IO/NQSE8',
+        },
+        {
+          text: 'آموزش رسمی اقتصاد: اصول اقتصاد دانشگاه صنعتی شریف (OCW) با مسعود نیلی و مدیریت و برنامه‌ریزی کنترل شریف',
+        },
+        {
+          text: 'اجتماع EconoVerse — تحلیل اقتصادی و بحث بازار با اجتماعی زنده',
+          href: 'https://t.me/s/EconoVerseir',
+        },
+        {
+          text: 'روش میان‌رشته‌ای: مسائل فنی با نگاه اقتصادی و سناریوهای اقتصادی با نگاه فنی خوانده می‌شوند',
+        },
       ],
       ctaLabel: 'خواندن پژوهش',
       ctaTarget: 'research',
+      mailSubject: 'همکاری پژوهشی اقتصاد',
     },
     {
       id: 'development',
       label: 'توسعه',
       tagline: 'سیستم‌های بک‌اند پروداکشن با Laravel و PHP و Go — همین حالا در حال اجرا.',
-      offers: [
-        'پلتفرم‌های پروداکشن Laravel (بازارگاه pubg-sell.ir و MenuDigi)',
-        'موتور و ربات تلگرام teleframe — ‏MTProto 2.0 + Bot API',
-        'معماری پایگاه داده — ۴ پیشنهاد تأییدشدهٔ MySQL',
-        'جست‌وجوی معنایی و ابزار اثبات‌محور (Qdrant و Go)',
+      situation:
+        'شما به بک‌اندی نیاز دارید که در پروداکشن کار کند، نه نمونهٔ نمایشی — کسی که آن را می‌سازد، اداره می‌کند و هر دو را اثبات می‌کند.',
+      evidence: [
+        {
+          text: 'بازارگاه زندهٔ پروداکشن — pubg-sell.ir (پرداخت یکپارچه، کیف پول و تسویه)',
+          href: 'https://pubg-sell.ir',
+        },
+        {
+          text: 'teleframe — موتور و فریم‌ورک متن‌باز تلگرام (MTProto 2.0 + Bot API)',
+          href: 'https://github.com/MeRezaRezaei/teleframe',
+        },
+        {
+          text: '۴ پیشنهاد قابلیت با وضعیت تأییدشده از MySQL (باگ‌های 117920، 117899، 117910، 118027)',
+          href: 'https://bugs.mysql.com/search.php?reporter=18381328',
+        },
+        {
+          text: 'گواهینامه‌های فنی از ۲۰۱۶: PHP، توسعهٔ وب، C# و مدیریت پایگاه داده (کدهای مرجع در پایین صفحه)',
+        },
       ],
       ctaLabel: 'مشاهده پروژه‌ها',
       ctaTarget: 'projects',
+      mailSubject: 'قرارداد توسعهٔ بک‌اند',
     },
     {
       id: 'devops',
       label: 'DevOps و زیرساخت',
       tagline: 'کلاسترهای Baremetal، پروکسی، خطوط داده و سخت‌سازی — اداره‌شده در پروداکشن.',
-      offers: [
-        'کلاسترهای سه‌گره‌ای Ubuntu 24.04 پشت HAProxy',
-        'پروکسی معکوس و شبکهٔ مش (Nginx، Caddy و Tailscale)',
-        'خطوط رویداد و داده (Redis، Kafka و PostgreSQL)',
-        'زیرساخت جست‌وجو، بردار و گراف (Elasticsearch، Qdrant و Neo4j)',
-        'سخت‌سازی و مدیریت اسرار (nftables، fail2ban و Vault)',
+      situation:
+        'شما به زیرساختی نیاز دارید که روشن بماند و امن بماند — اداره‌شده توسط همان کسی که سیستم روی آن را ساخته است.',
+      evidence: [
+        {
+          text: 'pubg-sell.ir روی کلاستر Baremetal سه‌گره‌ای Ubuntu 24.04 پشت HAProxy اجرا می‌شود',
+          href: 'https://pubg-sell.ir',
+        },
+        {
+          text: 'سخت‌سازی در پروداکشن: nftables + fail2ban، مدیریت اسرار Vault و خودکارسازی systemd',
+        },
+        {
+          text: 'پشتهٔ دادهٔ پروداکشن: خطوط Redis + Kafka، PostgreSQL، Elasticsearch، Qdrant و Neo4j',
+        },
+        {
+          text: 'پیش از بک‌اند: مدیریت سرور لینوکس در Hackwartz (۲۰۲۰–۲۰۲۱) و سابقهٔ آموزش IT',
+        },
       ],
       ctaLabel: 'مشاهده سوابق کاری',
       ctaTarget: 'experience',
+      mailSubject: 'قرارداد زیرساخت / DevOps',
     },
+  ],
+  evidenceItems: [
+    {
+      title: 'pubg-sell.ir — زنده در پروداکشن',
+      description:
+        'بازارگاه Laravel (حساب بازی، UC و دوره‌ها) با تسویهٔ یکپارچهٔ پرداخت، محافظ موجودی کیف پول و چرخهٔ تسویهٔ ماه جلالی — اداره‌شده روی کلاستر سه‌گره‌ای Ubuntu 24.04 پشت HAProxy.',
+      href: 'https://pubg-sell.ir',
+      tags: ['development', 'devops'],
+    },
+    {
+      title: 'teleframe — موتور متن‌باز تلگرام',
+      description:
+        'موتور و فریم‌ورک یکپارچهٔ تلگرام — MTProto 2.0 و Bot API در یک پکیج، منتشرشده در گیت‌هاب.',
+      href: 'https://github.com/MeRezaRezaei/teleframe',
+      tags: ['development'],
+    },
+    {
+      title: 'MySQL — چهار پیشنهاد تأییدشده',
+      description:
+        'مدیریت و ذخیره‌سازی یکپارچه برای هوش مصنوعی، ستون‌های پویای نوع‌دار، InnoDB v2 با پیوند نمادین و نوع جدول OBJECT — هر چهار مورد با وضعیت تأییدشده در bugs.mysql.com.',
+      href: 'https://bugs.mysql.com/search.php?reporter=18381328',
+      tags: ['development'],
+    },
+    {
+      title: 'پیش‌چاپ OSF — نظریهٔ انگیزه (۲۰۲۵)',
+      description:
+        '«بازتعریف انگیزه: نظریه‌ای دربارهٔ فرصت‌های نهایی رقیب» — انگیزه به‌عنوان خروجی شناختی درونی. DOI: 10.17605/OSF.IO/NQSE8.',
+      href: 'https://doi.org/10.17605/OSF.IO/NQSE8',
+      tags: ['economics'],
+    },
+    {
+      title: 'سوابق پژوهشی ORCID',
+      description: 'هویت پژوهشی عمومی 0009-0001-7225-2608 — پیوست‌شده در سربرگ سایت.',
+      href: 'https://orcid.org/0009-0001-7225-2608',
+      tags: ['economics'],
+    },
+    {
+      title: 'اجتماع EconoVerse',
+      description: 'اجتماع تلگرامی برای تحلیل اقتصادی، بینش بازار و گفت‌وگوی مالی.',
+      href: 'https://t.me/s/EconoVerseir',
+      tags: ['economics'],
+    },
+    {
+      title: 'MenuDigi — دموی زنده',
+      description: 'پلتفرم مدیریت منوی رستوران مبتنی بر Laravel — نمونهٔ زندهٔ کار فول‌استک محصول.',
+      href: 'https://menudigi.ir/demo',
+      tags: ['development'],
+    },
+    {
+      title: 'گواهینامه‌های فنی TVTC (۲۰۱۶)',
+      description:
+        'برنامه‌نویسی PHP، توسعهٔ وب (HTML/CSS/JavaScript)، اپلیکیشن ویندوز C#، مدیریت پایگاه داده (SQL Server)، مبانی Linux/Unix و شبکه — با کد مرجع هر مورد در بخش تحصیلات پایین.',
+      tags: ['development', 'devops'],
+    },
+  ],
+  situationFacts: [
+    { label: 'نقش فعلی', value: 'توسعه‌دهندهٔ آزاد بک‌اند — از سپتامبر ۲۰۲۱' },
+    { label: 'در حال تحصیل', value: 'کارشناسی اقتصاد، دانشگاه پیام نور شیراز (۲۰۲۱–اکنون)' },
+    { label: 'در حال اداره', value: 'pubg-sell.ir — بازارگاه زندهٔ Laravel روی کلاستر سه‌گره‌ای Ubuntu 24.04' },
+    { label: 'در حال پژوهش', value: 'اقتصاد انگیزه — پیش‌چاپ OSF (۲۰۲۵) و سوابق عمومی ORCID' },
+    { label: 'ساختن در ملأعام', value: 'teleframe در گیت‌هاب، ۴ پیشنهاد تأییدشدهٔ MySQL و فعالیت زندهٔ گیت‌هاب در پایین' },
   ],
   skillGroups: [
     {

@@ -60,17 +60,41 @@ export interface UiStrings {
   personaAll: string
   canDoForYou: string
   navPaths: string
+  evidence: string
+  verifyLabel: string
+  situationFactsTitle: string
+  evidenceHeading: string
+  situationForYou: string
 }
 
 export type PersonaId = 'economics' | 'development' | 'devops'
+
+export interface PersonaEvidence {
+  text: string
+  href?: string
+}
 
 export interface Persona {
   id: PersonaId
   label: string
   tagline: string
-  offers: string[]
+  situation: string
+  evidence: PersonaEvidence[]
   ctaLabel: string
   ctaTarget: string
+  mailSubject: string
+}
+
+export interface EvidenceItem {
+  title: string
+  description: string
+  href?: string
+  tags: PersonaId[]
+}
+
+export interface SituationFact {
+  label: string
+  value: string
 }
 
 export interface Skill {
@@ -136,6 +160,8 @@ export interface ResumeContent {
   profile: Profile
   ui: UiStrings
   personas: Persona[]
+  evidenceItems: EvidenceItem[]
+  situationFacts: SituationFact[]
   skillGroups: SkillGroup[]
   projects: Project[]
   experience: Experience[]
