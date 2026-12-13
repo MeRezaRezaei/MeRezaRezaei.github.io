@@ -160,7 +160,19 @@ function nextProject(): void {
   margin: 0;
   overflow-y: auto;
   scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
   padding: 1.4rem 1.6rem;
+}
+
+/* Center short project content in its scene; auto margins collapse to 0
+   when content is taller than the slide (top stays reachable). */
+.project-card > .card-heading {
+  margin-block-start: auto;
+}
+
+.project-card > .chip-list:last-child {
+  margin-block-end: auto;
 }
 
 .project-card::-webkit-scrollbar {

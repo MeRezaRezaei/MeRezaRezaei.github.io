@@ -318,7 +318,6 @@ function onEdgeEnd(event: PointerEvent): void {
   scrollbar-width: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: 1.6rem 1.7rem;
   background: var(--surface);
   border: 2px solid var(--border);
@@ -334,6 +333,15 @@ function onEdgeEnd(event: PointerEvent): void {
 .world-need.active {
   border-color: var(--card-accent);
   box-shadow: 8px 8px 0 color-mix(in srgb, var(--card-accent) 30%, transparent);
+}
+
+/* Center short need content in its scene; auto margins collapse when tall. */
+.world-need > .need-short {
+  margin-block-start: auto;
+}
+
+.world-need > .need-mail:last-child {
+  margin-block-end: auto;
 }
 
 .need-short {

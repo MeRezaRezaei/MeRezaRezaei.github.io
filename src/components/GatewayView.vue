@@ -331,9 +331,15 @@ onBeforeUnmount(() => {
   }
 
   .gateway-world {
-    flex: none;
-    min-height: 38svh;
-    padding: 2rem 1.5rem;
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 1.6rem 1.4rem;
+    gap: 0.7rem;
+  }
+
+  .gw-icon {
+    width: 56px;
+    height: 56px;
   }
 
   .gateway-world:hover,
