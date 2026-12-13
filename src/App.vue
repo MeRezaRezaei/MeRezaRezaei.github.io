@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, watch, type Component } from 'vue'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SwiperSlide } from 'swiper/vue'
 import GatewayView from './components/GatewayView.vue'
 import WorldView from './components/WorldView.vue'
 import SlideDeck from './components/SlideDeck.vue'
@@ -95,22 +96,22 @@ onUnmounted(() => {
     <div v-show="view === 'resume'" class="view-resume">
       <SiteNav />
       <SlideDeck id="main-content" :active="view === 'resume'">
-        <div class="slide" data-slide-id="top">
+        <SwiperSlide class="slide" data-slide-id="top">
           <div class="slide-scroll">
             <SiteHeader />
           </div>
-        </div>
-        <div class="slide" data-slide-id="map">
+        </SwiperSlide>
+        <SwiperSlide class="slide" data-slide-id="map">
           <div class="slide-scroll">
             <SiteMap />
           </div>
-        </div>
-        <div class="slide" data-slide-id="paths">
+        </SwiperSlide>
+        <SwiperSlide class="slide" data-slide-id="paths">
           <div class="slide-scroll">
             <CriteriaPaths />
           </div>
-        </div>
-        <div
+        </SwiperSlide>
+        <SwiperSlide
           v-for="section in RESUME_STRUCTURE"
           :key="section.id"
           class="slide"
@@ -119,12 +120,12 @@ onUnmounted(() => {
           <div class="slide-scroll">
             <component :is="slideComponents[section.kind]" />
           </div>
-        </div>
-        <div class="slide" data-slide-id="contact">
+        </SwiperSlide>
+        <SwiperSlide class="slide" data-slide-id="contact">
           <div class="slide-scroll">
             <SiteFooter />
           </div>
-        </div>
+        </SwiperSlide>
       </SlideDeck>
     </div>
   </div>

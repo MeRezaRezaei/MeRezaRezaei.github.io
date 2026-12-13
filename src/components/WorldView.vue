@@ -1,19 +1,24 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Keyboard, Mousewheel } from 'swiper/modules'
+import 'swiper/css'
 import { useResumeContent } from '../i18n'
 import { contact } from '../data/resume'
 import { setPersona, usePersona } from '../lib/persona'
+import type { SwiperLike } from '../lib/swiper-types'
 
 const emit = defineEmits<{ back: []; resume: [] }>()
 
 const content = useResumeContent()
-const { activeCriterion, activePersona } = usePersona()
+const { activeCriterion } = usePersona()
 
 const criterion = computed(
   () => content.value.criteria.find((item) => item.id === activeCriterion.value) ?? null,
 )
 
-const openNeed = ref<number | null>(0)
+const swiperRef = ref<SwiperLike | null>(null)
+const activeNeedIndex = ref(0)
 
 const mailHref = computed(() =>
   criterion.value
@@ -21,11 +26,22 @@ const mailHref = computed(() =>
     : '#',
 )
 
-function toggleNeed(index: number, persona: string): void {
-  openNeed.value = openNeed.value === index ? null : index
-  if (openNeed.value === index) {
-    setPersona(persona as 'economics' | 'development' | 'devops')
-  }
+function onSwiper(swiper: SwiperLike): void {
+  swiperRef.value = swiper
+}
+
+function onNeedChange(swiper: SwiperLike): void {
+  activeNeedIndex.value = swiper.activeIndex
+  const need = criterion.value?.needs[swiper.activeIndex]
+  if (need) setPersona(need.persona)
+}
+
+function prevNeed(): void {
+  swiperRef.value?.slidePrev()
+}
+
+function nextNeed(): void {
+  swiperRef.value?.slideNext()
 }
 </script>
 
@@ -59,75 +75,84 @@ function toggleNeed(index: number, persona: string): void {
       </button>
     </div>
 
-    <div class="world-needs">
-      <article
-        v-for="(need, index) in criterion.needs"
-        :key="need.short"
-        class="world-need"
-        :class="{ open: openNeed === index, active: activePersona === need.persona && openNeed === index }"
+    <div class="world-needs-wrap">
+      <Swiper
+        :key="criterion.id"
+        direction="vertical"
+        class="world-swiper"
+        :slides-per-view="1"
+        :space-between="14"
+        :speed="620"
+        :mousewheel="{ forceToAxis: false, releaseOnEdges: true }"
+        :keyboard="{ enabled: true }"
+        :modules="[Mousewheel, Keyboard]"
+        :observer="true"
+        @swiper="onSwiper"
+        @slide-change="onNeedChange"
       >
+        <SwiperSlide
+          v-for="(need, index) in criterion.needs"
+          :key="need.short"
+          class="world-need-slide"
+        >
+          <article class="world-need" :class="{ active: activeNeedIndex === index }">
+            <p class="need-short">{{ need.short }}</p>
+            <h2 class="need-title">{{ need.need }}</h2>
+            <p class="need-why">
+              <span class="need-why-kicker">{{ content.ui.whyHim }}:</span>
+              {{ need.why }}
+            </p>
+            <ul class="need-proof">
+              <li v-for="proof in need.proof" :key="proof.text">
+                <svg
+                  class="need-check"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>
+                  <a
+                    v-if="proof.href"
+                    :href="proof.href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="need-proof-link"
+                    >{{ proof.text }}</a
+                  >
+                  <template v-else>{{ proof.text }}</template>
+                </span>
+              </li>
+            </ul>
+            <a class="need-mail" :href="mailHref">{{ content.ui.contactMe }}</a>
+          </article>
+        </SwiperSlide>
+      </Swiper>
+      <div class="world-need-controls">
         <button
           type="button"
-          class="need-tile"
-          :aria-expanded="openNeed === index"
-          @click="toggleNeed(index, need.persona)"
+          class="need-step"
+          :aria-label="content.ui.slidePrev"
+          @click="prevNeed"
         >
-          <span class="need-tile-main">
-            <span class="need-tile-title">{{ need.need }}</span>
-            <span class="need-tile-short">{{ need.short }}</span>
-          </span>
-          <svg
-            class="need-chevron"
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
         </button>
-        <div v-if="openNeed === index" class="need-detail">
-          <p class="need-detail-why">
-            <span class="need-why-kicker">{{ content.ui.whyHim }}:</span>
-            {{ need.why }}
-          </p>
-          <ul class="need-proof">
-            <li v-for="proof in need.proof" :key="proof.text">
-              <svg
-                class="need-check"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              <span>
-                <a
-                  v-if="proof.href"
-                  :href="proof.href"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="need-proof-link"
-                  >{{ proof.text }}</a
-                >
-                <template v-else>{{ proof.text }}</template>
-              </span>
-            </li>
-          </ul>
-          <a class="need-mail" :href="mailHref">{{ content.ui.contactMe }}</a>
-        </div>
-      </article>
+        <button
+          type="button"
+          class="need-step"
+          :aria-label="content.ui.slideNext"
+          @click="nextNeed"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -208,10 +233,6 @@ function toggleNeed(index: number, persona: string): void {
   transform: translateY(-1px);
 }
 
-.world-back-icon {
-  transform: scaleX(1);
-}
-
 :global(html[dir='rtl'] .world-back-icon) {
   transform: scaleX(-1);
 }
@@ -248,97 +269,73 @@ function toggleNeed(index: number, persona: string): void {
   text-wrap: balance;
 }
 
-.world-needs {
-  display: flex;
-  flex-direction: column;
+.world-needs-wrap {
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: 1rem;
+  align-items: stretch;
+  max-width: 920px;
+  margin: 0 auto;
   padding-bottom: 2.5rem;
 }
 
+.world-swiper {
+  height: min(560px, 72svh);
+  width: 100%;
+  min-width: 0;
+}
+
+.world-need-slide {
+  height: 100%;
+}
+
 .world-need {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 1.6rem 1.7rem;
   background: var(--surface);
   border: 2px solid var(--border);
   border-inline-start: 6px solid var(--card-accent);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
 }
 
-.world-need.open {
+.world-need::-webkit-scrollbar {
+  display: none;
+}
+
+.world-need.active {
   border-color: var(--card-accent);
   box-shadow: 8px 8px 0 color-mix(in srgb, var(--card-accent) 30%, transparent);
 }
 
-.need-tile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  min-height: 64px;
-  padding: 1.1rem 1.3rem;
-  font: inherit;
-  text-align: start;
-  color: var(--text);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-
-.need-tile-main {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  min-width: 0;
-}
-
-.need-tile-title {
+.need-short {
+  margin: 0 0 0.5rem;
   font-family: 'JetBrains Mono', Vazirmatn, monospace;
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-size: 0.8rem;
   font-weight: 700;
-  line-height: 1.4;
-  text-wrap: balance;
-}
-
-.need-tile-short {
-  font-size: 0.85rem;
-  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--card-accent-dark);
 }
 
-.need-chevron {
-  flex-shrink: 0;
-  color: var(--card-accent);
-  transition: transform 0.35s ease;
+html[dir='rtl'] .need-short {
+  text-transform: none;
 }
 
-.world-need.open .need-chevron {
-  transform: rotate(180deg);
+.need-title {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
-.need-detail {
-  padding: 0 1.3rem 1.3rem;
-  animation: need-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes need-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.need-detail-why {
-  margin: 0 0 0.9rem;
+.need-why {
+  margin: 0 0 1rem;
   color: var(--text-muted);
   line-height: 1.65;
-  max-width: 72ch;
+  max-width: 68ch;
 }
 
 .need-why-kicker {
@@ -351,7 +348,7 @@ function toggleNeed(index: number, persona: string): void {
   flex-direction: column;
   gap: 0.5rem;
   list-style: none;
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.2rem;
   padding: 0;
 }
 
@@ -401,5 +398,48 @@ function toggleNeed(index: number, persona: string): void {
   background: var(--card-accent-dark);
   transform: translate(-2px, -2px);
   color: #0f172a;
+}
+
+.world-need-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.need-step {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.need-step:hover {
+  border-color: var(--card-accent);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  .world-needs-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .world-need-controls {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .world-swiper {
+    height: min(520px, 68svh);
+  }
 }
 </style>

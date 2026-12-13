@@ -34,7 +34,7 @@ describe('App views (gateway → world → resume)', () => {
     expect(document.documentElement.dataset.criteria).toBe('it')
     expect(wrapper.find('.gateway-view').exists()).toBe(false)
     expect(wrapper.find('.world-view').exists()).toBe(true)
-    expect(wrapper.findAll('button.need-tile')).toHaveLength(4)
+    expect(wrapper.findAll('.world-need-slide')).toHaveLength(4)
     wrapper.unmount()
   })
 

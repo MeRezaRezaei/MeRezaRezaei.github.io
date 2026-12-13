@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import { getCurrentInstance, onBeforeUnmount, onMounted, ref } from 'vue'
-import gsap from 'gsap'
+import { getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { Swiper } from 'swiper/vue'
+import 'swiper/css'
 import { useResumeContent } from '../i18n'
-import { ensureGsapPlugins } from '../lib/gsap'
 import { registerDeckGoTo, unregisterDeckGoTo } from '../lib/scroll'
+import type { SwiperLike } from '../lib/swiper-types'
 
 const props = withDefaults(defineProps<{ active?: boolean }>(), { active: true })
 
 const content = useResumeContent()
 const containerRef = ref<HTMLElement | null>(null)
-const trackRef = ref<HTMLElement | null>(null)
+const swiperRef = ref<SwiperLike | null>(null)
+const activeIndex = ref(0)
+
+let wheelAccum = 0
+let wheelTimer: ReturnType<typeof setTimeout> | undefined
 
 // Count slides synchronously from slot VNodes so dots/arrows render with
 // correct bounds on first paint; onMounted re-measures authoritatively.
@@ -22,12 +27,6 @@ function countSlotSlides(): number {
 }
 
 const slideCount = ref(countSlotSlides())
-const activeIndex = ref(0)
-
-let animating = false
-let wheelAccum = 0
-let wheelTimer: ReturnType<typeof setTimeout> | undefined
-let pointerStart: { x: number; y: number } | null = null
 
 function prefersReducedMotion(): boolean {
   return (
@@ -37,54 +36,25 @@ function prefersReducedMotion(): boolean {
   )
 }
 
-function isDeckVisible(): boolean {
-  // Explicit activation from the app view state (the deck stays mounted
-  // while hidden in other views; layout measurement is unreliable there).
-  return props.active
-}
-
 function syncA11y(): void {
   containerRef.value?.querySelectorAll('.slide').forEach((slide, index) => {
     slide.setAttribute('aria-hidden', index === activeIndex.value ? 'false' : 'true')
   })
 }
 
-function applyTransform(animate: boolean): void {
-  const track = trackRef.value
-  const container = containerRef.value
-  if (!track || !container) return
-  const step = container.clientWidth || container.getBoundingClientRect().width
-  const x = -step * activeIndex.value
-  if (animate && !prefersReducedMotion() && step > 0) {
-    ensureGsapPlugins()
+function goTo(index: number): void {
+  if (!props.active) return
+  const target = Math.max(0, Math.min(slideCount.value - 1, index))
+  activeIndex.value = target
+  syncA11y()
+  const swiper = swiperRef.value
+  if (swiper) {
     try {
-      animating = true
-      gsap.to(track, {
-        x,
-        duration: 0.75,
-        ease: 'power3.inOut',
-        onComplete: () => {
-          animating = false
-        },
-      })
-      return
+      swiper.slideTo(target, prefersReducedMotion() ? 0 : 700)
     } catch {
-      animating = false
+      // Swiper settles on its next update cycle.
     }
   }
-  gsap.set(track, { x })
-}
-
-function goTo(index: number): void {
-  if (!isDeckVisible()) return
-  const target = Math.max(0, Math.min(slideCount.value - 1, index))
-  if (target === activeIndex.value) {
-    applyTransform(false)
-    return
-  }
-  activeIndex.value = target
-  applyTransform(true)
-  syncA11y()
 }
 
 function next(): void {
@@ -95,8 +65,34 @@ function prev(): void {
   goTo(activeIndex.value - 1)
 }
 
+function onSwiper(swiper: SwiperLike): void {
+  swiperRef.value = swiper
+  registerDeckGoTo(goTo)
+  syncA11y()
+}
+
+function onSlideChange(swiper: SwiperLike): void {
+  activeIndex.value = swiper.activeIndex
+  syncA11y()
+}
+
+watch(
+  () => props.active,
+  (isActive) => {
+    if (!isActive) return
+    nextTick(() => {
+      try {
+        swiperRef.value?.update()
+      } catch {
+        // Swiper re-measures on resize/observer mutations.
+      }
+      syncA11y()
+    })
+  },
+)
+
 function onKey(event: KeyboardEvent): void {
-  if (!isDeckVisible()) return
+  if (!props.active) return
   const rtl = document.documentElement.dir === 'rtl'
   if (event.key === 'ArrowRight') {
     event.preventDefault()
@@ -110,7 +106,7 @@ function onKey(event: KeyboardEvent): void {
 }
 
 function onWheel(event: WheelEvent): void {
-  if (!isDeckVisible() || animating) return
+  if (!props.active || swiperRef.value?.animating) return
   const dominant = Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX
   wheelAccum += dominant
   if (wheelTimer) clearTimeout(wheelTimer)
@@ -124,25 +120,12 @@ function onWheel(event: WheelEvent): void {
   wheelAccum = 0
 }
 
-function onPointerDown(event: PointerEvent): void {
-  pointerStart = { x: event.clientX, y: event.clientY }
-}
-
-function onPointerUp(event: PointerEvent): void {
-  if (!pointerStart || !isDeckVisible()) {
-    pointerStart = null
-    return
-  }
-  const dx = event.clientX - pointerStart.x
-  const dy = event.clientY - pointerStart.y
-  pointerStart = null
-  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return
-  if (dx < 0) next()
-  else prev()
-}
-
 function onResize(): void {
-  if (isDeckVisible()) applyTransform(false)
+  try {
+    swiperRef.value?.update()
+  } catch {
+    // No-op in non-visual environments.
+  }
 }
 
 onMounted(() => {
@@ -168,17 +151,23 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main
-    ref="containerRef"
-    class="deck"
-    dir="ltr"
-    @pointerdown="onPointerDown"
-    @pointerup="onPointerUp"
-    @pointercancel="pointerStart = null"
-  >
-    <div ref="trackRef" class="deck-track">
+  <main ref="containerRef" class="deck">
+    <Swiper
+      class="deck-swiper"
+      :slides-per-view="1"
+      :space-between="0"
+      :speed="700"
+      :resistance-ratio="0.65"
+      :threshold="8"
+      :long-swipes-ratio="0.25"
+      :observer="true"
+      :observe-parents="true"
+      :allow-touch-move="active"
+      @swiper="onSwiper"
+      @slide-change="onSlideChange"
+    >
       <slot />
-    </div>
+    </Swiper>
     <button
       type="button"
       class="deck-arrow deck-prev"
@@ -222,16 +211,12 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 
-.deck-track {
-  display: flex;
+.deck-swiper {
   height: 100%;
-  will-change: transform;
 }
 
 .deck :deep(.slide) {
-  width: 100%;
   height: 100%;
-  flex-shrink: 0;
   overflow: hidden;
   display: flex;
 }
