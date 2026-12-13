@@ -1,15 +1,26 @@
 <script setup lang="ts">
-import { contact, live } from '../data/resume'
+import { computed } from 'vue'
+import { contact, formatDateLocalized, live } from '../data/resume'
+import { useLocale, useResumeContent } from '../i18n'
+
+const content = useResumeContent()
+const { locale } = useLocale()
+
+const refreshedLabel = computed(() => {
+  const formatted = live.fetchedAtFormatted
+  if (!formatted) return null
+  return `${content.value.ui.dataRefreshed}: ${formatDateLocalized(formatted, locale.value) ?? formatted}`
+})
 </script>
 
 <template>
   <footer class="site-footer" role="contentinfo">
     <p>
-      Contact:
+      {{ content.ui.contactLabel }}:
       <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
     </p>
-    <p v-if="live.fetchedAtFormatted" class="freshness-line">
-      Data refreshed from live sources: {{ live.fetchedAtFormatted }}
+    <p v-if="refreshedLabel" class="freshness-line">
+      {{ refreshedLabel }}
     </p>
   </footer>
 </template>

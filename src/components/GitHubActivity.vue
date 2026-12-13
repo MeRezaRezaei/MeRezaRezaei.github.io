@@ -1,19 +1,23 @@
 <script setup lang="ts">
 import SectionShell from './SectionShell.vue'
-import { formatFetchedAt, liveReposForStrip } from '../data/resume'
+import { formatDateLocalized, liveReposForStrip } from '../data/resume'
+import { useLocale, useResumeContent } from '../i18n'
+
+const content = useResumeContent()
+const { locale } = useLocale()
 
 function updatedLabel(iso: string | null): string | null {
   if (!iso) return null
-  const formatted = formatFetchedAt(iso)
-  return formatted ? `Updated ${formatted}` : null
+  const formatted = formatDateLocalized(iso, locale.value)
+  return formatted ? `${content.value.ui.updated} ${formatted}` : null
 }
 
 const repos = liveReposForStrip()
 </script>
 
 <template>
-  <SectionShell v-if="repos.length" id="github-activity" title="GitHub Activity">
-    <p class="gh-caption">from live sources — updated with each deploy</p>
+  <SectionShell v-if="repos.length" id="github-activity" :title="content.ui.githubActivity">
+    <p class="gh-caption">{{ content.ui.fromLiveSources }}</p>
     <ul class="gh-list">
       <li v-for="repo in repos" :key="repo.name" class="gh-row">
         <a class="gh-name" :href="repo.htmlUrl" target="_blank" rel="noopener noreferrer">{{ repo.name }}</a>
@@ -23,7 +27,7 @@ const repos = liveReposForStrip()
       </li>
     </ul>
     <p class="gh-more">
-      <a href="https://github.com/MeRezaRezaei" target="_blank" rel="noopener noreferrer">More on GitHub</a>
+      <a href="https://github.com/MeRezaRezaei" target="_blank" rel="noopener noreferrer">{{ content.ui.moreOnGithub }}</a>
     </p>
   </SectionShell>
 </template>
@@ -48,6 +52,11 @@ const repos = liveReposForStrip()
   gap: 0.4rem;
   padding: 0.55rem 0;
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease, padding-inline-start 0.2s ease;
+}
+
+.gh-row:hover {
+  background: var(--chip-bg);
 }
 
 .gh-row:last-child {
@@ -73,7 +82,7 @@ const repos = liveReposForStrip()
 }
 
 .gh-chip-updated {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .gh-more {

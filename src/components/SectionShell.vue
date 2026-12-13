@@ -6,7 +6,7 @@ defineProps<{
 </script>
 
 <template>
-  <section :id="id" class="section">
+  <section :id="id" class="section" v-reveal>
     <h2 class="section-title">{{ title }}</h2>
     <slot />
   </section>

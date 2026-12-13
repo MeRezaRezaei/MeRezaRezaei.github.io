@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <article class="card">
+  <article class="card entry-card" v-reveal>
     <h3 class="card-title">{{ title }}</h3>
     <p v-if="meta" class="meta">{{ meta }}</p>
     <p v-if="description" class="entry-description">{{ description }}</p>
@@ -25,6 +25,6 @@ defineProps<{
 
 .entry-bullets {
   margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
+  padding-inline-start: 1.25rem;
 }
 </style>

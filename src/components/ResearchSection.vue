@@ -1,6 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import SectionShell from './SectionShell.vue'
-import { live, mysqlReporterUrl, projects, research } from '../data/resume'
+import { formatDateLocalized, live, mysqlReporterUrl } from '../data/resume'
+import { useLocale, useResumeContent } from '../i18n'
+
+const content = useResumeContent()
+const { locale } = useLocale()
 
 interface MysqlRow {
   id: number
@@ -13,60 +18,79 @@ function bugIdFromUrl(url: string): number {
   return match ? Number(match[1]) : 0
 }
 
-const mysqlRows: MysqlRow[] = (projects[0]?.highlights ?? []).map((highlight) => ({
-  id: bugIdFromUrl(highlight.url),
-  title: highlight.title.replace(/\s*\(Verified\)\s*$/, ''),
-  url: highlight.url,
-}))
+const mysqlRows = computed<MysqlRow[]>(() =>
+  (content.value.projects[0]?.highlights ?? []).map((highlight) => ({
+    id: bugIdFromUrl(highlight.url),
+    title: highlight.title.replace(/\s*(\(Verified\)|\(تأییدشده\))\s*$/, ''),
+    url: highlight.url,
+  })),
+)
 
 function mysqlLive(id: number) {
   return live.mysqlFor(id)
 }
 
+const fetchedLabel = computed(() => {
+  const formatted = live.fetchedAtFormatted
+  if (!formatted) return null
+  return `${content.value.ui.fetchedPrefix} ${formatDateLocalized(formatted, locale.value) ?? formatted}`
+})
+
 const reporter = mysqlReporterUrl()
 </script>
 
 <template>
-  <SectionShell id="research" title="Research and Publications">
-    <article v-for="paper in research" :key="paper.title" class="card">
+  <SectionShell id="research" :title="content.ui.research">
+    <article
+      v-for="paper in content.research"
+      :key="paper.title"
+      class="card"
+      v-reveal
+    >
       <h3 class="card-title">{{ paper.title }}</h3>
       <p class="meta">{{ paper.period }}</p>
       <p class="research-description">{{ paper.description }}</p>
       <p class="research-repository">
-        <strong>Repository:</strong> {{ paper.repository }}<br>
-        <strong>DOI:</strong>
+        <strong>{{ content.ui.repositoryLabel }}:</strong> {{ paper.repository }}<br>
+        <strong>{{ content.ui.doiLabel }}:</strong>
         <a :href="paper.doiUrl" target="_blank" rel="noopener noreferrer">{{ paper.doiUrl }}</a>
       </p>
     </article>
 
     <div class="mysql-block">
       <h3 class="mysql-block-title">
-        MySQL Bug Reports
+        {{ content.ui.mysqlReports }}
         <a
           v-if="reporter"
           class="mysql-reporter-link"
           :href="reporter"
           target="_blank"
           rel="noopener noreferrer"
-        >All reports by Reza Rezaei →</a>
+        >{{ content.ui.allReports }}</a>
       </h3>
-      <article v-for="row in mysqlRows" :key="row.id" :data-bug-id="row.id" class="card mysql-card">
+      <article
+        v-for="(row, index) in mysqlRows"
+        :key="row.id"
+        :data-bug-id="row.id"
+        class="card mysql-card"
+        v-reveal="Math.min(index * 70, 350)"
+      >
         <h4 class="card-title mysql-title">{{ row.title }}</h4>
         <p class="mysql-status-line">
           <span v-if="mysqlLive(row.id)" class="mysql-live-status">
-            Status: {{ mysqlLive(row.id)?.status }} — live
+            {{ content.ui.statusLabel }}: {{ mysqlLive(row.id)?.status }}{{ content.ui.liveSuffix }}
           </span>
-          <span v-else class="mysql-static-status">Status: Verified</span>
+          <span v-else class="mysql-static-status">{{ content.ui.statusLabel }}: {{ content.ui.verified }}</span>
           <span
-            v-if="mysqlLive(row.id)"
+            v-if="mysqlLive(row.id) && fetchedLabel"
             class="mysql-fetched"
             title="Data fetched from bugs.mysql.com"
-          >fetched {{ live.fetchedAtFormatted }}</span>
+          >{{ fetchedLabel }}</span>
           <span v-if="mysqlLive(row.id)?.version" class="mysql-meta">
-            Version: {{ mysqlLive(row.id)?.version }}
+            {{ content.ui.versionLabel }}: {{ mysqlLive(row.id)?.version }}
           </span>
           <span v-if="mysqlLive(row.id)?.lastModified" class="mysql-meta">
-            Modified: {{ mysqlLive(row.id)?.lastModified }}
+            {{ content.ui.modifiedLabel }}: {{ mysqlLive(row.id)?.lastModified }}
           </span>
         </p>
         <a :href="row.url" target="_blank" rel="noopener noreferrer">bugs.mysql.com #{{ row.id }}</a>
@@ -131,7 +155,7 @@ const reporter = mysqlReporterUrl()
   font-size: 0.8rem;
   font-weight: normal;
   color: var(--accent-dark);
-  margin-left: 0.75rem;
+  margin-inline-start: 0.75rem;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
 }

@@ -9,6 +9,8 @@ Personal resume site for Reza Rezaei — static, hosted on GitHub Pages, with co
   - `live.json.github` — public repos of `MeRezaRezaei` (lang, stars, last update, link).
   - `live.json.mysql` — requested MySQL features: number, title, status, last modified, one feature request per row.
 - Dark mode, accessibility (ARIA) and print stylesheet support.
+- Bilingual UI: English ⇄ فارسی (Persian) switcher in the sticky header (`src/i18n/en.ts` / `fa.ts`, typed `ResumeContent` shape). Persian renders full RTL (`dir="rtl"`, Vazirmatn) with Jalali dates via `Intl`; the choice persists in `localStorage` (`resume-locale`), default English. Legacy exports in `src/data/resume.ts` remain the English source.
+- Motion (all `prefers-reduced-motion`/`print` safe): animated gradient hero with floating orbs, typing role rotator and count-up stats, sticky nav with scroll-progress bar, `v-reveal` scroll-in sections/cards and `v-tilt` pointer tilt on project cards (`src/directives/effects.ts`), `@vueuse/core` for window scroll + reduced-motion.
 
 ## The live-data pipeline
 
@@ -36,4 +38,4 @@ npm run preview      # serve the built site
 
 ## Editing content
 
-Edit `src/data/resume.ts`, then rebuild. Nothing is ever fabricated — the only external data pulled is public (GitHub API, bugs.mysql.com).
+Edit `src/i18n/en.ts` and `src/i18n/fa.ts` (keep the two dictionaries structurally in parity — enforced by `tests/i18n/locale.spec.ts`), then rebuild. Live-data helpers stay in `src/data/resume.ts`. Nothing is ever fabricated — the only external data pulled is public (GitHub API, bugs.mysql.com).

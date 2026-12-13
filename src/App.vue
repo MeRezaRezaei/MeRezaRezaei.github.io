@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SiteNav from './components/SiteNav.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import AboutSection from './components/AboutSection.vue'
 import SkillsSection from './components/SkillsSection.vue'
@@ -9,11 +10,15 @@ import ExperienceSection from './components/ExperienceSection.vue'
 import EducationSection from './components/EducationSection.vue'
 import LanguagesSection from './components/LanguagesSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import { useResumeContent } from './i18n'
+
+const content = useResumeContent()
 </script>
 
 <template>
-  <div class="container">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="top" class="container">
+    <a class="skip-link" href="#main-content">{{ content.ui.skipToContent }}</a>
+    <SiteNav />
     <SiteHeader />
     <main id="main-content">
       <AboutSection />

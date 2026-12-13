@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import SectionShell from './SectionShell.vue'
-import { languages } from '../data/resume'
+import { useResumeContent } from '../i18n'
+
+const content = useResumeContent()
 </script>
 
 <template>
-  <SectionShell id="languages" title="Languages">
+  <SectionShell id="languages" :title="content.ui.languages">
     <ul class="language-list">
-      <li v-for="language in languages" :key="language">{{ language }}</li>
+      <li v-for="language in content.languages" :key="language">{{ language }}</li>
     </ul>
   </SectionShell>
 </template>
@@ -27,5 +29,12 @@ import { languages } from '../data/resume'
   border-radius: 999px;
   padding: 0.25rem 0.9rem;
   font-size: 0.9rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.language-list li:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent-dark);
 }
 </style>

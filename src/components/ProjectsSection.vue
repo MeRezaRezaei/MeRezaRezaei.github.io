@@ -1,6 +1,16 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import SectionShell from './SectionShell.vue'
-import { formatFetchedAt, live, projects, type LiveGithubEntry, type Project } from '../data/resume'
+import {
+  formatDateLocalized,
+  live,
+  type LiveGithubEntry,
+  type Project,
+} from '../data/resume'
+import { useLocale, useResumeContent } from '../i18n'
+
+const content = useResumeContent()
+const { locale } = useLocale()
 
 function githubRepoName(project: Project): string | null {
   const githubLink = (project.links ?? []).find((link) => link.url.includes('github.com/'))
@@ -10,25 +20,33 @@ function githubRepoName(project: Project): string | null {
 }
 
 function formatDateField(iso: string): string {
-  return formatFetchedAt(iso) ?? iso
+  return formatDateLocalized(iso, locale.value) ?? iso
 }
 
-const projectEntries = projects.map((project) => {
-  const name = githubRepoName(project)
-  const githubLive: LiveGithubEntry | undefined = name ? live.githubFor(name) : undefined
-  return { project, githubLive }
-})
+const projectEntries = computed(() =>
+  content.value.projects.map((project) => {
+    const name = githubRepoName(project)
+    const githubLive: LiveGithubEntry | undefined = name ? live.githubFor(name) : undefined
+    return { project, githubLive }
+  }),
+)
 </script>
 
 <template>
-  <SectionShell id="projects" title="Projects & Initiatives">
-    <article v-for="{ project, githubLive } in projectEntries" :key="project.title" class="card">
+  <SectionShell id="projects" :title="content.ui.projects">
+    <article
+      v-for="({ project, githubLive }, index) in projectEntries"
+      :key="project.title"
+      class="card project-card"
+      v-reveal="Math.min(index * 70, 350)"
+      v-tilt
+    >
       <div class="card-heading">
         <h3 class="card-title">{{ project.title }}</h3>
         <div v-if="githubLive" class="live-badges">
           <span v-if="githubLive.language" class="live-badge live-badge-language">{{ githubLive.language }}</span>
           <span v-if="githubLive.stars > 0" class="live-badge live-badge-stars">{{ githubLive.stars }} ★</span>
-          <span v-if="githubLive.updatedAt" class="live-badge live-badge-updated">Updated {{ formatDateField(githubLive.updatedAt) }}</span>
+          <span v-if="githubLive.updatedAt" class="live-badge live-badge-updated">{{ content.ui.updated }} {{ formatDateField(githubLive.updatedAt) }}</span>
         </div>
       </div>
       <p class="project-summary">{{ project.summary }}</p>
@@ -43,7 +61,7 @@ const projectEntries = projects.map((project) => {
         >{{ link.label }}</a>
       </div>
       <div v-else-if="project.links && project.links.length === 0" class="project-links project-private">
-        Private
+        {{ content.ui.private }}
       </div>
 
       <ul v-if="project.highlights && project.highlights.length" class="highlight-list">
@@ -75,7 +93,7 @@ const projectEntries = projects.map((project) => {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.3rem;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .live-badge {
@@ -101,12 +119,12 @@ const projectEntries = projects.map((project) => {
 }
 
 .project-links a {
-  margin-right: 1rem;
+  margin-inline-end: 1rem;
 }
 
 .highlight-list {
   margin: 0.75rem 0 0;
-  padding-left: 1.25rem;
+  padding-inline-start: 1.25rem;
 }
 
 .highlight-list li {

@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import SectionShell from './SectionShell.vue'
 import EntryCard from './EntryCard.vue'
-import { experience } from '../data/resume'
+import { useResumeContent } from '../i18n'
+
+const content = useResumeContent()
 </script>
 
 <template>
-  <SectionShell id="experience" title="Professional Experience">
+  <SectionShell id="experience" :title="content.ui.experience">
     <EntryCard
-      v-for="job in experience"
+      v-for="job in content.experience"
       :key="job.role"
       :title="job.role"
       :meta="[job.company, job.period].filter(Boolean).join(' | ')"
