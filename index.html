@@ -66,6 +66,34 @@
   </head>
   <body>
     <div id="app"></div>
+    <div
+      id="boot-fallback"
+      style="display: none; min-height: 60vh; align-items: center; justify-content: center; text-align: center; padding: 2rem; font-family: system-ui, sans-serif"
+    >
+      <p>
+        The latest version did not load.
+        <a href="/?v=reload">Tap to reload</a>
+      </p>
+    </div>
+    <script>
+      // Boot watchdog: GitHub Pages replaces hashed assets on every deploy
+      // while index.html may be served from cache for up to 10 minutes. If
+      // the cached shell points at a deleted bundle, #app stays empty —
+      // reload once (fresh index), then offer a manual cache-busting link.
+      setTimeout(function () {
+        var app = document.getElementById('app');
+        if (!app || app.childElementCount > 0) return;
+        try {
+          if (!window.sessionStorage.getItem('boot-retry')) {
+            window.sessionStorage.setItem('boot-retry', '1');
+            window.location.reload();
+            return;
+          }
+        } catch (e) {}
+        var fallback = document.getElementById('boot-fallback');
+        if (fallback) fallback.style.display = 'flex';
+      }, 4000);
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

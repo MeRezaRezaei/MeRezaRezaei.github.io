@@ -40,4 +40,9 @@ describe('index.html', () => {
     expect(html).toContain('name="color-scheme"')
     expect(html).toContain('content="light dark"')
   })
+
+  it('ships a boot watchdog so a stale cached shell self-heals instead of blanking', () => {
+    expect(html).toContain('id="boot-fallback"')
+    expect(html).toContain('boot-retry')
+  })
 })
