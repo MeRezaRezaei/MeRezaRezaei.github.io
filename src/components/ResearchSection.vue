@@ -108,7 +108,7 @@ const reporter = mysqlReporterUrl()
 
 .research-featured {
   border: 2px solid var(--accent);
-  padding: 1.5rem 1.75rem;
+  padding: 1.15rem 1.35rem;
   background: linear-gradient(
     135deg,
     var(--surface),
@@ -141,6 +141,11 @@ const reporter = mysqlReporterUrl()
 
 .mysql-title {
   margin-bottom: 0.35rem;
+  font-size: 1rem;
+}
+
+.mysql-card {
+  padding: 1rem 1.15rem;
 }
 
 .mysql-status-line {

@@ -52,7 +52,7 @@ function clearAll(): void {
     <h2 class="persona-title">{{ content.ui.criteriaHeading }}</h2>
     <p class="persona-lead">{{ content.ui.criteriaLead }}</p>
 
-    <div class="criteria-grid" role="group" :aria-label="content.ui.criteriaHeading">
+    <div v-if="!selected" class="criteria-grid" role="group" :aria-label="content.ui.criteriaHeading">
       <button
         v-for="criterion in content.criteria"
         :key="criterion.id"
@@ -252,8 +252,8 @@ html[dir='rtl'] .persona-title {
 
 .needs-panel {
   --card-accent: #38bdf8;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
   margin-top: 1.5rem;
   animation: persona-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -390,10 +390,17 @@ html[dir='rtl'] .persona-title {
 }
 
 .needs-panel-foot {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
   align-items: center;
+}
+
+@media (max-width: 860px) {
+  .needs-panel {
+    grid-template-columns: 1fr;
+  }
 }
 
 .persona-cta {

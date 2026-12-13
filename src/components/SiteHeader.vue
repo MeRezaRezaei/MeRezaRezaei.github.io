@@ -408,7 +408,7 @@ onUnmounted(() => {
 
 .site-header-name {
   margin: 0;
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.3rem);
   font-weight: 700;
   line-height: 1.05;
   text-shadow: 0 3px 18px rgba(15, 23, 42, 0.4);
@@ -457,7 +457,7 @@ onUnmounted(() => {
 
 .hero-situation {
   margin: 0.7rem 0 0;
-  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
   line-height: 1.65;
   color: #cbd5e1;
   max-width: 72ch;
@@ -487,7 +487,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  padding: 1.05rem 1.2rem;
+  padding: 0.95rem 1.15rem;
   background: #1b2336;
   border: 2px solid #475569;
   border-top: 6px solid var(--card-accent);
@@ -635,8 +635,8 @@ onUnmounted(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1.3rem;
-  margin-top: 1.1rem;
-  padding-top: 0.8rem;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
   border-top: 1px solid rgba(148, 163, 184, 0.35);
 }
 

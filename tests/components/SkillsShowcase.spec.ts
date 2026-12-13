@@ -3,15 +3,12 @@ import { mount } from '@vue/test-utils'
 import SkillsSection from '../../src/components/SkillsSection.vue'
 
 describe('SkillsSection showcase', () => {
-  it('shows every group by default', () => {
+  it('defaults to the Technical group so the scene fits the stage', () => {
     const wrapper = mount(SkillsSection)
-    expect(wrapper.findAll('h3').map((h) => h.text())).toEqual([
-      'Technical',
-      'Economic & Analytical',
-      'Infrastructure & DevOps',
-    ])
-    expect(wrapper.findAll('li')).toHaveLength(27)
+    expect(wrapper.findAll('h3').map((h) => h.text())).toEqual(['Technical'])
+    expect(wrapper.findAll('li')).toHaveLength(9)
     expect(wrapper.text()).toContain('full toolkit')
+    expect(wrapper.text()).toContain('PHP (Laravel)')
   })
 
   it('filters to one group when its tab is clicked', async () => {

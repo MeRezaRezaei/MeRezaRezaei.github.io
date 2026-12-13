@@ -29,7 +29,9 @@ let barContext: gsap.Context | undefined
 
 // Tabs are index-based so filtering survives locale switches (group titles
 // are localized; indices are not) and persona paths can preselect a group.
-const activeGroup = ref<number | null>(null)
+// Default to the first group so the scene fits the fixed stage; "All" and
+// persona paths preselect explicitly.
+const activeGroup = ref<number | null>(0)
 
 const tabs = computed(() => [
   { value: null as number | null, label: content.value.ui.allSkills },

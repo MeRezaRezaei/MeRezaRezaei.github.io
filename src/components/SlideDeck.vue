@@ -345,6 +345,20 @@ onBeforeUnmount(() => {
 
 .deck :deep(.site-header) {
   margin: 0;
+  padding-top: 1rem;
+}
+
+/* Stage density: long scenes (education, experience) compact so they fit
+   the fixed stage without internal scrolling at desktop heights. */
+.deck :deep(.education-grid .card),
+.deck :deep(.timeline-card) {
+  padding: 0.95rem 1.15rem;
+}
+
+@media (max-width: 760px) {
+  .deck :deep(.slide-scroll) {
+    padding-inline: 3.25rem;
+  }
 }
 
 .deck-jump {
