@@ -323,7 +323,7 @@ onBeforeUnmount(() => {
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
-  padding: 1rem clamp(1rem, 3vw, 2.5rem) 4.5rem;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem) 6.5rem;
   /* Focus-not-obscured (WCAG 2.2 AA): keep focused content clear of the
      persistent jump buttons (top) and dots pill (bottom). */
   scroll-padding-top: 4rem;
