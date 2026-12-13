@@ -10,7 +10,8 @@ Personal resume site for Reza Rezaei — static, hosted on GitHub Pages, with co
   - `live.json.mysql` — requested MySQL features: number, title, status, last modified, one feature request per row.
 - Dark mode, accessibility (ARIA) and print stylesheet support.
 - Bilingual UI: English ⇄ فارسی (Persian) switcher in the sticky header (`src/i18n/en.ts` / `fa.ts`, typed `ResumeContent` shape). Persian renders full RTL (`dir="rtl"`, Vazirmatn) with Jalali dates via `Intl`; the choice persists in `localStorage` (`resume-locale`), default English. Legacy exports in `src/data/resume.ts` remain the English source.
-- Motion (all `prefers-reduced-motion`/`print` safe): animated gradient hero with floating orbs, typing role rotator and count-up stats, sticky nav with scroll-progress bar, `v-reveal` scroll-in sections/cards and `v-tilt` pointer tilt on project cards (`src/directives/effects.ts`), `@vueuse/core` for window scroll + reduced-motion.
+- Motion (all `prefers-reduced-motion`/`print` safe): full-screen animated hero — interactive canvas particle field (`ParticleField.vue`, links to cursor), GSAP letter-stagger name entrance, typing role rotator, GSAP count-up stats, parallax orbs/content, skills marquee; Lenis smooth scrolling synced with GSAP ScrollTrigger (`src/lib/scroll.ts`); skills showcase with filter tabs and staggered chips; experience timeline with scroll-drawn rail; sticky nav with scroll-progress bar; `v-reveal` scroll-in, `v-tilt` + `v-spotlight` cards (`src/directives/effects.ts`); `@vueuse/core` for window scroll + reduced-motion. GSAP registration is environment-guarded (`src/lib/gsap.ts`) so non-visual runtimes degrade to static content.
+- Deployment never stalls: daily cron deploy plus a weekly Keepalive workflow (`.github/workflows/keepalive.yml`) that records an empty commit only when the repo is 30+ days stale, preventing GitHub's 60-day scheduled-workflow auto-disable.
 
 ## The live-data pipeline
 

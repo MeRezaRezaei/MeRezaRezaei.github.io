@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useWindowScroll } from '@vueuse/core'
 import { useLocale, useResumeContent } from '../i18n'
+import { scrollToId } from '../lib/scroll'
 
 const content = useResumeContent()
 const { locale, toggleLocale } = useLocale()
@@ -25,15 +26,21 @@ const navLinks = computed(() => [
 const switchLabel = computed(() =>
   locale.value === 'en' ? content.value.ui.switchToFa : content.value.ui.switchToEn,
 )
+
+function onNavClick(event: MouseEvent, href: string): void {
+  if (scrollToId(href.slice(1))) {
+    event.preventDefault()
+  }
+}
 </script>
 
 <template>
   <div class="site-nav">
     <nav class="site-nav-inner" aria-label="Primary">
-      <a class="site-nav-brand" href="#top">{{ content.profile.name }}</a>
+      <a class="site-nav-brand" href="#top" @click="onNavClick($event, '#top')">{{ content.profile.name }}</a>
       <ul class="site-nav-links">
         <li v-for="link in navLinks" :key="link.href">
-          <a :href="link.href">{{ link.label }}</a>
+          <a :href="link.href" @click="onNavClick($event, link.href)">{{ link.label }}</a>
         </li>
       </ul>
       <button

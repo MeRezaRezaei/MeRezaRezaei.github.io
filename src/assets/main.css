@@ -66,6 +66,25 @@ a:hover {
   color: #fff;
 }
 
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-dark), var(--accent));
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
 .container {
   max-width: 880px;
   margin: 0 auto;
@@ -90,10 +109,14 @@ h4 {
 }
 
 .section-title {
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   margin: 0 0 1rem;
   padding-bottom: 0.65rem;
   position: relative;
+  background: linear-gradient(90deg, var(--text) 55%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Gradient accent bar under section titles */
@@ -286,10 +309,19 @@ button:focus-visible,
     color: #000 !important;
   }
 
+  .section-title {
+    background: none !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000;
+  }
+
   .site-nav,
   .scroll-hint,
   .scroll-progress,
   .orb,
+  .particle-field,
+  .particle-wrap,
+  .marquee,
   .hero-typed,
   .hero-stats {
     display: none !important;

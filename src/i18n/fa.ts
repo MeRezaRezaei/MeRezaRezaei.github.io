@@ -51,6 +51,9 @@ export const fa: ResumeContent = {
     statsProjects: 'پروژه',
     statsVerified: 'گزارش تأییدشدهٔ MySQL',
     statsSkills: 'مهارت فهرست‌شده',
+    allSkills: 'همه',
+    skillsLead:
+      'کل ابزارها در یک نما — مهندسی بک‌اند، تحلیل اقتصادی، و زیرساخت پروداکشن که همه‌چیز را اداره می‌کند.',
   },
   skillGroups: [
     {

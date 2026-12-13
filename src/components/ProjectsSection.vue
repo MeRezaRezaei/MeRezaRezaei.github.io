@@ -40,6 +40,7 @@ const projectEntries = computed(() =>
       class="card project-card"
       v-reveal="Math.min(index * 70, 350)"
       v-tilt
+      v-spotlight
     >
       <div class="card-heading">
         <h3 class="card-title">{{ project.title }}</h3>
@@ -82,6 +83,29 @@ const projectEntries = computed(() =>
 </template>
 
 <style scoped>
+.project-card {
+  position: relative;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
 .card-heading {
   display: flex;
   align-items: flex-start;

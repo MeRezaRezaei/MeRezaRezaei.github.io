@@ -49,6 +49,8 @@ export interface UiStrings {
   statsProjects: string
   statsVerified: string
   statsSkills: string
+  allSkills: string
+  skillsLead: string
 }
 
 export interface Skill {

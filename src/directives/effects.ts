@@ -91,3 +91,36 @@ export const vTilt: Directive<HTMLElement> = {
     }
   },
 }
+
+const spotlightHandlers = new WeakMap<HTMLElement, (event: PointerEvent) => void>()
+
+/**
+ * v-spotlight — tracks the pointer as CSS variables (--mx/--my, in px)
+ * so card styles can render a radial glow that follows the cursor.
+ */
+export const vSpotlight: Directive<HTMLElement> = {
+  mounted(el) {
+    if (
+      prefersReducedMotion() ||
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function' ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      return
+    }
+    const move = (event: PointerEvent) => {
+      const rect = el.getBoundingClientRect()
+      el.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+      el.style.setProperty('--my', `${event.clientY - rect.top}px`)
+    }
+    spotlightHandlers.set(el, move)
+    el.addEventListener('pointermove', move)
+  },
+  unmounted(el) {
+    const move = spotlightHandlers.get(el)
+    if (move) {
+      el.removeEventListener('pointermove', move)
+      spotlightHandlers.delete(el)
+    }
+  },
+}

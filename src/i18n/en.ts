@@ -51,6 +51,9 @@ export const en: ResumeContent = {
     statsProjects: 'Projects',
     statsVerified: 'Verified MySQL reports',
     statsSkills: 'Skills listed',
+    allSkills: 'All',
+    skillsLead:
+      'The full toolkit in one place — backend engineering, economic analysis, and the production infrastructure that runs it all.',
   },
   skillGroups: [
     {

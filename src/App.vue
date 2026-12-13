@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted } from 'vue'
 import SiteNav from './components/SiteNav.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import AboutSection from './components/AboutSection.vue'
@@ -11,8 +12,17 @@ import EducationSection from './components/EducationSection.vue'
 import LanguagesSection from './components/LanguagesSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { useResumeContent } from './i18n'
+import { destroySmoothScroll, initSmoothScroll } from './lib/scroll'
 
 const content = useResumeContent()
+
+onMounted(() => {
+  initSmoothScroll()
+})
+
+onUnmounted(() => {
+  destroySmoothScroll()
+})
 </script>
 
 <template>

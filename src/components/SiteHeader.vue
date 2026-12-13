@@ -1,11 +1,41 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { usePreferredReducedMotion } from '@vueuse/core'
-import { useResumeContent } from '../i18n'
+import gsap from 'gsap'
+import ParticleField from './ParticleField.vue'
+import { useLocale, useResumeContent } from '../i18n'
+import { ensureGsapPlugins } from '../lib/gsap'
 
 const content = useResumeContent()
+const { locale } = useLocale()
 const prefersReducedMotion = usePreferredReducedMotion()
+const headerRef = ref<HTMLElement | null>(null)
+let heroContext: gsap.Context | undefined
 
+interface NameToken {
+  text: string
+  animated: boolean
+}
+
+// Per-character tokens power the GSAP stagger entrance. Word-level split
+// keeps spaces as real text nodes (accessible name stays intact) and
+// avoids breaking Persian letter joining — there the whole name animates.
+const nameTokens = computed<NameToken[]>(() => {
+  const name = content.value.profile.name
+  if (locale.value !== 'en') return [{ text: name, animated: false }]
+  const tokens: NameToken[] = []
+  name.split(' ').forEach((word, wordIndex, words) => {
+    word.split('').forEach((char) => tokens.push({ text: char, animated: true }))
+    if (wordIndex < words.length - 1) tokens.push({ text: ' ', animated: false })
+  })
+  return tokens
+})
+
+const marqueeSkills = computed(() =>
+  content.value.skillGroups.flatMap((group) => group.skills.map((skill) => skill.name)),
+)
+
+// ---- Typing role rotator -------------------------------------------------
 const typedRole = ref('')
 let typingTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -56,6 +86,7 @@ watch(
   () => startTyping(),
 )
 
+// ---- Animated counters ---------------------------------------------------
 const stats = computed(() => {
   const verifiedReports =
     content.value.projects[0]?.highlights?.filter((highlight) => highlight.verified).length ?? 0
@@ -71,36 +102,82 @@ const stats = computed(() => {
 })
 
 const displayedStats = ref<number[]>(stats.value.map(() => 0))
-let counterFrame: number | undefined
 
 function animateCounters(): void {
-  if (prefersReducedMotion.value || typeof requestAnimationFrame === 'undefined') {
+  if (prefersReducedMotion.value) {
     displayedStats.value = stats.value.map((stat) => stat.value)
     return
   }
-  const duration = 1100
-  const start = performance.now()
-  const step = (now: number): void => {
-    const progress = Math.min(1, (now - start) / duration)
-    const eased = 1 - Math.pow(1 - progress, 3)
-    displayedStats.value = stats.value.map((stat) => Math.round(stat.value * eased))
-    if (progress < 1) {
-      counterFrame = requestAnimationFrame(step)
-    }
+  try {
+    stats.value.forEach((stat, index) => {
+      const progress = { value: 0 }
+      gsap.to(progress, {
+        value: stat.value,
+        duration: 1.5,
+        delay: 0.85 + index * 0.12,
+        ease: 'power2.out',
+        onUpdate: () => {
+          displayedStats.value[index] = Math.round(progress.value)
+        },
+      })
+    })
+  } catch {
+    displayedStats.value = stats.value.map((stat) => stat.value)
   }
-  counterFrame = requestAnimationFrame(step)
+}
+
+// ---- GSAP entrance + parallax --------------------------------------------
+function initHeroAnimations(): void {
+  if (!headerRef.value || prefersReducedMotion.value) return
+  ensureGsapPlugins()
+  try {
+    heroContext = gsap.context(() => {
+      gsap.fromTo(
+        '.hero-char',
+        { y: 46, opacity: 0, rotateX: -65 },
+        { y: 0, opacity: 1, rotateX: 0, duration: 0.85, ease: 'back.out(1.6)', stagger: 0.04, delay: 0.08 },
+      )
+      gsap.fromTo(
+        '.hero-fade',
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.09, delay: 0.45 },
+      )
+      gsap.fromTo(
+        '.hero-stat',
+        { y: 18, opacity: 0, scale: 0.92 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.1, delay: 0.8 },
+      )
+      // Gentle perpetual float for the glow orbs (transform owned by GSAP)
+      gsap.to('.orb-1', { y: 22, x: 14, duration: 5, ease: 'sine.inOut', repeat: -1, yoyo: true })
+      gsap.to('.orb-2', { y: -18, x: -12, duration: 6.5, ease: 'sine.inOut', repeat: -1, yoyo: true })
+      gsap.to('.orb-3', { y: 14, duration: 4, ease: 'sine.inOut', repeat: -1, yoyo: true })
+      // Scroll parallax: particles drift slower, hero content lifts away
+      gsap.to('.particle-wrap', {
+        yPercent: 18,
+        ease: 'none',
+        scrollTrigger: { trigger: '.site-header', start: 'top top', end: 'bottom top', scrub: true },
+      })
+      gsap.to('.site-header-inner', {
+        y: -48,
+        opacity: 0.3,
+        ease: 'none',
+        scrollTrigger: { trigger: '.site-header', start: 'top top', end: 'bottom top', scrub: true },
+      })
+    }, headerRef.value)
+  } catch {
+    heroContext = undefined
+  }
 }
 
 onMounted(() => {
   startTyping()
+  initHeroAnimations()
   animateCounters()
 })
 
 onUnmounted(() => {
   stopTyping()
-  if (counterFrame !== undefined && typeof cancelAnimationFrame !== 'undefined') {
-    cancelAnimationFrame(counterFrame)
-  }
+  heroContext?.revert()
 })
 
 function scrollToAbout(): void {
@@ -111,19 +188,22 @@ function scrollToAbout(): void {
 </script>
 
 <template>
-  <header class="site-header" role="banner">
+  <header ref="headerRef" class="site-header" role="banner">
+    <div class="particle-wrap" aria-hidden="true">
+      <ParticleField />
+    </div>
     <span class="orb orb-1" aria-hidden="true" />
     <span class="orb orb-2" aria-hidden="true" />
     <span class="orb orb-3" aria-hidden="true" />
     <div class="site-header-inner">
-      <h1 class="site-header-name">{{ content.profile.name }}</h1>
-      <p class="hero-typed" aria-hidden="true">
+      <h1 class="site-header-name"><span v-for="(token, index) in nameTokens" :key="index" :class="{ 'hero-char': token.animated }">{{ token.text }}</span></h1>
+      <p class="hero-typed hero-fade" aria-hidden="true">
         <span>{{ typedRole }}</span><span class="typed-caret" />
       </p>
-      <p class="site-header-tagline">{{ content.profile.tagline }}</p>
-      <p v-if="content.profile.nowFocus" class="now-focus">{{ content.profile.nowFocus }}</p>
+      <p class="site-header-tagline hero-fade">{{ content.profile.tagline }}</p>
+      <p v-if="content.profile.nowFocus" class="now-focus hero-fade">{{ content.profile.nowFocus }}</p>
       <ul class="hero-stats">
-        <li v-for="(stat, index) in stats" :key="stat.label">
+        <li v-for="(stat, index) in stats" :key="stat.label" class="hero-stat">
           <span class="sr-only">{{ stat.value }} {{ stat.label }}</span>
           <span class="hero-stat-visual" aria-hidden="true">
             <strong>{{ displayedStats[index] }}</strong>
@@ -134,7 +214,7 @@ function scrollToAbout(): void {
       <nav
         v-if="content.academicProfiles.length"
         :aria-label="content.ui.academicNavLabel"
-        class="academic-profiles"
+        class="academic-profiles hero-fade"
       >
         <a
           v-for="entry in content.academicProfiles"
@@ -146,10 +226,16 @@ function scrollToAbout(): void {
           {{ entry.label }}
         </a>
       </nav>
-      <button type="button" class="scroll-hint" @click="scrollToAbout">
+      <button type="button" class="scroll-hint hero-fade" @click="scrollToAbout">
         {{ content.ui.scrollHint }}
         <span class="scroll-hint-chevron" aria-hidden="true">⌄</span>
       </button>
+    </div>
+    <div class="marquee" dir="ltr" aria-hidden="true">
+      <div class="marquee-track">
+        <span v-for="skill in marqueeSkills" :key="`a-${skill}`" class="marquee-item">{{ skill }} ✦</span>
+        <span v-for="skill in marqueeSkills" :key="`b-${skill}`" class="marquee-item">{{ skill }} ✦</span>
+      </div>
     </div>
   </header>
 </template>
@@ -159,7 +245,11 @@ function scrollToAbout(): void {
   position: relative;
   overflow: hidden;
   margin: 0 -1.25rem 2.5rem;
-  padding: 3.5rem 1.25rem 2.75rem;
+  padding: 6rem 1.25rem 7.5rem;
+  min-height: clamp(560px, 88vh, 780px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(135deg, var(--accent-dark), var(--accent) 55%, #2563eb, #0ea5e9);
   background-size: 220% 220%;
   color: #fff;
@@ -176,9 +266,15 @@ function scrollToAbout(): void {
   }
 }
 
+.particle-wrap {
+  position: absolute;
+  inset: 0;
+}
+
 .site-header-inner {
   position: relative;
   z-index: 1;
+  width: 100%;
 }
 
 .orb {
@@ -186,47 +282,42 @@ function scrollToAbout(): void {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 70%);
   pointer-events: none;
-  animation: orb-float 9s ease-in-out infinite alternate;
 }
 
 .orb-1 {
-  width: 340px;
-  height: 340px;
-  top: -120px;
-  inset-inline-start: -60px;
+  width: 420px;
+  height: 420px;
+  top: -140px;
+  inset-inline-start: -70px;
 }
 
 .orb-2 {
-  width: 240px;
-  height: 240px;
-  bottom: -90px;
+  width: 300px;
+  height: 300px;
+  bottom: -110px;
   inset-inline-end: 6%;
-  animation-delay: -3s;
 }
 
 .orb-3 {
-  width: 150px;
-  height: 150px;
-  top: 18%;
+  width: 180px;
+  height: 180px;
+  top: 16%;
   inset-inline-end: 22%;
-  animation-delay: -6s;
-}
-
-@keyframes orb-float {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(24px, -18px, 0) scale(1.08);
-  }
 }
 
 .site-header-name {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  letter-spacing: 0.02em;
+  font-size: clamp(2.6rem, 7vw, 4.3rem);
   font-weight: 800;
-  text-shadow: 0 2px 14px rgba(15, 23, 42, 0.35);
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  text-shadow: 0 3px 18px rgba(15, 23, 42, 0.4);
+  perspective: 600px;
+}
+
+.hero-char {
+  display: inline-block;
+  will-change: transform, opacity;
 }
 
 :global(html[dir='rtl']) .site-header-name {
@@ -234,9 +325,9 @@ function scrollToAbout(): void {
 }
 
 .hero-typed {
-  margin: 0.65rem 0 0;
+  margin: 0.8rem 0 0;
   min-height: 1.6em;
-  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
   font-weight: 700;
   color: #dbeafe;
 }
@@ -263,42 +354,37 @@ function scrollToAbout(): void {
 }
 
 .site-header-tagline {
-  margin: 0.5rem 0 0;
-  font-size: 1.05rem;
+  margin: 0.6rem 0 0;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
   opacity: 0.92;
 }
 
 .now-focus {
-  margin: 0.75rem auto 0;
-  max-width: 44ch;
-  font-size: 0.95rem;
-  line-height: 1.4;
+  margin: 0.85rem auto 0;
+  max-width: 46ch;
+  font-size: 0.98rem;
+  line-height: 1.5;
   color: #dbeafe;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem 2.25rem;
+  gap: 0.85rem;
   list-style: none;
-  margin: 1.5rem 0 0;
+  margin: 1.8rem 0 0;
   padding: 0;
 }
 
-.hero-stats li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.1rem;
-}
-
-.hero-stats strong {
-  font-size: 1.65rem;
-  font-weight: 800;
-  line-height: 1.1;
-  text-shadow: 0 1px 8px rgba(15, 23, 42, 0.3);
+.hero-stat {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  padding: 0.7rem 1.4rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .hero-stat-visual {
@@ -306,6 +392,13 @@ function scrollToAbout(): void {
   flex-direction: column;
   align-items: center;
   gap: 0.1rem;
+}
+
+.hero-stats strong {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0 1px 8px rgba(15, 23, 42, 0.3);
 }
 
 .hero-stat-label {
@@ -330,7 +423,7 @@ function scrollToAbout(): void {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
-  margin: 1.25rem 0 0;
+  margin: 1.4rem 0 0;
 }
 
 .academic-profiles a {
@@ -344,14 +437,14 @@ function scrollToAbout(): void {
 }
 
 .scroll-hint {
-  margin-top: 1.75rem;
+  margin-top: 1.9rem;
   font: inherit;
   font-size: 0.9rem;
   color: #dbeafe;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
-  padding: 0.45rem 1.15rem;
+  padding: 0.5rem 1.25rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -360,7 +453,7 @@ function scrollToAbout(): void {
 }
 
 .scroll-hint:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.24);
   transform: translateY(2px);
 }
 
@@ -376,6 +469,49 @@ function scrollToAbout(): void {
   }
   50% {
     transform: translateY(3px);
+  }
+}
+
+.marquee {
+  position: absolute;
+  bottom: 1.4rem;
+  inset-inline: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  margin-right: 2.75rem;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(219, 234, 254, 0.85);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    display: none;
   }
 }
 </style>
