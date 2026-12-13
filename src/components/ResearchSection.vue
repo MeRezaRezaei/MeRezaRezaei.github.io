@@ -40,7 +40,7 @@ const reporter = mysqlReporterUrl()
 </script>
 
 <template>
-  <SectionShell id="research" index="06" :title="content.ui.research">
+  <SectionShell id="research" index="06" :title="content.ui.research" :question="content.ui.qResearch">
     <article
       v-for="paper in content.research"
       :key="paper.title"

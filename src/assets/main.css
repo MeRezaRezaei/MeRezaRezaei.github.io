@@ -6,8 +6,8 @@
   --surface: #1b2336;
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --accent: #22c55e;
-  --accent-dark: #4ade80;
+  --accent: #38bdf8;
+  --accent-dark: #7dd3fc;
   --on-accent: #0f172a;
   --border: #475569;
   --chip-bg: #272f42;
@@ -124,6 +124,19 @@ h4 {
 
 .section--matched .section-title::after {
   width: 140px;
+}
+
+/* The visitor's question for this section, mirrored back at its head */
+.section-question {
+  margin: -0.55rem 0 1.2rem;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 3px solid var(--accent);
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.55;
+  max-width: 62ch;
+  text-wrap: balance;
 }
 
 .section-eyebrow {
@@ -276,13 +289,42 @@ button:focus-visible,
     --surface: #ffffff;
     --text: #0f172a;
     --text-muted: #475569;
-    --accent: #15803d;
-    --accent-dark: #14532d;
+    --accent: #0369a1;
+    --accent-dark: #075985;
     --on-accent: #ffffff;
     --border: #94a3b8;
     --chip-bg: #dcfce7;
     --shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
     --shadow-lift: 8px 8px 0 rgba(15, 23, 42, 0.85);
+  }
+}
+
+/* Criteria palettes — two worlds, distinguished at a glance.
+   Economy = amber (markets, paper, gold); IT = run green (terminal).
+   Set via html[data-criteria] by src/lib/persona.ts. */
+:root[data-criteria='it'] {
+  --accent: #22c55e;
+  --accent-dark: #4ade80;
+  --on-accent: #0f172a;
+}
+
+:root[data-criteria='economy'] {
+  --accent: #f59e0b;
+  --accent-dark: #fbbf24;
+  --on-accent: #201503;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-criteria='it'] {
+    --accent: #15803d;
+    --accent-dark: #14532d;
+    --on-accent: #ffffff;
+  }
+
+  :root[data-criteria='economy'] {
+    --accent: #b45309;
+    --accent-dark: #92400e;
+    --on-accent: #ffffff;
   }
 }
 

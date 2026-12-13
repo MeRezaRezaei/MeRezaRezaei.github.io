@@ -8,7 +8,9 @@ const content = useResumeContent()
 const { activePersona } = usePersona()
 
 function personaLabel(id: PersonaId): string {
-  return content.value.personas.find((persona) => persona.id === id)?.label ?? id
+  if (id === 'economics') return content.value.ui.tagEconomics
+  if (id === 'development') return content.value.ui.tagDevelopment
+  return content.value.ui.tagDevops
 }
 
 function isDimmed(item: EvidenceItem): boolean {
@@ -17,7 +19,7 @@ function isDimmed(item: EvidenceItem): boolean {
 </script>
 
 <template>
-  <SectionShell id="evidence" index="05" :title="content.ui.evidence">
+  <SectionShell id="evidence" index="05" :title="content.ui.evidence" :question="content.ui.qEvidence">
     <div class="evidence-grid">
       <article
         v-for="(item, index) in content.evidenceItems"

@@ -1,7 +1,7 @@
 import { computed, ref, type ComputedRef, type Ref } from 'vue'
-import type { PersonaId } from '../i18n/types'
+import type { CriterionId, PersonaId } from '../i18n/types'
 
-export type { PersonaId }
+export type { CriterionId, PersonaId }
 
 const STORAGE_KEY = 'resume-persona'
 
@@ -43,11 +43,14 @@ export function setPersona(next: PersonaId | null): void {
 
 export function usePersona(): {
   activePersona: Ref<PersonaId | null>
+  activeCriterion: Ref<CriterionId | null>
   isHighlighted: (sectionId: string) => ComputedRef<boolean>
   setPersona: typeof setPersona
+  setCriterion: typeof setCriterion
 } {
   return {
     activePersona,
+    activeCriterion,
     isHighlighted: (sectionId: string) =>
       computed(
         () =>
@@ -55,5 +58,43 @@ export function usePersona(): {
           PERSONA_HIGHLIGHTS[activePersona.value].includes(sectionId),
       ),
     setPersona,
+    setCriterion,
   }
 }
+
+// --- Criteria (Economy vs IT): palette-level switching ---------------------
+// Selecting a criterion re-skins every --accent consumer via
+// `html[data-criteria]` (see main.css). Persisted like the persona paths.
+
+const CRITERIA_KEY = 'resume-criteria'
+
+function detectInitialCriterion(): CriterionId | null {
+  try {
+    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(CRITERIA_KEY) : null
+    if (saved === 'economy' || saved === 'it') return saved
+  } catch {
+    // storage unavailable — no criterion preselected
+  }
+  return null
+}
+
+const activeCriterion: Ref<CriterionId | null> = ref(detectInitialCriterion())
+
+function applyCriterionDataset(): void {
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.criteria = activeCriterion.value ?? ''
+  }
+}
+
+export function setCriterion(next: CriterionId | null): void {
+  activeCriterion.value = next
+  applyCriterionDataset()
+  try {
+    if (next) localStorage.setItem(CRITERIA_KEY, next)
+    else localStorage.removeItem(CRITERIA_KEY)
+  } catch {
+    // In-memory state still switches.
+  }
+}
+
+applyCriterionDataset()

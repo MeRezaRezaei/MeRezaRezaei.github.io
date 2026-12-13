@@ -67,24 +67,47 @@ export interface UiStrings {
   situationForYou: string
   heroSituation: string
   selectPath: string
+  criteriaHeading: string
+  criteriaLead: string
+  criteriaHint: string
+  whyHim: string
+  focusNeed: string
+  tagEconomics: string
+  tagDevelopment: string
+  tagDevops: string
+  qAbout: string
+  qSkills: string
+  qProjects: string
+  qGithub: string
+  qEvidence: string
+  qResearch: string
+  qExperience: string
+  qEducation: string
+  qLanguages: string
 }
 
 export type PersonaId = 'economics' | 'development' | 'devops'
+export type CriterionId = 'economy' | 'it'
 
-export interface PersonaEvidence {
+export interface NeedProof {
   text: string
   href?: string
 }
 
-export interface Persona {
-  id: PersonaId
+export interface NeedItem {
+  short: string
+  need: string
+  why: string
+  proof: NeedProof[]
+  persona: PersonaId
+}
+
+export interface Criterion {
+  id: CriterionId
   label: string
-  tagline: string
-  situation: string
-  evidence: PersonaEvidence[]
-  ctaLabel: string
-  ctaTarget: string
+  cameFor: string
   mailSubject: string
+  needs: NeedItem[]
 }
 
 export interface EvidenceItem {
@@ -161,7 +184,7 @@ export interface ResearchPaper {
 export interface ResumeContent {
   profile: Profile
   ui: UiStrings
-  personas: Persona[]
+  criteria: Criterion[]
   evidenceItems: EvidenceItem[]
   situationFacts: SituationFact[]
   skillGroups: SkillGroup[]

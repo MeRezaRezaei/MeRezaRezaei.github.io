@@ -72,85 +72,139 @@ export const en: ResumeContent = {
     heroSituation:
       'Freelance backend developer since 2021, economics undergraduate and published OSF researcher. I build production systems, operate the infrastructure under them, and study how incentives shape both — pick your situation below.',
     selectPath: 'Select path',
+    criteriaHeading: 'What did you come for?',
+    criteriaLead:
+      'Two worlds, two colors. Choose yours — the page re-colors itself, your needs are mirrored back, and every claim is tied to its proof. Nothing is hidden; the rest is simply dimmed.',
+    criteriaHint: 'Select Economy or IT above — your needs will be mirrored back before any claim is made.',
+    whyHim: 'Why I can solve it',
+    focusNeed: 'Focus this need',
+    tagEconomics: 'Economics',
+    tagDevelopment: 'Development',
+    tagDevops: 'DevOps',
+    qAbout: 'Is this person relevant to my problem?',
+    qSkills: 'Can he work with the stack we already run?',
+    qProjects: 'What has he actually built, shipped and operated?',
+    qGithub: 'Is he still active — or is this an old resume?',
+    qEvidence: 'Can I verify any of this myself?',
+    qResearch: 'Has anyone credible accepted his work?',
+    qExperience: 'Where has he worked, and doing what exactly?',
+    qEducation: 'What formal training backs the claims?',
+    qLanguages: 'Can we communicate without friction?',
   },
-  personas: [
+  criteria: [
     {
-      id: 'economics',
-      label: 'Economics & Research',
-      tagline: 'Theory, markets, and incentive design — backed by published research.',
-      situation:
-        'You need economic analysis from someone who also understands the systems being analyzed — markets, incentives and technology in one frame.',
-      evidence: [
-        {
-          text: 'Published preprint: “Redefining Incentive” — OSF, DOI 10.17605/OSF.IO/NQSE8 (2025)',
-          href: 'https://doi.org/10.17605/OSF.IO/NQSE8',
-        },
-        {
-          text: 'Formal training: Sharif OCW “Principles of Economics” (Masoud Nili) and Sharif control management & planning',
-        },
-        {
-          text: 'EconoVerse — economic analysis and market discussion with a live community',
-          href: 'https://t.me/s/EconoVerseir',
-        },
-        {
-          text: 'Cross-disciplinary method: technical problems read through economics, economic scenarios read through technology',
-        },
-      ],
-      ctaLabel: 'Read the research',
-      ctaTarget: 'research',
+      id: 'economy',
+      label: 'Economy — Research & Analysis',
+      cameFor:
+        'You came because a decision needs economic thinking you can cite, defend, and act on.',
       mailSubject: 'Economics research collaboration',
-    },
-    {
-      id: 'development',
-      label: 'Development',
-      tagline: 'Production backend systems in Laravel, PHP and Go — running live today.',
-      situation:
-        'You need a backend that works in production, not a demo — someone who ships it, operates it, and can prove both.',
-      evidence: [
+      needs: [
         {
-          text: 'Live production marketplace — pubg-sell.ir (payments, wallets, settlement cycles)',
-          href: 'https://pubg-sell.ir',
+          short: 'Citable incentive theory',
+          need: '“I need a theory of incentives I can actually cite.”',
+          why: 'I published a formal incentive-theory preprint on OSF, reframing incentive as an internal, cognitive output of competing marginal opportunities.',
+          proof: [
+            {
+              text: 'Preprint DOI 10.17605/OSF.IO/NQSE8 — read it yourself',
+              href: 'https://doi.org/10.17605/OSF.IO/NQSE8',
+            },
+          ],
+          persona: 'economics',
         },
         {
-          text: 'teleframe — open-source Telegram engine & framework (MTProto 2.0 + Bot API)',
-          href: 'https://github.com/MeRezaRezaei/teleframe',
+          short: 'Market & strategy analysis',
+          need: '“I need market analysis, not opinions.”',
+          why: 'Formal training at Sharif University (Principles of Economics with Masoud Nili; control management & planning) plus an economics degree in progress at Payam Noor — practiced daily in a live community I curate.',
+          proof: [
+            {
+              text: 'EconoVerse community — live economic analysis',
+              href: 'https://t.me/s/EconoVerseir',
+            },
+            { text: 'Bachelor of Economics in progress — Payam Noor University of Shiraz' },
+          ],
+          persona: 'economics',
         },
         {
-          text: '4 feature proposals marked Verified by MySQL (bugs 117920, 117899, 117910, 118027)',
-          href: 'https://bugs.mysql.com/search.php?reporter=18381328',
+          short: 'Trading systems, engineered',
+          need: '“I need trading logic turned into working systems.”',
+          why: 'I built automated forex trading bots on cTrader and TradingView — Pine Script and MQL5 with risk management and backtesting, written as production code, not backtest screenshots.',
+          proof: [{ text: 'Forex Trading Bots — full entry in Projects below' }],
+          persona: 'economics',
         },
         {
-          text: 'Certified since 2016: PHP, web development, C#, database management (TVTC reference codes below)',
-        },
-      ],
-      ctaLabel: 'See the projects',
-      ctaTarget: 'projects',
-      mailSubject: 'Backend development engagement',
-    },
-    {
-      id: 'devops',
-      label: 'DevOps & Infrastructure',
-      tagline: 'Baremetal clusters, proxies, pipelines and hardening — operated in production.',
-      situation:
-        'You need infrastructure that stays up and stays secure — operated by the same person who built the system on top of it.',
-      evidence: [
-        {
-          text: 'pubg-sell.ir is served by a 3-node Ubuntu 24.04 baremetal cluster behind HAProxy',
-          href: 'https://pubg-sell.ir',
-        },
-        {
-          text: 'Production hardening: nftables + fail2ban, Vault secrets management, systemd automation',
-        },
-        {
-          text: 'Production data stack: Redis + Kafka pipelines, PostgreSQL, Elasticsearch, Qdrant, Neo4j',
-        },
-        {
-          text: 'Linux administration before backend work — Hackwartz (2020–2021), IT training background',
+          short: 'Techno-economic strategy',
+          need: '“I need someone who connects technology and economics in one decision.”',
+          why: 'That connection is my documented method — cross-disciplinary analysis: technical problems read through economics, economic scenarios read through technology.',
+          proof: [
+            {
+              text: 'open-tool-economics research project on GitHub',
+              href: 'https://github.com/MeRezaRezaei/open-tool-economics',
+            },
+          ],
+          persona: 'economics',
         },
       ],
-      ctaLabel: 'See the experience',
-      ctaTarget: 'experience',
-      mailSubject: 'Infrastructure / DevOps engagement',
+    },
+    {
+      id: 'it',
+      label: 'IT — Build & Operate',
+      cameFor:
+        'You came because something must be designed, built, fixed, or kept running — without drama.',
+      mailSubject: 'IT engagement — development & infrastructure',
+      needs: [
+        {
+          short: 'Database-level problem solving',
+          need: '“Our database cannot do what the product needs.”',
+          why: 'I design at database-engine level: MySQL’s own experts marked four of my design proposals Verified — AI storage, dynamic columns, a new InnoDB, a new table type. That is peer review by the vendor itself.',
+          proof: [
+            {
+              text: '4 Verified proposals — reporter profile on bugs.mysql.com',
+              href: 'https://bugs.mysql.com/search.php?reporter=18381328',
+            },
+          ],
+          persona: 'development',
+        },
+        {
+          short: 'Production backend & payments',
+          need: '“Payments and users must just work — in production.”',
+          why: 'I built and operate pubg-sell.ir: unified payment settlement (Saman + BluePay), wallet balance guards, Jalali settlement cycles — refactored under 95 parity tests (618 assertions).',
+          proof: [
+            {
+              text: 'pubg-sell.ir — live; inspect it, don’t take my word for it',
+              href: 'https://pubg-sell.ir',
+            },
+            {
+              text: 'MenuDigi — Laravel platform, live demo',
+              href: 'https://menudigi.ir/demo',
+            },
+          ],
+          persona: 'development',
+        },
+        {
+          short: 'Infrastructure that stays up',
+          need: '“Our servers must stay up, fast and hardened.”',
+          why: 'I operate a 3-node Ubuntu 24.04 baremetal cluster behind HAProxy with nftables + fail2ban hardening, Vault secrets and systemd automation — the same cluster serving the live marketplace above.',
+          proof: [
+            {
+              text: 'The live site itself is the uptime proof',
+              href: 'https://pubg-sell.ir',
+            },
+          ],
+          persona: 'devops',
+        },
+        {
+          short: 'Telegram engineering',
+          need: '“We need Telegram automation engineered properly.”',
+          why: 'I published teleframe — MTProto 2.0 and the Bot API unified in one open-source engine, not a script held together with webhooks.',
+          proof: [
+            {
+              text: 'teleframe on GitHub — source, issues and stars are public',
+              href: 'https://github.com/MeRezaRezaei/teleframe',
+            },
+          ],
+          persona: 'development',
+        },
+      ],
     },
   ],
   evidenceItems: [

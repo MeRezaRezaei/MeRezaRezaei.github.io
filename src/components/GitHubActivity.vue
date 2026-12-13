@@ -16,7 +16,7 @@ const repos = liveReposForStrip()
 </script>
 
 <template>
-  <SectionShell v-if="repos.length" id="github-activity" index="04" :title="content.ui.githubActivity">
+  <SectionShell v-if="repos.length" id="github-activity" index="04" :title="content.ui.githubActivity" :question="content.ui.qGithub">
     <p class="gh-caption">{{ content.ui.fromLiveSources }}</p>
     <ul class="gh-list">
       <li v-for="repo in repos" :key="repo.name" class="gh-row">

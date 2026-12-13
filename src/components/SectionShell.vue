@@ -6,6 +6,7 @@ const props = defineProps<{
   id: string
   title: string
   index?: string
+  question?: string
 }>()
 
 const { activePersona } = usePersona()
@@ -27,6 +28,7 @@ const dimmed = computed(() => activePersona.value !== null && !highlighted.value
   >
     <p v-if="index" class="section-eyebrow" aria-hidden="true">{{ index }}</p>
     <h2 class="section-title">{{ title }}</h2>
+    <p v-if="question" class="section-question">{{ question }}</p>
     <slot />
   </section>
 </template>

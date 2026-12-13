@@ -112,7 +112,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <SectionShell id="skills" index="02" :title="content.ui.skills">
+  <SectionShell id="skills" index="02" :title="content.ui.skills" :question="content.ui.qSkills">
     <div ref="rootRef">
       <p class="skills-lead">{{ content.ui.skillsLead }}</p>
       <div class="skill-tabs" role="group" :aria-label="content.ui.skills">

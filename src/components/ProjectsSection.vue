@@ -33,7 +33,7 @@ const projectEntries = computed(() =>
 </script>
 
 <template>
-  <SectionShell id="projects" index="03" :title="content.ui.projects">
+  <SectionShell id="projects" index="03" :title="content.ui.projects" :question="content.ui.qProjects">
     <div class="projects-grid">
     <article
       v-for="({ project, githubLive }, index) in projectEntries"

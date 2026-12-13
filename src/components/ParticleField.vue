@@ -19,6 +19,26 @@ let width = 0
 let height = 0
 const mouse = { x: -9999, y: -9999 }
 
+// Colors follow the active criteria palette (--accent / --accent-dark on
+// the root element); refreshed on init and whenever data-criteria flips.
+let linkRgb = '74, 222, 128'
+let dotRgb = '187, 247, 208'
+let attrObserver: MutationObserver | null = null
+
+function hexToRgb(hex: string): string | null {
+  const match = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
+  if (!match) return null
+  const value = parseInt(match[1], 16)
+  return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`
+}
+
+function refreshColors(): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+  const styles = window.getComputedStyle(document.documentElement)
+  linkRgb = hexToRgb(styles.getPropertyValue('--accent')) ?? linkRgb
+  dotRgb = hexToRgb(styles.getPropertyValue('--accent-dark')) ?? dotRgb
+}
+
 function prefersReducedMotion(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -60,7 +80,7 @@ function draw(): void {
     if (particle.x < 0 || particle.x > width) particle.vx *= -1
     if (particle.y < 0 || particle.y > height) particle.vy *= -1
   }
-  ctx.strokeStyle = 'rgba(74, 222, 128, 0.16)'
+  ctx.strokeStyle = `rgba(${linkRgb}, 0.16)`
   ctx.lineWidth = 1
   for (let i = 0; i < particles.length; i++) {
     const a = particles[i]
@@ -87,7 +107,7 @@ function draw(): void {
     }
   }
   ctx.globalAlpha = 1
-  ctx.fillStyle = 'rgba(187, 247, 208, 0.9)'
+  ctx.fillStyle = `rgba(${dotRgb}, 0.9)`
   for (const particle of particles) {
     ctx.beginPath()
     ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2)
@@ -118,6 +138,14 @@ onMounted(() => {
   if (!canvas || typeof canvas.getContext !== 'function') return
   ctx = canvas.getContext('2d')
   if (!ctx) return
+  refreshColors()
+  if (typeof MutationObserver !== 'undefined') {
+    attrObserver = new MutationObserver(() => refreshColors())
+    attrObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-criteria'],
+    })
+  }
   resize()
   if (prefersReducedMotion()) {
     draw()
@@ -130,6 +158,8 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  attrObserver?.disconnect()
+  attrObserver = null
   cancelAnimationFrame(animationFrame)
   window.removeEventListener('resize', resize)
   window.removeEventListener('pointermove', onPointerMove)

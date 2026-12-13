@@ -4,15 +4,15 @@ import { usePreferredReducedMotion } from '@vueuse/core'
 import gsap from 'gsap'
 import ParticleField from './ParticleField.vue'
 import { useLocale, useResumeContent } from '../i18n'
-import type { Persona, PersonaId } from '../i18n/types'
+import type { Criterion, CriterionId } from '../i18n/types'
 import { contact } from '../data/resume'
 import { ensureGsapPlugins } from '../lib/gsap'
 import { scrollToId } from '../lib/scroll'
-import { setPersona, usePersona } from '../lib/persona'
+import { setCriterion, setPersona, usePersona } from '../lib/persona'
 
 const content = useResumeContent()
 const { locale } = useLocale()
-const { activePersona } = usePersona()
+const { activeCriterion } = usePersona()
 const prefersReducedMotion = usePreferredReducedMotion()
 const headerRef = ref<HTMLElement | null>(null)
 let heroContext: gsap.Context | undefined
@@ -134,18 +134,21 @@ function animateCounters(): void {
 // ---- Path cards ------------------------------------------------------------
 const svgAttrs =
   'width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
-const personaIcons: Record<PersonaId, string> = {
-  economics: `<svg ${svgAttrs}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>`,
-  development: `<svg ${svgAttrs}><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>`,
-  devops: `<svg ${svgAttrs}><rect x="2" y="2" width="20" height="8" rx="2" /><rect x="2" y="14" width="20" height="8" rx="2" /><line x1="6" y1="6" x2="6.01" y2="6" /><line x1="6" y1="18" x2="6.01" y2="18" /></svg>`,
+const criterionIcons: Record<CriterionId, string> = {
+  economy: `<svg ${svgAttrs}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>`,
+  it: `<svg ${svgAttrs}><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>`,
 }
 
-function mailHrefFor(persona: Persona): string {
-  return `mailto:${contact.email}?subject=${encodeURIComponent(persona.mailSubject)}`
+function mailHrefFor(criterion: Criterion): string {
+  return `mailto:${contact.email}?subject=${encodeURIComponent(criterion.mailSubject)}`
 }
 
-function choosePath(id: PersonaId): void {
-  setPersona(activePersona.value === id ? null : id)
+function chooseCriterion(id: CriterionId): void {
+  const turningOn = activeCriterion.value !== id
+  setCriterion(turningOn ? id : null)
+  if (!turningOn) setPersona(null)
+  if (turningOn && id === 'economy') setPersona('economics')
+  if (turningOn) scrollToId('paths')
 }
 
 // ---- GSAP entrance + decorative parallax ---------------------------------
@@ -233,39 +236,29 @@ function scrollToAbout(): void {
 
       <div class="path-grid">
         <article
-          v-for="persona in content.personas"
-          :key="persona.id"
+          v-for="criterion in content.criteria"
+          :key="criterion.id"
           class="path-card"
-          :class="{ active: activePersona === persona.id }"
+          :class="[`path-card--${criterion.id}`, { active: activeCriterion === criterion.id }]"
         >
           <div class="path-card-head">
-            <span class="path-icon" aria-hidden="true" v-html="personaIcons[persona.id]" />
-            <h2 class="path-label">{{ persona.label }}</h2>
+            <span class="path-icon" aria-hidden="true" v-html="criterionIcons[criterion.id]" />
+            <h2 class="path-label">{{ criterion.label }}</h2>
           </div>
-          <p class="path-situation">{{ persona.situation }}</p>
-          <ul class="path-evidence">
-            <li v-for="item in persona.evidence.slice(0, 2)" :key="item.text">
-              <a
-                v-if="item.href"
-                :href="item.href"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="path-evidence-link"
-                >{{ item.text }}</a
-              >
-              <span v-else>{{ item.text }}</span>
-            </li>
-          </ul>
+          <p class="path-situation">{{ criterion.cameFor }}</p>
+          <div class="path-needs">
+            <span v-for="need in criterion.needs" :key="need.short" class="path-need-chip">{{ need.short }}</span>
+          </div>
           <div class="path-card-actions">
             <button
               type="button"
               class="path-select"
-              :aria-pressed="activePersona === persona.id"
-              @click="choosePath(persona.id)"
+              :aria-pressed="activeCriterion === criterion.id"
+              @click="chooseCriterion(criterion.id)"
             >
               {{ content.ui.selectPath }}
             </button>
-            <a class="path-mail" :href="mailHrefFor(persona)">{{ content.ui.contactMe }}</a>
+            <a class="path-mail" :href="mailHrefFor(criterion)">{{ content.ui.contactMe }}</a>
           </div>
         </article>
       </div>
@@ -357,7 +350,7 @@ function scrollToAbout(): void {
   justify-content: center;
   background-color: #0f172a;
   background-image:
-    radial-gradient(720px 420px at 85% -10%, rgba(34, 197, 94, 0.18), transparent 60%),
+    radial-gradient(720px 420px at 85% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
     linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
   background-size:
@@ -384,7 +377,7 @@ function scrollToAbout(): void {
 .orb {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(34, 197, 94, 0.32), rgba(34, 197, 94, 0) 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 32%, transparent), transparent 70%);
   pointer-events: none;
 }
 
@@ -418,9 +411,9 @@ function scrollToAbout(): void {
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: #86efac;
-  background: rgba(34, 197, 94, 0.12);
-  border: 2px solid rgba(34, 197, 94, 0.45);
+  color: var(--accent-dark);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
   border-radius: 8px;
 }
 
@@ -464,7 +457,7 @@ function scrollToAbout(): void {
   min-height: 1.6em;
   font-size: clamp(1.3rem, 3vw, 1.8rem);
   font-weight: 700;
-  color: #4ade80;
+  color: var(--accent-dark);
 }
 
 .typed-caret {
@@ -521,29 +514,42 @@ function scrollToAbout(): void {
 }
 
 .path-card {
+  --card-accent: #38bdf8;
+  --card-accent-dark: #7dd3fc;
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
   padding: 1.3rem 1.4rem;
   background: #1b2336;
   border: 2px solid #475569;
+  border-top: 6px solid var(--card-accent);
   border-radius: 6px;
-  box-shadow: 8px 8px 0 rgba(34, 197, 94, 0.18);
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--card-accent) 22%, transparent);
   transition:
     transform 0.22s ease,
     border-color 0.22s ease,
     box-shadow 0.22s ease;
 }
 
+.path-card--economy {
+  --card-accent: #f59e0b;
+  --card-accent-dark: #fbbf24;
+}
+
+.path-card--it {
+  --card-accent: #22c55e;
+  --card-accent-dark: #4ade80;
+}
+
 .path-card:hover {
   transform: translate(-3px, -3px);
-  border-color: #22c55e;
-  box-shadow: 11px 11px 0 rgba(34, 197, 94, 0.28);
+  border-color: var(--card-accent);
+  box-shadow: 11px 11px 0 color-mix(in srgb, var(--card-accent) 32%, transparent);
 }
 
 .path-card.active {
-  border-color: #22c55e;
-  box-shadow: 11px 11px 0 rgba(34, 197, 94, 0.35);
+  border-color: var(--card-accent);
+  box-shadow: 11px 11px 0 color-mix(in srgb, var(--card-accent) 42%, transparent);
 }
 
 .path-card-head {
@@ -560,7 +566,7 @@ function scrollToAbout(): void {
   flex-shrink: 0;
   border-radius: 6px;
   color: #0f172a;
-  background: linear-gradient(135deg, #4ade80, #22c55e);
+  background: linear-gradient(135deg, var(--card-accent-dark), var(--card-accent));
 }
 
 .path-label {
@@ -576,35 +582,20 @@ function scrollToAbout(): void {
   line-height: 1.6;
 }
 
-.path-evidence {
+.path-needs {
   display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  list-style: none;
-  margin: 0;
-  padding-inline-start: 1.1rem;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: #94a3b8;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
-.path-evidence li::before {
-  content: '▸ ';
-  margin-inline-start: -1.1rem;
-  margin-inline-end: 0.45rem;
-  color: #22c55e;
-  font-weight: 700;
-}
-
-.path-evidence-link {
-  color: #86efac;
+.path-need-chip {
+  font-family: 'JetBrains Mono', Vazirmatn, monospace;
+  font-size: 0.76rem;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.path-evidence-link:hover {
-  color: #4ade80;
+  color: var(--card-accent-dark);
+  border: 2px solid var(--card-accent);
+  border-radius: 4px;
+  padding: 0.18rem 0.6rem;
 }
 
 .path-card-actions {
@@ -647,21 +638,21 @@ function scrollToAbout(): void {
 }
 
 .path-card.active .path-select {
-  background: #22c55e;
-  border-color: #22c55e;
+  background: var(--card-accent);
+  border-color: var(--card-accent);
   color: #0f172a;
 }
 
 .path-mail {
   color: #0f172a;
-  background: #22c55e;
-  border: 2px solid #22c55e;
+  background: var(--card-accent);
+  border: 2px solid var(--card-accent);
 }
 
 .path-mail:hover {
   color: #0f172a;
-  background: #4ade80;
-  border-color: #4ade80;
+  background: var(--card-accent-dark);
+  border-color: var(--card-accent-dark);
 }
 
 /* --- Proof strip --- */
@@ -697,13 +688,13 @@ html[dir='rtl'] .proof-strip-label {
   font-family: 'JetBrains Mono', Vazirmatn, monospace;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #86efac;
+  color: var(--accent-dark);
   text-decoration: none;
   min-height: 44px;
 }
 
 .proof-link:hover {
-  color: #4ade80;
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -754,7 +745,7 @@ html[dir='rtl'] .proof-strip-label {
   font-size: 1.8rem;
   font-weight: 700;
   line-height: 1.1;
-  color: #4ade80;
+  color: var(--accent-dark);
 }
 
 .hero-stat-label {

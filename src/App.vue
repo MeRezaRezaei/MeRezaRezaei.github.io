@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted } from 'vue'
 import SiteNav from './components/SiteNav.vue'
 import SiteHeader from './components/SiteHeader.vue'
-import PersonaPaths from './components/PersonaPaths.vue'
+import CriteriaPaths from './components/CriteriaPaths.vue'
 import AboutSection from './components/AboutSection.vue'
 import SkillsSection from './components/SkillsSection.vue'
 import ProjectsSection from './components/ProjectsSection.vue'
@@ -33,7 +33,7 @@ onUnmounted(() => {
     <SiteNav />
     <SiteHeader />
     <main id="main-content">
-      <PersonaPaths />
+      <CriteriaPaths />
       <AboutSection />
       <SkillsSection />
       <ProjectsSection />
