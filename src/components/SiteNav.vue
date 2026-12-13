@@ -80,7 +80,7 @@ function onNavClick(event: MouseEvent, href: string): void {
   display: flex;
   align-items: center;
   gap: 1rem;
-  max-width: 880px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0.55rem 1.25rem;
 }

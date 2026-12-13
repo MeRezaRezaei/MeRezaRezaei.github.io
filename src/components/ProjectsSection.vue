@@ -33,7 +33,8 @@ const projectEntries = computed(() =>
 </script>
 
 <template>
-  <SectionShell id="projects" :title="content.ui.projects">
+  <SectionShell id="projects" index="03" :title="content.ui.projects">
+    <div class="projects-grid">
     <article
       v-for="({ project, githubLive }, index) in projectEntries"
       :key="project.title"
@@ -42,6 +43,7 @@ const projectEntries = computed(() =>
       v-tilt
       v-spotlight
     >
+      <span class="project-index" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
       <div class="card-heading">
         <h3 class="card-title">{{ project.title }}</h3>
         <div v-if="githubLive" class="live-badges">
@@ -79,12 +81,59 @@ const projectEntries = computed(() =>
         <li v-for="skill in project.skills" :key="skill" class="chip">{{ skill }}</li>
       </ul>
     </article>
+    </div>
   </SectionShell>
 </template>
 
 <style scoped>
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.projects-grid .card {
+  margin-bottom: 0;
+}
+
 .project-card {
   position: relative;
+}
+
+.project-card:first-child {
+  grid-column: 1 / -1;
+  padding: 1.75rem;
+}
+
+.project-card:first-child .card-title {
+  font-size: 1.4rem;
+}
+
+@media (min-width: 900px) {
+  .project-card:first-child .highlight-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 1.75rem;
+  }
+}
+
+.project-index {
+  position: absolute;
+  top: 0.85rem;
+  inset-inline-end: 1.3rem;
+  font-family: 'Space Grotesk', Vazirmatn, sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-card::before {

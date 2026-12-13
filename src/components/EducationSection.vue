@@ -7,14 +7,34 @@ const content = useResumeContent()
 </script>
 
 <template>
-  <SectionShell id="education" :title="content.ui.education">
-    <EntryCard
-      v-for="entry in content.education"
-      :key="entry.title"
-      :title="entry.title"
-      :meta="[entry.institution, entry.period, entry.detail].filter(Boolean).join(' | ')"
-      :description="entry.description"
-      :bullets="entry.items"
-    />
+  <SectionShell id="education" index="07" :title="content.ui.education">
+    <div class="education-grid">
+      <EntryCard
+        v-for="entry in content.education"
+        :key="entry.title"
+        :title="entry.title"
+        :meta="[entry.institution, entry.period, entry.detail].filter(Boolean).join(' | ')"
+        :description="entry.description"
+        :bullets="entry.items"
+      />
+    </div>
   </SectionShell>
 </template>
+
+<style scoped>
+.education-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.education-grid .card {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

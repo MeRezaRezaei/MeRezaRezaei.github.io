@@ -6,7 +6,7 @@ const content = useResumeContent()
 </script>
 
 <template>
-  <SectionShell id="languages" :title="content.ui.languages">
+  <SectionShell id="languages" index="08" :title="content.ui.languages">
     <ul class="language-list">
       <li v-for="language in content.languages" :key="language">{{ language }}</li>
     </ul>
@@ -27,9 +27,10 @@ const content = useResumeContent()
   background: var(--chip-bg);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.25rem 0.9rem;
-  font-size: 0.9rem;
-  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  padding: 0.55rem 1.4rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .language-list li:hover {

@@ -86,7 +86,7 @@ html {
 }
 
 .container {
-  max-width: 880px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 1.25rem 3rem;
 }
@@ -94,7 +94,8 @@ html {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  line-height: 1.18;
+  font-family: 'Space Grotesk', Vazirmatn, Inter, system-ui, sans-serif;
 }
 
 h1,
@@ -105,12 +106,35 @@ h4 {
 }
 
 .section {
-  margin-top: 2.25rem;
+  margin-top: 3.25rem;
+}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.35rem;
+  font-family: 'Space Grotesk', Vazirmatn, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.section-eyebrow::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+html[dir='rtl'] .section-eyebrow {
+  letter-spacing: 0.05em;
 }
 
 .section-title {
-  font-size: 1.45rem;
-  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  margin: 0 0 1.35rem;
   padding-bottom: 0.65rem;
   position: relative;
   background: linear-gradient(90deg, var(--text) 55%, var(--accent));
@@ -301,8 +325,13 @@ button:focus-visible,
     color: #000 !important;
     margin: 0 0 1rem !important;
     padding: 0.5rem 0 !important;
+    min-height: 0 !important;
     text-shadow: none;
     animation: none !important;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr !important;
   }
 
   .site-header .academic-profiles a {
@@ -321,6 +350,8 @@ button:focus-visible,
   .orb,
   .particle-field,
   .particle-wrap,
+  .hero-visual,
+  .hero-chip,
   .marquee,
   .hero-typed,
   .hero-stats {
@@ -352,5 +383,14 @@ button:focus-visible,
 
   .container {
     padding: 0 0 1rem;
+    max-width: none;
+  }
+
+  .skill-grid,
+  .projects-grid,
+  .mysql-grid,
+  .education-grid,
+  .gh-list {
+    grid-template-columns: 1fr !important;
   }
 }

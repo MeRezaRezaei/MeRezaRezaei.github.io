@@ -14,7 +14,7 @@ const refreshedLabel = computed(() => {
 </script>
 
 <template>
-  <footer class="site-footer" role="contentinfo">
+  <footer id="contact" class="site-footer" role="contentinfo">
     <p>
       {{ content.ui.contactLabel }}:
       <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>

@@ -40,11 +40,11 @@ const reporter = mysqlReporterUrl()
 </script>
 
 <template>
-  <SectionShell id="research" :title="content.ui.research">
+  <SectionShell id="research" index="05" :title="content.ui.research">
     <article
       v-for="paper in content.research"
       :key="paper.title"
-      class="card"
+      class="card research-featured"
       v-reveal
     >
       <h3 class="card-title">{{ paper.title }}</h3>
@@ -68,6 +68,7 @@ const reporter = mysqlReporterUrl()
           rel="noopener noreferrer"
         >{{ content.ui.allReports }}</a>
       </h3>
+      <div class="mysql-grid">
       <article
         v-for="(row, index) in mysqlRows"
         :key="row.id"
@@ -95,13 +96,40 @@ const reporter = mysqlReporterUrl()
         </p>
         <a :href="row.url" target="_blank" rel="noopener noreferrer">bugs.mysql.com #{{ row.id }}</a>
       </article>
+      </div>
     </div>
   </SectionShell>
 </template>
 
 <style scoped>
 .mysql-block {
-  margin-top: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.research-featured {
+  border: 1px solid var(--accent);
+  padding: 1.5rem 1.75rem;
+  background: linear-gradient(
+    135deg,
+    var(--surface),
+    color-mix(in srgb, var(--accent) 8%, var(--surface))
+  );
+}
+
+.mysql-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.mysql-grid .card {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .mysql-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .mysql-block-title {

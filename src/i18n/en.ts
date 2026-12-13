@@ -54,6 +54,10 @@ export const en: ResumeContent = {
     allSkills: 'All',
     skillsLead:
       'The full toolkit in one place — backend engineering, economic analysis, and the production infrastructure that runs it all.',
+    heroBadge: 'Backend · Economics · Production-grade systems',
+    viewProjects: 'View projects',
+    contactMe: 'Get in touch',
+    archTitle: 'Production architecture',
   },
   skillGroups: [
     {

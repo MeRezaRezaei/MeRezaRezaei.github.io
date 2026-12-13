@@ -4,7 +4,21 @@ import { usePreferredReducedMotion } from '@vueuse/core'
 import gsap from 'gsap'
 import SectionShell from './SectionShell.vue'
 import { useResumeContent } from '../i18n'
+import type { SkillGroup } from '../i18n/types'
 import { ensureGsapPlugins } from '../lib/gsap'
+
+const svgAttrs =
+  'width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+const groupIcons = [
+  `<svg ${svgAttrs}><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>`,
+  `<svg ${svgAttrs}><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>`,
+  `<svg ${svgAttrs}><rect x="2" y="2" width="20" height="8" rx="2" /><rect x="2" y="14" width="20" height="8" rx="2" /><line x1="6" y1="6" x2="6.01" y2="6" /><line x1="6" y1="18" x2="6.01" y2="18" /></svg>`,
+]
+
+function iconFor(group: SkillGroup): string {
+  const index = content.value.skillGroups.indexOf(group)
+  return groupIcons[Math.max(0, index) % groupIcons.length]
+}
 
 const content = useResumeContent()
 const prefersReducedMotion = usePreferredReducedMotion()
@@ -57,7 +71,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <SectionShell id="skills" :title="content.ui.skills">
+  <SectionShell id="skills" index="02" :title="content.ui.skills">
     <div ref="rootRef">
       <p class="skills-lead">{{ content.ui.skillsLead }}</p>
       <div class="skill-tabs" role="group" :aria-label="content.ui.skills">
@@ -80,7 +94,10 @@ onUnmounted(() => {
           class="skill-group"
           v-reveal="groupIndex * 90"
         >
-          <h3>{{ group.title }}</h3>
+          <div class="panel-head">
+            <span class="panel-icon" aria-hidden="true" v-html="iconFor(group)" />
+            <h3>{{ group.title }}</h3>
+          </div>
           <span class="skill-bar" aria-hidden="true"><span class="skill-bar-fill" /></span>
           <ul class="skill-list">
             <li
@@ -165,10 +182,29 @@ onUnmounted(() => {
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
 }
 
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+}
+
+.panel-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.35);
+}
+
 .skill-group h3 {
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   color: var(--accent-dark);
-  margin: 0 0 0.45rem;
+  margin: 0;
 }
 
 .skill-bar {

@@ -54,6 +54,10 @@ export const fa: ResumeContent = {
     allSkills: 'همه',
     skillsLead:
       'کل ابزارها در یک نما — مهندسی بک‌اند، تحلیل اقتصادی، و زیرساخت پروداکشن که همه‌چیز را اداره می‌کند.',
+    heroBadge: 'بک‌اند · اقتصاد · سیستم‌های پروداکشن',
+    viewProjects: 'مشاهده پروژه‌ها',
+    contactMe: 'تماس با من',
+    archTitle: 'معماری پروداکشن',
   },
   skillGroups: [
     {

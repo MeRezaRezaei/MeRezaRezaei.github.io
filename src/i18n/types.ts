@@ -51,6 +51,10 @@ export interface UiStrings {
   statsSkills: string
   allSkills: string
   skillsLead: string
+  heroBadge: string
+  viewProjects: string
+  contactMe: string
+  archTitle: string
 }
 
 export interface Skill {

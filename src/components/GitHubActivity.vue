@@ -16,7 +16,7 @@ const repos = liveReposForStrip()
 </script>
 
 <template>
-  <SectionShell v-if="repos.length" id="github-activity" :title="content.ui.githubActivity">
+  <SectionShell v-if="repos.length" id="github-activity" index="04" :title="content.ui.githubActivity">
     <p class="gh-caption">{{ content.ui.fromLiveSources }}</p>
     <ul class="gh-list">
       <li v-for="repo in repos" :key="repo.name" class="gh-row">
@@ -40,6 +40,9 @@ const repos = liveReposForStrip()
 }
 
 .gh-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0.9rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -50,17 +53,22 @@ const repos = liveReposForStrip()
   align-items: center;
   flex-wrap: wrap;
   gap: 0.4rem;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--border);
-  transition: background-color 0.2s ease, padding-inline-start 0.2s ease;
+  padding: 0.95rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.gh-row:first-child {
+  grid-column: 1 / -1;
 }
 
 .gh-row:hover {
-  background: var(--chip-bg);
-}
-
-.gh-row:last-child {
-  border-bottom: none;
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lift);
 }
 
 .gh-name {
