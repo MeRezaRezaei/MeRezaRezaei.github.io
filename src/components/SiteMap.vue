@@ -34,7 +34,10 @@ function go(id: string): void {
 
 <style scoped>
 .sitemap {
-  margin-top: 2rem;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  margin-top: 0;
 }
 
 .visually-hidden {
@@ -50,12 +53,13 @@ function go(id: string): void {
 }
 
 .map-flow {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 1.1rem 1.25rem;
+  gap: 0.7rem;
+  padding: 1.8rem 1.5rem;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: var(--radius);
@@ -65,12 +69,12 @@ function go(id: string): void {
 .map-node {
   font: inherit;
   font-family: 'JetBrains Mono', Vazirmatn, monospace;
-  font-size: 0.88rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  min-height: 44px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
-  padding: 0.6rem 1.1rem;
+  padding: 0.8rem 1.35rem;
   color: var(--text);
   background: var(--chip-bg);
   border: 2px solid var(--border);
