@@ -73,9 +73,8 @@ export const en: ResumeContent = {
       'Freelance backend developer since 2021, economics undergraduate and published OSF researcher. I build production systems, operate the infrastructure under them, and study how incentives shape both — pick your situation below.',
     selectPath: 'Select path',
     criteriaHeading: 'What did you come for?',
-    criteriaLead:
-      'Two worlds, two colors. Choose yours — the page re-colors itself, your needs are mirrored back, and every claim is tied to its proof. Nothing is hidden; the rest is simply dimmed.',
-    criteriaHint: 'Select Economy or IT above — your needs will be mirrored back before any claim is made.',
+    criteriaLead: 'Your world decides what you see first.',
+    criteriaHint: 'Economy in amber. IT in green.',
     whyHim: 'Why I can solve it',
     focusNeed: 'Focus this need',
     tagEconomics: 'Economics',
@@ -90,6 +89,14 @@ export const en: ResumeContent = {
     qExperience: 'Where has he worked, and doing what exactly?',
     qEducation: 'What formal training backs the claims?',
     qLanguages: 'Can we communicate without friction?',
+    backToWorlds: 'All worlds',
+    fullResume: 'Full resume',
+    mapTitle: 'Site map',
+    mapYou: 'You arrive',
+    mapWorld: 'Choose your world',
+    mapNeed: 'See your need mirrored',
+    mapProof: 'Check the proof',
+    mapInteract: 'Interact',
   },
   criteria: [
     {

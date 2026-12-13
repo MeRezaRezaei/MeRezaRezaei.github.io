@@ -445,6 +445,17 @@ button:focus-visible,
     display: none !important;
   }
 
+  .view-gateway,
+  .view-world,
+  .gateway-view,
+  .world-view {
+    display: none !important;
+  }
+
+  .view-resume {
+    display: block !important;
+  }
+
   .section--dimmed {
     opacity: 1 !important;
     filter: none !important;

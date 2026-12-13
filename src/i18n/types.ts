@@ -84,6 +84,14 @@ export interface UiStrings {
   qExperience: string
   qEducation: string
   qLanguages: string
+  backToWorlds: string
+  fullResume: string
+  mapTitle: string
+  mapYou: string
+  mapWorld: string
+  mapNeed: string
+  mapProof: string
+  mapInteract: string
 }
 
 export type PersonaId = 'economics' | 'development' | 'devops'

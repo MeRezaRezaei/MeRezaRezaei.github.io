@@ -122,9 +122,10 @@ function clearAll(): void {
           type="button"
           class="need-focus"
           :aria-pressed="activePersona === need.persona"
+          :aria-label="content.ui.focusNeed"
           @click="focusNeed(need)"
         >
-          {{ content.ui.focusNeed }}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="22" x2="18" y1="12" y2="12" /><line x1="6" x2="2" y1="12" y2="12" /><line x1="12" x2="12" y1="6" y2="2" /><line x1="12" x2="12" y1="22" y2="18" /></svg>
         </button>
       </article>
 
@@ -362,7 +363,11 @@ html[dir='rtl'] .persona-title {
   font-weight: 700;
   font-size: 0.9rem;
   min-height: 44px;
-  padding: 0.6rem 1.1rem;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 0.9rem;
   color: var(--text);
   background: transparent;
   border: 2px solid var(--border);
