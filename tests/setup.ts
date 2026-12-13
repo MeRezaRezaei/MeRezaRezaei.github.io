@@ -16,6 +16,16 @@ if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
   })) as typeof window.matchMedia
 }
 
+// Leftover GSAP/Swiper timers can fire after jsdom teardown removes
+// window.requestAnimationFrame (CI Node 22 race -> ReferenceError).
+// A setTimeout-based polyfill on the global makes those callbacks harmless.
+if (typeof globalThis.requestAnimationFrame !== 'function') {
+  globalThis.requestAnimationFrame = ((callback: FrameRequestCallback) =>
+    setTimeout(() => callback(Date.now()), 16)) as typeof requestAnimationFrame
+  globalThis.cancelAnimationFrame = ((handle: number) =>
+    clearTimeout(handle)) as typeof cancelAnimationFrame
+}
+
 // jsdom cannot rasterise canvases and logs a "Not implemented" error;
 // ParticleField already guards against a null 2d context.
 if (typeof window !== 'undefined' && window.HTMLCanvasElement) {

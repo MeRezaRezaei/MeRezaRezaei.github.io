@@ -107,6 +107,7 @@ const stats = computed(() => {
 })
 
 const displayedStats = ref<number[]>(stats.value.map(() => 0))
+const counterTweens: ReturnType<typeof gsap.to>[] = []
 
 function animateCounters(): void {
   if (prefersReducedMotion.value) {
@@ -116,7 +117,7 @@ function animateCounters(): void {
   try {
     stats.value.forEach((stat, index) => {
       const progress = { value: 0 }
-      gsap.to(progress, {
+      counterTweens.push(gsap.to(progress, {
         value: stat.value,
         duration: 1.5,
         delay: 0.9 + index * 0.12,
@@ -124,7 +125,7 @@ function animateCounters(): void {
         onUpdate: () => {
           displayedStats.value[index] = Math.round(progress.value)
         },
-      })
+      }))
     })
   } catch {
     displayedStats.value = stats.value.map((stat) => stat.value)
@@ -205,6 +206,8 @@ onMounted(() => {
 
 onUnmounted(() => {
   stopTyping()
+  counterTweens.forEach((tween) => tween.kill())
+  counterTweens.length = 0
   heroContext?.revert()
 })
 

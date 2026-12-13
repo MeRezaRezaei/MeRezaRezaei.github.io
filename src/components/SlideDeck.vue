@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Swiper } from 'swiper/vue'
 import 'swiper/css'
 import { useResumeContent } from '../i18n'
 import { registerDeckGoTo, unregisterDeckGoTo } from '../lib/scroll'
 import type { SwiperLike } from '../lib/swiper-types'
 
-const props = withDefaults(defineProps<{ active?: boolean }>(), { active: true })
+const props = withDefaults(defineProps<{ active?: boolean; slideCount?: number }>(), {
+  active: true,
+  slideCount: 0,
+})
 
 const content = useResumeContent()
 const containerRef = ref<HTMLElement | null>(null)
@@ -16,17 +19,9 @@ const activeIndex = ref(0)
 let wheelAccum = 0
 let wheelTimer: ReturnType<typeof setTimeout> | undefined
 
-// Count slides synchronously from slot VNodes so dots/arrows render with
-// correct bounds on first paint; onMounted re-measures authoritatively.
-function countSlotSlides(): number {
-  const vnodes = getCurrentInstance()?.slots.default?.() ?? []
-  return vnodes.filter((vnode) => {
-    const cls = vnode.props?.class
-    return typeof cls === 'string' && cls.split(/\s+/).includes('slide')
-  }).length
-}
-
-const slideCount = ref(countSlotSlides())
+// Slide count comes from the DTO structure via the parent prop so dots
+// render correctly on first paint; onMounted re-measures authoritatively.
+const slideCount = ref(props.slideCount)
 
 function prefersReducedMotion(): boolean {
   return (

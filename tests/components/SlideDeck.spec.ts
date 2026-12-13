@@ -13,7 +13,7 @@ const slidesHtml = `
 
 describe('SlideDeck', () => {
   it('renders one dot per slide and starts on the first', () => {
-    const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, global: { components: { SwiperSlide } } })
+    const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, props: { slideCount: 3 }, global: { components: { SwiperSlide } } })
     const dots = wrapper.findAll('button.deck-dot')
     expect(dots).toHaveLength(3)
     expect(dots[0].attributes('aria-current')).toBe('true')
@@ -23,7 +23,7 @@ describe('SlideDeck', () => {
   })
 
   it('moves with the next arrow and dots', async () => {
-    const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, global: { components: { SwiperSlide } } })
+    const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, props: { slideCount: 3 }, global: { components: { SwiperSlide } } })
     await wrapper.get('button.deck-next').trigger('click')
     expect(wrapper.findAll('button.deck-dot')[1].attributes('aria-current')).toBe('true')
     await wrapper.findAll('button.deck-dot')[2].trigger('click')
@@ -33,13 +33,13 @@ describe('SlideDeck', () => {
   })
 
   it('disables prev on the first slide', () => {
-    const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, global: { components: { SwiperSlide } } })
+    const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, props: { slideCount: 3 }, global: { components: { SwiperSlide } } })
     expect(wrapper.get('button.deck-prev').attributes('disabled')).toBeDefined()
     wrapper.unmount()
   })
 
   it('routes scrollToId targets to their slide', async () => {
-    const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, global: { components: { SwiperSlide } } })
+    const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, props: { slideCount: 3 }, global: { components: { SwiperSlide } } })
     expect(scrollToId('deep-target')).toBe(true)
     await nextTick()
     expect(wrapper.findAll('button.deck-dot')[1].attributes('aria-current')).toBe('true')

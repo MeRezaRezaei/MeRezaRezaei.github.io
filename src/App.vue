@@ -95,7 +95,7 @@ onUnmounted(() => {
     <WorldView v-else-if="view === 'world'" @back="view = 'gateway'" @resume="openResume" />
     <div v-show="view === 'resume'" class="view-resume">
       <SiteNav />
-      <SlideDeck id="main-content" :active="view === 'resume'">
+      <SlideDeck id="main-content" :active="view === 'resume'" :slide-count="RESUME_STRUCTURE.length + 4">
         <SwiperSlide class="slide" data-slide-id="top">
           <div class="slide-scroll">
             <SiteHeader />
