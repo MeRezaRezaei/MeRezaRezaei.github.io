@@ -38,7 +38,7 @@ function onNavClick(event: MouseEvent, href: string): void {
 <template>
   <div class="site-nav">
     <nav class="site-nav-inner" aria-label="Primary">
-      <a class="site-nav-brand" href="#top" @click="onNavClick($event, '#top')">{{ content.profile.name }}</a>
+      <a class="site-nav-brand" href="#top" @click="onNavClick($event, '#top')"><span class="brand-mark" aria-hidden="true">RR</span>{{ content.profile.name }}</a>
       <ul class="site-nav-links">
         <li v-for="link in navLinks" :key="link.href">
           <a :href="link.href" @click="onNavClick($event, link.href)">{{ link.label }}</a>
@@ -91,6 +91,24 @@ function onNavClick(event: MouseEvent, href: string): void {
   color: var(--text);
   text-decoration: none;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: 'JetBrains Mono', Vazirmatn, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .site-nav-links {

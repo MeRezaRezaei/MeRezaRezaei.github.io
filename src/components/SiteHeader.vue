@@ -642,7 +642,7 @@ onUnmounted(() => {
 
 .proof-strip-label {
   font-family: 'JetBrains Mono', Vazirmatn, monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;

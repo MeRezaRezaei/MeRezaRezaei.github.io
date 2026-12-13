@@ -104,6 +104,7 @@ export const fa: ResumeContent = {
     slideTo: 'رفتن به اسلاید',
     jumpProof: 'رفتن به شاهد',
     jumpStart: 'رفتن به شروع',
+    printResume: 'چاپ / ذخیرهٔ رزومه',
   },
   criteria: [
     {

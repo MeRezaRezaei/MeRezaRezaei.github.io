@@ -242,7 +242,7 @@ function nextProject(): void {
   border: 2px solid var(--border);
   color: var(--text-muted);
   border-radius: 4px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   padding: 0.1rem 0.55rem;
 }

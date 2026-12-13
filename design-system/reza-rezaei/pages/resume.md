@@ -80,3 +80,28 @@ Every section header carries its visitor question (`q*` strings, mirrored
 in Persian) — the same need→evidence process applied page-wide. Claims are
 **reflected through artifacts** (links, live badges, IDs, reference codes),
 never asserted bare.
+
+## Resume-skill findings (2026-12-13, ui-ux-pro-max + brand + design-system)
+
+Searches run from the installed skill (`product`, `landing`, `typography`,
+`ux` domains) plus sibling skills `brand` and `design-system` installed
+into `.opencode/skills/`:
+
+- **Portfolio/Personal** (rtl `full`): Motion-Driven + Minimalism primary,
+  Brutalism secondary — validates the current brutalist-motion hybrid.
+- **Resume/CV Builder**: Minimalism & Swiss + Accessible & Ethical;
+  palette focus "professional navy + section accent + success green" —
+  matches the slate/green system. Its `rtl_level: caveats` is managed by
+  logical properties + the verified full-RTL build.
+- **Portfolio Grid landing**: Hero → Projects → About → **Contact**;
+  primary CTA = project interaction + footer contact. Applied: the closing
+  scene is a designed contact block (large mono email + Print/save résumé
+  action) instead of a footnote line.
+- **Typography**: professional pairing searched (Lexend/Source Sans 3) —
+  MASTER's JetBrains Mono headings retained deliberately for developer
+  identity; instead the ≥12px floor was enforced (badges/tags bumped from
+  0.72rem to 0.75rem) and body line-height stays ≥1.5.
+- **Brand**: consistent wordmark — an `RR` block mark (accent token,
+  auto-recolors per criteria) now anchors the nav and gateway identity.
+- **UX scanning**: consistent hierarchy is carried by the section
+  questions + mono display titles rather than body-size variety.

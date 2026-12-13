@@ -72,7 +72,7 @@ onBeforeUnmount(() => {
   <div class="gateway-view" @pointerdown="onGestureStart" @pointerup="onGestureEnd">
     <ParticleField class="gateway-particles" />
     <div class="gateway-top">
-      <span class="gateway-name">{{ content.profile.name }}</span>
+      <span class="gateway-name"><span class="brand-mark" aria-hidden="true">RR</span>{{ content.profile.name }}</span>
       <span class="gateway-tagline">{{ content.profile.tagline }}</span>
     </div>
     <svg class="gw-edge gw-edge--top" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
@@ -206,6 +206,24 @@ onBeforeUnmount(() => {
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: 'JetBrains Mono', Vazirmatn, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: normal;
 }
 
 .gateway-tagline {

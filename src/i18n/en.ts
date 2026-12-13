@@ -104,6 +104,7 @@ export const en: ResumeContent = {
     slideTo: 'Go to slide',
     jumpProof: 'Go to proof',
     jumpStart: 'Go to start',
+    printResume: 'Print / save résumé',
   },
   criteria: [
     {
