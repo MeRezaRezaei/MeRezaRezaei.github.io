@@ -52,3 +52,31 @@ were verified with the ui-ux-pro-max search tool (2026-12-13):
 Tabs, nav links, locale toggle and CTAs: `min-height: 44px`+
 (`cursor: pointer` is native on buttons/links). Focus ring:
 `outline: 2px solid var(--accent)` on `:focus-visible` (both modes).
+
+## Reverse-engineered visitor needs (2026-12-13 revision)
+
+The landing page mirrors the visitor's need back before making any claim.
+Two criteria, two palettes — **Economy = amber (`#f59e0b` on dark,
+`#b45309` on light, both AA)** vs **IT = run green (`#22c55e` / `#15803d`)** —
+applied page-wide via `html[data-criteria]` CSS variables; particles read
+the live `--accent` values. Selecting a criterion re-skins every accent
+consumer (links, cards, charts, canvas) so the two worlds are distinguishable
+at a glance.
+
+Need → why-me → proof mapping (every row traceable to resume data):
+
+| Visitor need (their words) | Why me (reasoning) | Proof artifact |
+| --- | --- | --- |
+| "Our database cannot do what the product needs." | MySQL's own experts marked 4 designs Verified — vendor peer review | bugs.mysql.com reporter profile |
+| "Payments must just work in production." | I operate pubg-sell.ir (Saman+BluePay, wallet guards, 95 parity tests) | Live site + MenuDigi demo |
+| "Servers must stay up, fast, hardened." | 3-node baremetal cluster behind HAProxy, nftables/fail2ban/Vault | The live site itself |
+| "Telegram automation, engineered." | teleframe engine published open-source | GitHub repo (stars/issues public) |
+| "A theory of incentives I can cite." | OSF preprint (2025), DOI-linked | doi.org record |
+| "Market analysis, not opinions." | Sharif training (Nili) + Payam Noor degree + daily practice | EconoVerse community |
+| "Trading logic as working systems." | Forex bots on cTrader/TradingView, Pine/MQL5 | Projects entry |
+| "Connect technology and economics." | Cross-disciplinary method, documented skill | open-tool-economics repo |
+
+Every section header carries its visitor question (`q*` strings, mirrored
+in Persian) — the same need→evidence process applied page-wide. Claims are
+**reflected through artifacts** (links, live badges, IDs, reference codes),
+never asserted bare.
