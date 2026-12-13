@@ -97,7 +97,45 @@ function onKey(event: KeyboardEvent): void {
     event.preventDefault()
     if (rtl) next()
     else prev()
+  } else if (event.key === 'ArrowUp') {
+    event.preventDefault()
+    goTo(evidenceIndex())
+  } else if (event.key === 'ArrowDown') {
+    event.preventDefault()
+    goTo(0)
   }
+}
+
+// Vertical swipes are semantic jumps, not linear traversal:
+//   swipe ↑ (at the bottom of a scene) → Proof scene
+//   swipe ↓ (at the top of a scene)    → Situation start (first scene)
+// Mid-scene vertical drags keep scrolling the scene's own content.
+function evidenceIndex(): number {
+  const slides = [...(containerRef.value?.querySelectorAll('.slide') ?? [])]
+  const index = slides.findIndex((slide) => (slide as HTMLElement).dataset.slideId === 'evidence')
+  return index >= 0 ? index : 0
+}
+
+let gestureStart: { x: number; y: number } | null = null
+
+function onGestureStart(event: PointerEvent): void {
+  gestureStart = { x: event.clientX, y: event.clientY }
+}
+
+function onGestureEnd(event: PointerEvent): void {
+  if (!props.active || !gestureStart) {
+    gestureStart = null
+    return
+  }
+  const dy = event.clientY - gestureStart.y
+  const dx = event.clientX - gestureStart.x
+  gestureStart = null
+  if (Math.abs(dy) < 90 || Math.abs(dy) < Math.abs(dx) * 1.4) return
+  const scroller = (event.target as HTMLElement)?.closest?.('.slide-scroll') as HTMLElement | null
+  const atTop = !scroller || scroller.scrollTop <= 0
+  const atBottom = !scroller || scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1
+  if (dy < 0 && atBottom) goTo(evidenceIndex())
+  else if (dy > 0 && atTop) goTo(0)
 }
 
 function onWheel(event: WheelEvent): void {
@@ -146,7 +184,29 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main ref="containerRef" class="deck">
+  <main
+    ref="containerRef"
+    class="deck"
+    @pointerdown="onGestureStart"
+    @pointerup="onGestureEnd"
+    @pointercancel="gestureStart = null"
+  >
+    <button
+      type="button"
+      class="deck-jump deck-jump-proof"
+      :aria-label="content.ui.jumpProof"
+      @click="goTo(evidenceIndex())"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
+    </button>
+    <button
+      type="button"
+      class="deck-jump deck-jump-start"
+      :aria-label="content.ui.jumpStart"
+      @click="goTo(0)"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
     <Swiper
       class="deck-swiper"
       :slides-per-view="1"
@@ -236,6 +296,39 @@ onBeforeUnmount(() => {
 
 .deck :deep(.site-header) {
   margin: 0;
+}
+
+.deck-jump {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.deck-jump:hover {
+  border-color: var(--accent);
+  transform: translateX(-50%) scale(1.06);
+}
+
+.deck-jump-proof {
+  top: 0.9rem;
+}
+
+.deck-jump-start {
+  bottom: 4.4rem;
 }
 
 .deck-arrow {

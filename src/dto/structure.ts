@@ -106,6 +106,8 @@ export interface UiStrings {
   slidePrev: string
   slideNext: string
   slideTo: string
+  jumpProof: string
+  jumpStart: string
 }
 
 export type PersonaId = 'economics' | 'development' | 'devops'

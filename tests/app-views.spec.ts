@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import App from '../src/App.vue'
+import WorldView from '../src/components/WorldView.vue'
 import { setCriterion, setPersona } from '../src/lib/persona'
 
 function resetState(): void {
@@ -47,6 +48,16 @@ describe('App views (gateway → world → resume)', () => {
     expect((resume.element as HTMLElement).style.display).not.toBe('none')
     expect(wrapper.find('section#evidence').exists()).toBe(true)
     expect(wrapper.find('section#research').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('swipe down on the first need returns to the gateway (edge gesture)', () => {
+    setCriterion('it')
+    const wrapper = mount(WorldView, { attachTo: document.body })
+    const wrap = wrapper.get('.world-needs-wrap').element
+    wrap.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: 400, clientY: 300 }))
+    wrap.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientX: 400, clientY: 550 }))
+    expect(wrapper.emitted('back')).toHaveLength(1)
     wrapper.unmount()
   })
 

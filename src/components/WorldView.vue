@@ -43,6 +43,24 @@ function prevNeed(): void {
 function nextNeed(): void {
   swiperRef.value?.slideNext()
 }
+
+// Edge gestures: swipe DOWN on the first need returns to the gateway;
+// swipe UP on the last need opens the full resume. Mid-list swipes are
+// owned by the vertical Swiper itself.
+let edgeStartY: number | null = null
+
+function onEdgeStart(event: PointerEvent): void {
+  edgeStartY = event.clientY
+}
+
+function onEdgeEnd(event: PointerEvent): void {
+  if (edgeStartY === null) return
+  const dy = event.clientY - edgeStartY
+  edgeStartY = null
+  const total = criterion.value?.needs.length ?? 0
+  if (dy > 80 && activeNeedIndex.value === 0) emit('back')
+  else if (dy < -80 && activeNeedIndex.value === total - 1) emit('resume')
+}
 </script>
 
 <template>
@@ -75,7 +93,12 @@ function nextNeed(): void {
       </button>
     </div>
 
-    <div class="world-needs-wrap">
+    <div
+      class="world-needs-wrap"
+      @pointerdown="onEdgeStart"
+      @pointerup="onEdgeEnd"
+      @pointercancel="edgeStartY = null"
+    >
       <Swiper
         :key="criterion.id"
         direction="vertical"

@@ -8,7 +8,7 @@ import { scrollToId } from '../../src/lib/scroll'
 const slidesHtml = `
   <SwiperSlide class="slide"><div class="slide-scroll"><p>One</p></div></SwiperSlide>
   <SwiperSlide class="slide"><div class="slide-scroll"><p id="deep-target">Two</p></div></SwiperSlide>
-  <SwiperSlide class="slide"><div class="slide-scroll"><p>Three</p></div></SwiperSlide>
+  <SwiperSlide class="slide" data-slide-id="evidence"><div class="slide-scroll"><p>Three</p></div></SwiperSlide>
 `
 
 describe('SlideDeck', () => {
@@ -35,6 +35,20 @@ describe('SlideDeck', () => {
   it('disables prev on the first slide', () => {
     const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, props: { slideCount: 3 }, global: { components: { SwiperSlide } } })
     expect(wrapper.get('button.deck-prev').attributes('disabled')).toBeDefined()
+    wrapper.unmount()
+  })
+
+  it('swipe up jumps to the proof slide and swipe down returns to start', async () => {
+    const wrapper = mount(SlideDeck, { slots: { default: slidesHtml }, attachTo: document.body, props: { slideCount: 3 }, global: { components: { SwiperSlide } } })
+    const deck = wrapper.get('.deck').element
+    deck.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: 400, clientY: 600 }))
+    deck.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientX: 400, clientY: 350 }))
+    await nextTick()
+    expect(wrapper.findAll('button.deck-dot')[2].attributes('aria-current')).toBe('true')
+    deck.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: 400, clientY: 350 }))
+    deck.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientX: 400, clientY: 600 }))
+    await nextTick()
+    expect(wrapper.findAll('button.deck-dot')[0].attributes('aria-current')).toBe('true')
     wrapper.unmount()
   })
 

@@ -102,6 +102,8 @@ export const en: ResumeContent = {
     slidePrev: 'Previous slide',
     slideNext: 'Next slide',
     slideTo: 'Go to slide',
+    jumpProof: 'Go to proof',
+    jumpStart: 'Go to start',
   },
   criteria: [
     {

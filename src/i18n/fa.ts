@@ -102,6 +102,8 @@ export const fa: ResumeContent = {
     slidePrev: 'اسلاید قبلی',
     slideNext: 'اسلاید بعدی',
     slideTo: 'رفتن به اسلاید',
+    jumpProof: 'رفتن به شاهد',
+    jumpStart: 'رفتن به شروع',
   },
   criteria: [
     {

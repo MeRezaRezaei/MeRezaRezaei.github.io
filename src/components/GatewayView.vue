@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted } from 'vue'
 import ParticleField from './ParticleField.vue'
 import { useResumeContent } from '../i18n'
 import type { CriterionId } from '../i18n/types'
 import { setCriterion, setPersona } from '../lib/persona'
 
-const emit = defineEmits<{ enter: [] }>()
+const emit = defineEmits<{ enter: []; resume: []; proof: [] }>()
 
 const content = useResumeContent()
 
@@ -15,20 +16,69 @@ const criterionIcons: Record<CriterionId, string> = {
   it: `<svg ${svgAttrs}><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>`,
 }
 
+let suppressClickUntil = 0
+let gestureStart: { x: number; y: number } | null = null
+
 function enter(id: CriterionId): void {
+  if (Date.now() < suppressClickUntil) return
   setCriterion(id)
   if (id === 'economy') setPersona('economics')
   emit('enter')
 }
+
+// Directional gestures are decisions, not decoration:
+//   swipe → IT world · swipe ← Economy world (mirrored in RTL)
+//   swipe ↑ Proof (evidence scene) · swipe ↓ Resume start
+function onGestureStart(event: PointerEvent): void {
+  gestureStart = { x: event.clientX, y: event.clientY }
+}
+
+function onGestureEnd(event: PointerEvent): void {
+  if (!gestureStart) return
+  const dx = event.clientX - gestureStart.x
+  const dy = event.clientY - gestureStart.y
+  gestureStart = null
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 64) return
+  const rtl = document.documentElement.dir === 'rtl'
+  if (Math.abs(dx) > Math.abs(dy)) {
+    enter(dx > 0 ? (rtl ? 'economy' : 'it') : rtl ? 'it' : 'economy')
+  } else if (dy < 0) {
+    emit('proof')
+  } else {
+    emit('resume')
+  }
+  // Block the click that trails a swipe-release on a world half.
+  suppressClickUntil = Date.now() + 600
+}
+
+function onKey(event: KeyboardEvent): void {
+  const rtl = document.documentElement.dir === 'rtl'
+  if (event.key === 'ArrowRight') enter(rtl ? 'economy' : 'it')
+  else if (event.key === 'ArrowLeft') enter(rtl ? 'it' : 'economy')
+  else if (event.key === 'ArrowUp') emit('proof')
+  else if (event.key === 'ArrowDown') emit('resume')
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKey)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+})
 </script>
 
 <template>
-  <div class="gateway-view">
+  <div class="gateway-view" @pointerdown="onGestureStart" @pointerup="onGestureEnd">
     <ParticleField class="gateway-particles" />
     <div class="gateway-top">
       <span class="gateway-name">{{ content.profile.name }}</span>
       <span class="gateway-tagline">{{ content.profile.tagline }}</span>
     </div>
+    <svg class="gw-edge gw-edge--top" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
+    <svg class="gw-edge gw-edge--bottom" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    <svg class="gw-edge gw-edge--left" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+    <svg class="gw-edge gw-edge--right" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
     <div class="gateway-worlds" role="group" :aria-label="content.ui.criteriaHeading">
       <button
         v-for="criterion in content.criteria"
@@ -90,6 +140,53 @@ function enter(id: CriterionId): void {
   position: absolute;
   inset: 0;
   z-index: 0;
+}
+
+.gw-edge {
+  position: absolute;
+  z-index: 3;
+  color: #94a3b8;
+  pointer-events: none;
+  animation: gw-pulse 2.4s ease-in-out infinite;
+}
+
+.gw-edge--top {
+  top: 4.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gw-edge--bottom {
+  bottom: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gw-edge--left {
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gw-edge--right {
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+:global(html[dir='rtl'] .gw-edge--left),
+:global(html[dir='rtl'] .gw-edge--right) {
+  transform: translateY(-50%) scaleX(-1);
+}
+
+@keyframes gw-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
 }
 
 .gateway-top {

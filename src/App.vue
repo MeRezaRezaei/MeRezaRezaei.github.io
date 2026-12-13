@@ -51,6 +51,19 @@ function enterWorld(): void {
   view.value = 'world'
 }
 
+function openProof(): void {
+  view.value = 'resume'
+  nextTick(() => {
+    scrollToId('evidence')
+    try {
+      ensureGsapPlugins()
+      ScrollTrigger.refresh()
+    } catch {
+      // Settled by Swiper's observer on visibility change.
+    }
+  })
+}
+
 function openResume(): void {
   view.value = 'resume'
   nextTick(() => {
@@ -91,7 +104,7 @@ onUnmounted(() => {
 <template>
   <div id="top" class="container">
     <a class="skip-link" href="#main-content">{{ content.ui.skipToContent }}</a>
-    <GatewayView v-if="view === 'gateway'" @enter="enterWorld" />
+    <GatewayView v-if="view === 'gateway'" @enter="enterWorld" @resume="openResume" @proof="openProof" />
     <WorldView v-else-if="view === 'world'" @back="view = 'gateway'" @resume="openResume" />
     <div v-show="view === 'resume'" class="view-resume">
       <SiteNav />
