@@ -283,7 +283,7 @@ function scrollToAbout(): void {
         >
         <a
           class="proof-link"
-          href="https://bugs.mysql.com/search.php?reporter=18381328"
+          href="https://bugs.mysql.com/search.php?cmd=display&status=All&severity=all&reporter=18381328"
           target="_blank"
           rel="noopener noreferrer"
           >MySQL Verified ×{{ stats[1].value }}</a

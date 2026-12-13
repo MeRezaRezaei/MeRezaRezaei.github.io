@@ -17,7 +17,7 @@ import {
 describe('resume data', () => {
   it('has profile identity', () => {
     expect(profile.name).toBe('Reza Rezaei')
-    expect(profile.tagline).toBe('Backend Developer | Economics Student | Problem Solver')
+    expect(profile.tagline).toBe('Backend Developer | Economics Graduate | Problem Solver')
     expect(profile.summary.length).toBeGreaterThan(200)
     expect(profile.nowFocus).toBe(
       'Now: operating pubg-sell.ir in production, publishing open-source via teleframe, researching incentive economics.',

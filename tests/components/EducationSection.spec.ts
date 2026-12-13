@@ -7,7 +7,7 @@ describe('EducationSection', () => {
     const wrapper = mount(EducationSection)
     expect(wrapper.find('section#education').exists()).toBe(true)
     expect(wrapper.findAll('h3.card-title')).toHaveLength(8)
-    expect(wrapper.text()).toContain('Payam Noor University of Shiraz | 2021 - Present')
+    expect(wrapper.text()).toContain('Payam Noor University of Shiraz')
     expect(wrapper.text()).toContain('Sharif University | 2021 - 2022 | Dr. Mashayekhi')
   })
 

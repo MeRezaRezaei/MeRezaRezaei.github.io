@@ -5,15 +5,15 @@ import type { ResumeContent } from '../dto/structure'
 export const en: ResumeContent = {
   profile: {
     name: 'Reza Rezaei',
-    tagline: 'Backend Developer | Economics Student | Problem Solver',
-    roles: ['Backend Developer', 'Economics Student', 'Problem Solver'],
+    tagline: 'Backend Developer | Economics Graduate | Problem Solver',
+    roles: ['Backend Developer', 'Economics Graduate', 'Problem Solver'],
     summary:
       "A highly analytical and driven individual with expertise in backend development and a strong foundation in economics. Passionate about leveraging technology to solve complex problems and create innovative solutions. My unique ability to analyze technological challenges through an economic framework, and conversely, evaluate economic scenarios with a technical perspective, provides a distinct advantage. This allows me to approach challenges with both efficiency and strategic insight, identifying opportunities and solutions often overlooked by those with a singular focus. I'm driven to \"compose\" technology, orchestrating various tools to achieve impactful results.",
     nowFocus:
       'Now: operating pubg-sell.ir in production, publishing open-source via teleframe, researching incentive economics.',
   },
   ui: {
-    pageTitle: 'Reza Rezaei — Backend Developer · Economics Student · Problem Solver',
+    pageTitle: 'Reza Rezaei — Backend Developer · Economics Graduate · Problem Solver',
     skipToContent: 'Skip to main content',
     academicNavLabel: 'Academic profiles',
     languageLabel: 'Switch language',
@@ -72,7 +72,7 @@ export const en: ResumeContent = {
     evidenceHeading: 'Why believe me — the evidence',
     situationForYou: 'Your situation',
     heroSituation:
-      'Freelance backend developer since 2021, economics undergraduate and published OSF researcher. I build production systems, operate the infrastructure under them, and study how incentives shape both — pick your situation below.',
+      'Freelance backend developer since 2021, economics graduate (Payam Noor University of Shiraz) and published OSF researcher. I build production systems, operate the infrastructure under them, and study how incentives shape both — pick your situation below.',
     selectPath: 'Select path',
     criteriaHeading: 'What did you come for?',
     criteriaLead: 'Your world decides what you see first.',
@@ -126,13 +126,13 @@ export const en: ResumeContent = {
         {
           short: 'Market & strategy analysis',
           need: '“I need market analysis, not opinions.”',
-          why: 'Formal training at Sharif University (Principles of Economics with Masoud Nili; control management & planning) plus an economics degree in progress at Payam Noor — practiced daily in a live community I curate.',
+          why: 'Formal training at Sharif University (Principles of Economics with Masoud Nili; control management & planning) plus a Bachelor of Economics from Payam Noor University of Shiraz — practiced daily in a live community I curate.',
           proof: [
             {
               text: 'EconoVerse community — live economic analysis',
               href: 'https://t.me/s/EconoVerseir',
             },
-            { text: 'Bachelor of Economics in progress — Payam Noor University of Shiraz' },
+            { text: 'Bachelor of Economics — Payam Noor University of Shiraz' },
           ],
           persona: 'economics',
         },
@@ -148,10 +148,7 @@ export const en: ResumeContent = {
           need: '“I need someone who connects technology and economics in one decision.”',
           why: 'That connection is my documented method — cross-disciplinary analysis: technical problems read through economics, economic scenarios read through technology.',
           proof: [
-            {
-              text: 'open-tool-economics research project on GitHub',
-              href: 'https://github.com/MeRezaRezaei/open-tool-economics',
-            },
+            { text: 'open-tool-economics research project on the economics of tools' },
           ],
           persona: 'economics',
         },
@@ -171,7 +168,7 @@ export const en: ResumeContent = {
           proof: [
             {
               text: '4 Verified proposals — reporter profile on bugs.mysql.com',
-              href: 'https://bugs.mysql.com/search.php?reporter=18381328',
+              href: 'https://bugs.mysql.com/search.php?cmd=display&status=All&severity=all&reporter=18381328',
             },
           ],
           persona: 'development',
@@ -238,7 +235,7 @@ export const en: ResumeContent = {
       title: 'MySQL — 4 proposals marked Verified',
       description:
         'Integrated data management & storage for AI, type-hinted dynamic columns, InnoDB v2 via symbolic links, and the OBJECT table type — all accepted as Verified on bugs.mysql.com.',
-      href: 'https://bugs.mysql.com/search.php?reporter=18381328',
+      href: 'https://bugs.mysql.com/search.php?cmd=display&status=All&severity=all&reporter=18381328',
       tags: ['development'],
     },
     {
@@ -277,7 +274,7 @@ export const en: ResumeContent = {
   ],
   situationFacts: [
     { label: 'Current role', value: 'Freelance backend developer — since September 2021' },
-    { label: 'Studying', value: 'Bachelor of Economics, Payam Noor University of Shiraz (2021–present)' },
+    { label: 'Degree', value: 'Bachelor of Economics — Payam Noor University of Shiraz' },
     { label: 'Operating', value: 'pubg-sell.ir — live Laravel marketplace on a 3-node Ubuntu 24.04 cluster' },
     { label: 'Researching', value: 'Incentive economics — OSF preprint (2025), public ORCID record' },
     { label: 'Building in public', value: 'teleframe on GitHub, 4 Verified MySQL proposals, live GitHub activity below' },
@@ -495,7 +492,6 @@ export const en: ResumeContent = {
     {
       title: 'Bachelor of Economics',
       institution: 'Payam Noor University of Shiraz',
-      period: '2021 - Present',
     },
     {
       title: 'Control Management and Planning',

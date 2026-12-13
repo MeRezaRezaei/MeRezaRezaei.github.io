@@ -79,7 +79,7 @@ describe('locale', () => {
     setLocale('fa')
     const wrapper = mount(SiteHeader)
     expect(wrapper.find('h1').text()).toBe('رضا رضایی')
-    expect(wrapper.text()).toContain('توسعه‌دهندهٔ بک‌اند | دانشجوی اقتصاد | حل‌کنندهٔ مسئله')
+    expect(wrapper.text()).toContain('توسعه‌دهندهٔ بک‌اند | فارغ‌التحصیل اقتصاد | حل‌کنندهٔ مسئله')
     wrapper.unmount()
   })
 
@@ -87,7 +87,7 @@ describe('locale', () => {
     setLocale('en')
     const wrapper = mount(SiteHeader)
     expect(wrapper.find('h1').text()).toBe('Reza Rezaei')
-    expect(wrapper.text()).toContain('Backend Developer | Economics Student | Problem Solver')
+    expect(wrapper.text()).toContain('Backend Developer | Economics Graduate | Problem Solver')
     wrapper.unmount()
   })
 

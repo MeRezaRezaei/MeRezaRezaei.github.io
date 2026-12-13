@@ -7,7 +7,7 @@ describe('SiteHeader', () => {
   it('renders name, tagline and academic profile links', () => {
     const wrapper = mount(SiteHeader)
     expect(wrapper.find('h1').text()).toBe('Reza Rezaei')
-    expect(wrapper.text()).toContain('Backend Developer | Economics Student | Problem Solver')
+    expect(wrapper.text()).toContain('Backend Developer | Economics Graduate | Problem Solver')
 
     const links = wrapper.findAll('a').map((a) => a.attributes('href'))
     expect(links).toContain('https://osf.io/nqse8')

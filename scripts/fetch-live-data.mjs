@@ -30,7 +30,7 @@ const MYSQL_BUG_URL = (id) => `https://bugs.mysql.com/bug.php?id=${id}`;
 // Reza's verified stable reporter id on bugs.mysql.com — used when the HTML
 // does not carry a reporter= link, and to build the canonical reporter URL.
 export const MYSQL_REPORTER_ID = 18381328;
-export const MYSQL_REPORTER_URL = `https://bugs.mysql.com/search.php?reporter=${MYSQL_REPORTER_ID}`;
+export const MYSQL_REPORTER_URL = `https://bugs.mysql.com/search.php?cmd=display&status=All&severity=all&reporter=${MYSQL_REPORTER_ID}`;
 
 const FETCH_TIMEOUT_MS = 10000;
 

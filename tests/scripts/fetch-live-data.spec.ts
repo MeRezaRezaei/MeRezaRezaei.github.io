@@ -160,7 +160,7 @@ describe('parseMysqlHtml', () => {
 
   it('exposes the canonical reporter constants', () => {
     expect(MYSQL_REPORTER_ID).toBe(18381328);
-    expect(MYSQL_REPORTER_URL).toBe('https://bugs.mysql.com/search.php?reporter=18381328');
+    expect(MYSQL_REPORTER_URL).toBe('https://bugs.mysql.com/search.php?cmd=display&status=All&severity=all&reporter=18381328');
   });
 
   it('decodes HTML entities in titles', () => {

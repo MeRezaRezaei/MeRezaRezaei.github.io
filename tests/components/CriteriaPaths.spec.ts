@@ -37,7 +37,7 @@ describe('CriteriaPaths', () => {
     expect(panel.text()).toContain('cannot do what the product needs')
     expect(panel.text()).toContain('Why I can solve it')
     const hrefs = panel.findAll('a').map((a) => a.attributes('href'))
-    expect(hrefs).toContain('https://bugs.mysql.com/search.php?reporter=18381328')
+    expect(hrefs).toContain('https://bugs.mysql.com/search.php?cmd=display&status=All&severity=all&reporter=18381328')
     expect(hrefs).toContain('https://pubg-sell.ir')
     wrapper.unmount()
   })

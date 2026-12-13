@@ -108,11 +108,11 @@ describe('ResearchSection', () => {
   })
 
   it('renders the reporter link with the exact href when live mysql data exists', () => {
-    reporterUrlValue.value = 'https://bugs.mysql.com/search.php?reporter=18381328'
+    reporterUrlValue.value = 'https://bugs.mysql.com/search.php?cmd=display&status=All&severity=all&reporter=18381328'
     const wrapper = mount(ResearchSection)
     const link = wrapper.find('a.mysql-reporter-link')
     expect(link.exists()).toBe(true)
-    expect(link.attributes('href')).toBe('https://bugs.mysql.com/search.php?reporter=18381328')
+    expect(link.attributes('href')).toBe('https://bugs.mysql.com/search.php?cmd=display&status=All&severity=all&reporter=18381328')
     expect(link.attributes('target')).toBe('_blank')
     expect(link.attributes('rel')).toBe('noopener noreferrer')
     expect(link.text()).toBe('All reports by Reza Rezaei →')

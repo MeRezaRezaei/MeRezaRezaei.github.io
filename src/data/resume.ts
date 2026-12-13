@@ -118,5 +118,5 @@ export const liveJson: LiveData = parsedLive
 export function mysqlReporterUrl(): string | null {
   if (!parsedLive.mysql?.length) return null
   const entry = parsedLive.mysql.find((item) => item.reporterUrl)
-  return entry?.reporterUrl ?? 'https://bugs.mysql.com/search.php?reporter=18381328'
+  return entry?.reporterUrl ?? 'https://bugs.mysql.com/search.php?cmd=display&status=All&severity=all&reporter=18381328'
 }

@@ -24,7 +24,7 @@ describe('App', () => {
     const wrapper = mount(App)
     const header = wrapper.get('header.site-header')
     expect(header.find('h1').text()).toBe('Reza Rezaei')
-    expect(header.text()).toContain('Backend Developer | Economics Student | Problem Solver')
+    expect(header.text()).toContain('Backend Developer | Economics Graduate | Problem Solver')
   })
 
   it('renders academic profile links in the header', () => {
