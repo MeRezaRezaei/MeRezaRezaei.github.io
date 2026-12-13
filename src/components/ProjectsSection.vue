@@ -145,7 +145,7 @@ function nextProject(): void {
 }
 
 .projects-swiper {
-  height: clamp(440px, 64svh, 620px);
+  height: clamp(420px, 58svh, 540px);
   width: 100%;
   min-width: 0;
 }
