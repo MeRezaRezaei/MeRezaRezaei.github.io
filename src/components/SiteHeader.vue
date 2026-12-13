@@ -350,13 +350,13 @@ function scrollToAbout(): void {
   position: relative;
   overflow: hidden;
   margin: 0 -1.25rem 2.5rem;
-  padding: 5rem 1.25rem 7.5rem;
+  padding: 2.2rem 1.25rem 5.5rem;
   display: flex;
   align-items: flex-start;
   justify-content: center;
   background-color: #0f172a;
   background-image:
-    radial-gradient(720px 420px at 85% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    radial-gradient(720px 420px at 85% -10%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
     linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
   background-size:
@@ -383,7 +383,7 @@ function scrollToAbout(): void {
 .orb {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
   pointer-events: none;
 }
 
@@ -446,7 +446,7 @@ function scrollToAbout(): void {
 
 .site-header-name {
   margin: 0;
-  font-size: clamp(2.9rem, 6.5vw, 4.6rem);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
   font-weight: 700;
   line-height: 1.05;
   text-shadow: 0 3px 18px rgba(15, 23, 42, 0.4);
@@ -494,8 +494,8 @@ function scrollToAbout(): void {
 }
 
 .hero-situation {
-  margin: 1.1rem 0 0;
-  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+  margin: 0.7rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
   line-height: 1.65;
   color: #cbd5e1;
   max-width: 72ch;
@@ -503,7 +503,7 @@ function scrollToAbout(): void {
 }
 
 .now-focus {
-  margin: 0.8rem 0 0;
+  margin: 0.55rem 0 0;
   max-width: 62ch;
   font-size: 0.98rem;
   line-height: 1.5;
@@ -516,7 +516,7 @@ function scrollToAbout(): void {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1rem;
-  margin-top: 2rem;
+  margin-top: 1.4rem;
 }
 
 .path-card {
@@ -524,8 +524,8 @@ function scrollToAbout(): void {
   --card-accent-dark: #7dd3fc;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: 1.3rem 1.4rem;
+  gap: 0.55rem;
+  padding: 1.05rem 1.2rem;
   background: #1b2336;
   border: 2px solid #475569;
   border-top: 6px solid var(--card-accent);
@@ -673,8 +673,8 @@ function scrollToAbout(): void {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1.3rem;
-  margin-top: 1.6rem;
-  padding-top: 1.1rem;
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
   border-top: 1px solid rgba(148, 163, 184, 0.35);
 }
 
@@ -725,7 +725,7 @@ html[dir='rtl'] .proof-strip-label {
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 1rem 2.5rem;
-  margin-top: 1.8rem;
+  margin-top: 1.2rem;
 }
 
 .hero-stats {
@@ -809,7 +809,7 @@ html[dir='rtl'] .proof-strip-label {
 }
 
 .scroll-hint {
-  margin: 2.2rem auto 0;
+  margin: 1.4rem auto 0;
   font: inherit;
   font-size: 0.9rem;
   color: #cbd5e1;
