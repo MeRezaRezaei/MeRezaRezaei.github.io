@@ -4,12 +4,15 @@ import { usePreferredReducedMotion } from '@vueuse/core'
 import gsap from 'gsap'
 import ParticleField from './ParticleField.vue'
 import { useLocale, useResumeContent } from '../i18n'
+import type { Persona, PersonaId } from '../i18n/types'
+import { contact } from '../data/resume'
 import { ensureGsapPlugins } from '../lib/gsap'
 import { scrollToId } from '../lib/scroll'
-import { setPersona } from '../lib/persona'
+import { setPersona, usePersona } from '../lib/persona'
 
 const content = useResumeContent()
 const { locale } = useLocale()
+const { activePersona } = usePersona()
 const prefersReducedMotion = usePreferredReducedMotion()
 const headerRef = ref<HTMLElement | null>(null)
 let heroContext: gsap.Context | undefined
@@ -128,7 +131,24 @@ function animateCounters(): void {
   }
 }
 
-// ---- GSAP entrance, parallax, magnetic CTAs ------------------------------
+// ---- Path cards ------------------------------------------------------------
+const svgAttrs =
+  'width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+const personaIcons: Record<PersonaId, string> = {
+  economics: `<svg ${svgAttrs}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>`,
+  development: `<svg ${svgAttrs}><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>`,
+  devops: `<svg ${svgAttrs}><rect x="2" y="2" width="20" height="8" rx="2" /><rect x="2" y="14" width="20" height="8" rx="2" /><line x1="6" y1="6" x2="6.01" y2="6" /><line x1="6" y1="18" x2="6.01" y2="18" /></svg>`,
+}
+
+function mailHrefFor(persona: Persona): string {
+  return `mailto:${contact.email}?subject=${encodeURIComponent(persona.mailSubject)}`
+}
+
+function choosePath(id: PersonaId): void {
+  setPersona(activePersona.value === id ? null : id)
+}
+
+// ---- GSAP entrance + decorative parallax ---------------------------------
 function initHeroAnimations(): void {
   if (!headerRef.value || prefersReducedMotion.value) return
   ensureGsapPlugins()
@@ -142,62 +162,32 @@ function initHeroAnimations(): void {
       gsap.fromTo(
         '.hero-fade',
         { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.09, delay: 0.45 },
+        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.08, delay: 0.45 },
       )
       gsap.fromTo(
-        '.hero-visual',
-        { x: 64, opacity: 0, rotateY: -8 },
-        { x: 0, opacity: 1, rotateY: 0, duration: 1, ease: 'power3.out', delay: 0.35 },
+        '.path-card',
+        { y: 28, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out', stagger: 0.12, delay: 0.7 },
       )
       gsap.fromTo(
         '.hero-stat',
         { y: 18, opacity: 0, scale: 0.92 },
-        { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.1, delay: 0.85 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.1, delay: 1.05 },
       )
-      gsap.fromTo(
-        '.hero-chip',
-        { scale: 0.6, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(2.2)', stagger: 0.14, delay: 1.1 },
-      )
-      gsap.to('.hero-chip', {
-        y: -8,
-        duration: 2.4,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1,
-        stagger: 0.6,
-        delay: 1.8,
-      })
       gsap.to('.orb-1', { y: 22, x: 14, duration: 5, ease: 'sine.inOut', repeat: -1, yoyo: true })
       gsap.to('.orb-2', { y: -18, x: -12, duration: 6.5, ease: 'sine.inOut', repeat: -1, yoyo: true })
       gsap.to('.orb-3', { y: 14, duration: 4, ease: 'sine.inOut', repeat: -1, yoyo: true })
+      // Decorative-only parallax (ui-ux-pro-max GSAP rule: never move text)
       gsap.to('.particle-wrap', {
         yPercent: 18,
         ease: 'none',
         scrollTrigger: { trigger: '.site-header', start: 'top top', end: 'bottom top', scrub: true },
       })
-      gsap.to('.hero-visual', {
-        y: 44,
+      gsap.to('.orb-1', {
+        yPercent: 30,
         ease: 'none',
         scrollTrigger: { trigger: '.site-header', start: 'top top', end: 'bottom top', scrub: true },
       })
-
-      // Magnetic hover pull on the CTA buttons
-      if (typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        gsap.utils.toArray<HTMLElement>('.magnetic').forEach((button) => {
-          const xTo = gsap.quickTo(button, 'x', { duration: 0.4, ease: 'power3' })
-          const yTo = gsap.quickTo(button, 'y', { duration: 0.4, ease: 'power3' })
-          button.addEventListener('pointermove', (event) => {
-            const rect = button.getBoundingClientRect()
-            xTo((event.clientX - rect.left - rect.width / 2) * 0.22)
-            yTo((event.clientY - rect.top - rect.height / 2) * 0.3)
-          })
-          button.addEventListener('pointerleave', () => {
-            xTo(0)
-            yTo(0)
-          })
-        })
-      }
     }, headerRef.value)
   } catch {
     heroContext = undefined
@@ -215,13 +205,8 @@ onUnmounted(() => {
   heroContext?.revert()
 })
 
-function scrollToIdFromHero(id: string): void {
-  scrollToId(id)
-}
-
-function choosePath(id: 'economics' | 'development' | 'devops'): void {
-  setPersona(id)
-  scrollToId('paths')
+function scrollToAbout(): void {
+  scrollToId('about')
 }
 </script>
 
@@ -234,123 +219,120 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
     <span class="orb orb-2" aria-hidden="true" />
     <span class="orb orb-3" aria-hidden="true" />
     <div class="site-header-inner">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="hero-badge hero-fade">
-            <span class="hero-badge-dot" aria-hidden="true" />
-            {{ content.ui.heroBadge }}
-          </p>
-          <h1 class="site-header-name"><span v-for="(token, index) in nameTokens" :key="index" :class="{ 'hero-char': token.animated }">{{ token.text }}</span></h1>
-          <p class="hero-typed hero-fade" aria-hidden="true">
-            <span>{{ typedRole }}</span><span class="typed-caret" />
-          </p>
-          <p class="site-header-tagline hero-fade">{{ content.profile.tagline }}</p>
-          <p v-if="content.profile.nowFocus" class="now-focus hero-fade">{{ content.profile.nowFocus }}</p>
-          <div class="hero-ctas hero-fade">
-            <button type="button" class="btn-primary magnetic" @click="scrollToIdFromHero('projects')">
-              {{ content.ui.viewProjects }}
-            </button>
-            <button type="button" class="btn-ghost magnetic" @click="scrollToIdFromHero('contact')">
-              {{ content.ui.contactMe }}
-            </button>
+      <p class="hero-badge hero-fade">
+        <span class="hero-badge-dot" aria-hidden="true" />
+        {{ content.ui.heroBadge }}
+      </p>
+      <h1 class="site-header-name"><span v-for="(token, index) in nameTokens" :key="index" :class="{ 'hero-char': token.animated }">{{ token.text }}</span></h1>
+      <p class="hero-typed hero-fade" aria-hidden="true">
+        <span>{{ typedRole }}</span><span class="typed-caret" />
+      </p>
+      <p class="site-header-tagline hero-fade">{{ content.profile.tagline }}</p>
+      <p class="hero-situation hero-fade">{{ content.ui.heroSituation }}</p>
+      <p v-if="content.profile.nowFocus" class="now-focus hero-fade">{{ content.profile.nowFocus }}</p>
+
+      <div class="path-grid">
+        <article
+          v-for="persona in content.personas"
+          :key="persona.id"
+          class="path-card"
+          :class="{ active: activePersona === persona.id }"
+        >
+          <div class="path-card-head">
+            <span class="path-icon" aria-hidden="true" v-html="personaIcons[persona.id]" />
+            <h2 class="path-label">{{ persona.label }}</h2>
           </div>
-          <div class="hero-paths hero-fade" role="group" :aria-label="content.ui.personaHeading">
-            <button
-              v-for="persona in content.personas"
-              :key="persona.id"
-              type="button"
-              class="hero-path-chip"
-              @click="choosePath(persona.id)"
-            >
-              {{ persona.label }}
-            </button>
-          </div>
-          <ul class="hero-stats">
-            <li v-for="(stat, index) in stats" :key="stat.label" class="hero-stat">
-              <span class="sr-only">{{ stat.value }} {{ stat.label }}</span>
-              <span class="hero-stat-visual" aria-hidden="true">
-                <strong>{{ displayedStats[index] }}</strong>
-                <span class="hero-stat-label">{{ stat.label }}</span>
-              </span>
+          <p class="path-situation">{{ persona.situation }}</p>
+          <ul class="path-evidence">
+            <li v-for="item in persona.evidence.slice(0, 2)" :key="item.text">
+              <a
+                v-if="item.href"
+                :href="item.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="path-evidence-link"
+                >{{ item.text }}</a
+              >
+              <span v-else>{{ item.text }}</span>
             </li>
           </ul>
-          <nav
-            v-if="content.academicProfiles.length"
-            :aria-label="content.ui.academicNavLabel"
-            class="academic-profiles hero-fade"
-          >
-            <a
-              v-for="entry in content.academicProfiles"
-              :key="entry.url"
-              :href="entry.url"
-              target="_blank"
-              rel="noopener noreferrer"
+          <div class="path-card-actions">
+            <button
+              type="button"
+              class="path-select"
+              :aria-pressed="activePersona === persona.id"
+              @click="choosePath(persona.id)"
             >
-              {{ entry.label }}
-            </a>
-          </nav>
-        </div>
-
-        <div class="hero-visual-wrap">
-          <div class="hero-visual" aria-hidden="true">
-            <div class="hero-visual-head">
-              <span class="visual-dot" /><span class="visual-dot" /><span class="visual-dot" />
-              <span class="hero-visual-title">{{ content.ui.archTitle }}</span>
-            </div>
-            <svg class="arch-diagram" viewBox="0 0 700 420" role="presentation">
-              <path class="flow-path" d="M138 210 H196" />
-              <path class="flow-path" d="M320 200 C352 170 340 92 378 82" />
-              <path class="flow-path" d="M320 210 H378" />
-              <path class="flow-path" d="M320 220 C352 250 340 330 378 340" />
-              <path class="flow-path" d="M532 200 C500 120 500 62 532 59" />
-              <path class="flow-path" d="M532 204 C516 182 516 168 532 160" />
-              <path class="flow-path" d="M532 216 C516 236 516 248 532 254" />
-              <path class="flow-path" d="M532 224 C506 300 506 340 532 351" />
-              <g class="node">
-                <rect x="20" y="186" width="118" height="48" rx="12" />
-                <text x="79" y="216">Clients</text>
-              </g>
-              <g class="node node-accent">
-                <rect x="196" y="186" width="124" height="48" rx="12" />
-                <text x="258" y="216">HAProxy</text>
-              </g>
-              <g class="node">
-                <rect x="378" y="58" width="154" height="48" rx="12" />
-                <text x="455" y="88">Laravel · 01</text>
-              </g>
-              <g class="node">
-                <rect x="378" y="186" width="154" height="48" rx="12" />
-                <text x="455" y="216">Laravel · 02</text>
-              </g>
-              <g class="node">
-                <rect x="378" y="314" width="154" height="48" rx="12" />
-                <text x="455" y="344">Laravel · 03</text>
-              </g>
-              <g class="node node-service">
-                <rect x="532" y="38" width="148" height="42" rx="12" />
-                <text x="606" y="65">MySQL</text>
-              </g>
-              <g class="node node-service">
-                <rect x="532" y="136" width="148" height="42" rx="12" />
-                <text x="606" y="163">Redis</text>
-              </g>
-              <g class="node node-service">
-                <rect x="532" y="234" width="148" height="42" rx="12" />
-                <text x="606" y="261">Kafka</text>
-              </g>
-              <g class="node node-service">
-                <rect x="532" y="332" width="148" height="42" rx="12" />
-                <text x="606" y="359">Elasticsearch</text>
-              </g>
-            </svg>
+              {{ content.ui.selectPath }}
+            </button>
+            <a class="path-mail" :href="mailHrefFor(persona)">{{ content.ui.contactMe }}</a>
           </div>
-          <span class="hero-chip chip-a"><span class="chip-live-dot" />pubg-sell.ir</span>
-          <span class="hero-chip chip-b">{{ stats[1].value }}× {{ content.ui.statsVerified }}</span>
-          <span class="hero-chip chip-c">3-Node · HAProxy · Ubuntu 24.04</span>
-        </div>
+        </article>
       </div>
 
-      <button type="button" class="scroll-hint hero-fade" @click="scrollToIdFromHero('about')">
+      <div class="proof-strip hero-fade" :aria-label="content.ui.evidence">
+        <span class="proof-strip-label">{{ content.ui.evidence }}</span>
+        <a class="proof-link" href="https://pubg-sell.ir" target="_blank" rel="noopener noreferrer">
+          <span class="proof-dot" aria-hidden="true" />pubg-sell.ir
+        </a>
+        <a
+          class="proof-link"
+          href="https://github.com/MeRezaRezaei/teleframe"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub — teleframe</a
+        >
+        <a
+          class="proof-link"
+          href="https://bugs.mysql.com/search.php?reporter=18381328"
+          target="_blank"
+          rel="noopener noreferrer"
+          >MySQL Verified ×{{ stats[1].value }}</a
+        >
+        <a
+          class="proof-link"
+          href="https://doi.org/10.17605/OSF.IO/NQSE8"
+          target="_blank"
+          rel="noopener noreferrer"
+          >OSF DOI</a
+        >
+        <a
+          class="proof-link"
+          href="https://orcid.org/0009-0001-7225-2608"
+          target="_blank"
+          rel="noopener noreferrer"
+          >ORCID</a
+        >
+      </div>
+
+      <div class="hero-meta-row">
+        <ul class="hero-stats">
+          <li v-for="(stat, index) in stats" :key="stat.label" class="hero-stat">
+            <span class="sr-only">{{ stat.value }} {{ stat.label }}</span>
+            <span class="hero-stat-visual" aria-hidden="true">
+              <strong>{{ displayedStats[index] }}</strong>
+              <span class="hero-stat-label">{{ stat.label }}</span>
+            </span>
+          </li>
+        </ul>
+        <nav
+          v-if="content.academicProfiles.length"
+          :aria-label="content.ui.academicNavLabel"
+          class="academic-profiles hero-fade"
+        >
+          <a
+            v-for="entry in content.academicProfiles"
+            :key="entry.url"
+            :href="entry.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ entry.label }}
+          </a>
+        </nav>
+      </div>
+
+      <button type="button" class="scroll-hint hero-fade" @click="scrollToAbout">
         {{ content.ui.scrollHint }}
         <span class="scroll-hint-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></span>
       </button>
@@ -369,10 +351,9 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
   position: relative;
   overflow: hidden;
   margin: 0 -1.25rem 2.5rem;
-  padding: 5.5rem 1.25rem 7.5rem;
-  min-height: clamp(560px, 88vh, 780px);
+  padding: 5rem 1.25rem 7.5rem;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   background-color: #0f172a;
   background-image:
@@ -397,18 +378,7 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
   width: 100%;
   max-width: 1140px;
   margin: 0 auto;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.hero-copy {
   text-align: start;
-  min-width: 0;
 }
 
 .orb {
@@ -524,87 +494,236 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
   opacity: 0.92;
 }
 
+.hero-situation {
+  margin: 1.1rem 0 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 72ch;
+  text-wrap: balance;
+}
+
 .now-focus {
-  margin: 0.85rem 0 0;
-  max-width: 52ch;
+  margin: 0.8rem 0 0;
+  max-width: 62ch;
   font-size: 0.98rem;
   line-height: 1.5;
   color: #94a3b8;
-  opacity: 1;
 }
 
-.hero-ctas {
+/* --- Interaction path cards (the landing routing) --- */
+
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.path-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.3rem 1.4rem;
+  background: #1b2336;
+  border: 2px solid #475569;
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 rgba(34, 197, 94, 0.18);
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.path-card:hover {
+  transform: translate(-3px, -3px);
+  border-color: #22c55e;
+  box-shadow: 11px 11px 0 rgba(34, 197, 94, 0.28);
+}
+
+.path-card.active {
+  border-color: #22c55e;
+  box-shadow: 11px 11px 0 rgba(34, 197, 94, 0.35);
+}
+
+.path-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.path-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  color: #0f172a;
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+}
+
+.path-label {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.path-situation {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.path-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #94a3b8;
+}
+
+.path-evidence li::before {
+  content: '▸ ';
+  margin-inline-start: -1.1rem;
+  margin-inline-end: 0.45rem;
+  color: #22c55e;
+  font-weight: 700;
+}
+
+.path-evidence-link {
+  color: #86efac;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.path-evidence-link:hover {
+  color: #4ade80;
+}
+
+.path-card-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 1.7rem;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
 }
 
-.magnetic {
-  will-change: transform;
-}
-
-.btn-primary,
-.btn-ghost {
+.path-select,
+.path-mail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font: inherit;
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   font-weight: 700;
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
   border-radius: 8px;
-  padding: 0.75rem 1.5rem;
-  min-height: 48px;
   cursor: pointer;
-  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
-.btn-primary {
-  color: #0f172a;
-  background: #22c55e;
-  border: 2px solid #22c55e;
-  box-shadow: 6px 6px 0 rgba(34, 197, 94, 0.35);
-}
-
-.btn-primary:hover {
-  box-shadow: 9px 9px 0 rgba(34, 197, 94, 0.45);
-}
-
-.btn-ghost {
+.path-select {
   color: #f8fafc;
   background: transparent;
   border: 2px solid #475569;
 }
 
-.btn-ghost:hover {
-  background: rgba(34, 197, 94, 0.14);
-}
-
-.hero-paths {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 1.15rem;
-}
-
-.hero-path-chip {
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #86efac;
-  background: rgba(34, 197, 94, 0.1);
-  border: 2px solid rgba(34, 197, 94, 0.45);
-  border-radius: 8px;
-  padding: 0.5rem 1.05rem;
-  min-height: 44px;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.hero-path-chip:hover {
-  background: rgba(34, 197, 94, 0.22);
+.path-select:hover {
   border-color: #22c55e;
   transform: translateY(-1px);
+}
+
+.path-card.active .path-select {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #0f172a;
+}
+
+.path-mail {
+  color: #0f172a;
+  background: #22c55e;
+  border: 2px solid #22c55e;
+}
+
+.path-mail:hover {
+  color: #0f172a;
+  background: #4ade80;
+  border-color: #4ade80;
+}
+
+/* --- Proof strip --- */
+
+.proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.3rem;
+  margin-top: 1.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.proof-strip-label {
+  font-family: 'JetBrains Mono', Vazirmatn, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+html[dir='rtl'] .proof-strip-label {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', Vazirmatn, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #86efac;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.proof-link:hover {
+  color: #4ade80;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.proof-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  flex-shrink: 0;
+}
+
+/* --- Stats + academic row --- */
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 2.5rem;
+  margin-top: 1.8rem;
 }
 
 .hero-stats {
@@ -613,7 +732,7 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
   justify-content: flex-start;
   gap: 0.85rem;
   list-style: none;
-  margin: 2rem 0 0;
+  margin: 0;
   padding: 0;
 }
 
@@ -659,8 +778,9 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
+  align-items: center;
   gap: 0.6rem;
-  margin: 1.3rem 0 0;
+  margin: 0;
 }
 
 .academic-profiles a {
@@ -675,7 +795,9 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .academic-profiles a:hover {
@@ -684,145 +806,8 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
   color: #f8fafc;
 }
 
-/* --- Architecture visual panel --- */
-
-.hero-visual-wrap {
-  position: relative;
-  margin: 16px 10px;
-}
-
-.hero-visual {
-  background: #1b2336;
-  border: 2px solid #475569;
-  border-radius: 6px;
-  padding: 1rem 1.1rem 0.6rem;
-  box-shadow: 10px 10px 0 rgba(34, 197, 94, 0.25);
-}
-
-.hero-visual-head {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 0.4rem;
-}
-
-.visual-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.visual-dot:first-child {
-  background: #f87171;
-}
-
-.visual-dot:nth-child(2) {
-  background: #fbbf24;
-}
-
-.visual-dot:nth-child(3) {
-  background: #34d399;
-}
-
-.hero-visual-title {
-  margin-inline-start: 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #94a3b8;
-}
-
-.arch-diagram {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.arch-diagram .flow-path {
-  fill: none;
-  stroke: rgba(74, 222, 128, 0.8);
-  stroke-width: 2;
-  stroke-dasharray: 6 8;
-  animation: flow-dash 1.1s linear infinite;
-}
-
-@keyframes flow-dash {
-  to {
-    stroke-dashoffset: -28;
-  }
-}
-
-.arch-diagram .node rect {
-  fill: rgba(15, 23, 42, 0.55);
-  stroke: #475569;
-  stroke-width: 2;
-}
-
-.arch-diagram .node-accent rect {
-  fill: rgba(34, 197, 94, 0.16);
-  stroke: #22c55e;
-}
-
-.arch-diagram .node-service rect {
-  fill: rgba(15, 23, 42, 0.35);
-}
-
-.arch-diagram .node text {
-  fill: #f8fafc;
-  font-size: 15px;
-  font-weight: 600;
-  text-anchor: middle;
-  font-family: 'JetBrains Mono', Vazirmatn, monospace;
-}
-
-.arch-diagram .node-service text {
-  font-size: 13.5px;
-  fill: #94a3b8;
-}
-
-.hero-chip {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.95rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #f8fafc;
-  background: #0f172a;
-  border: 2px solid #22c55e;
-  border-radius: 8px;
-  box-shadow: 5px 5px 0 rgba(34, 197, 94, 0.3);
-  white-space: nowrap;
-}
-
-.chip-live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #34d399;
-}
-
-.chip-a {
-  top: -16px;
-  inset-inline-start: 22px;
-}
-
-.chip-b {
-  bottom: 70px;
-  inset-inline-end: -12px;
-}
-
-.chip-c {
-  bottom: -16px;
-  inset-inline-start: 48px;
-}
-
 .scroll-hint {
-  margin: 2.4rem auto 0;
+  margin: 2.2rem auto 0;
   font: inherit;
   font-size: 0.9rem;
   color: #cbd5e1;
@@ -835,7 +820,9 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .scroll-hint:hover {
@@ -901,35 +888,9 @@ function choosePath(id: 'economics' | 'development' | 'devops'): void {
   }
 }
 
-@media (max-width: 900px) {
-  .site-header {
-    padding-top: 3.5rem;
-    min-height: 0;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 2.6rem;
-  }
-}
-
-@media (max-width: 540px) {
-  .chip-b {
-    inset-inline-end: 0;
-  }
-
-  .hero-chip {
-    font-size: 0.72rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     display: none;
-  }
-
-  .arch-diagram .flow-path {
-    animation: none;
   }
 }
 </style>

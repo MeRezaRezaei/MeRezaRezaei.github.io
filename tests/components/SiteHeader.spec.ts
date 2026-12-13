@@ -12,7 +12,7 @@ describe('SiteHeader', () => {
     const links = wrapper.findAll('a').map((a) => a.attributes('href'))
     expect(links).toContain('https://osf.io/nqse8')
     expect(links).toContain('https://orcid.org/0009-0001-7225-2608')
-    wrapper.findAll('a').forEach((a) => {
+    wrapper.findAll('nav.academic-profiles a').forEach((a) => {
       expect(a.attributes('target')).toBe('_blank')
     })
   })
@@ -25,6 +25,22 @@ describe('SiteHeader', () => {
     expect(nav.exists()).toBe(true)
     expect(nav.find('a[href="https://osf.io/nqse8"]').exists()).toBe(true)
     expect(nav.find('a[href="https://orcid.org/0009-0001-7225-2608"]').exists()).toBe(true)
+  })
+
+  it('states the situation and renders three evidence-backed path cards at open', () => {
+    const wrapper = mount(SiteHeader)
+    expect(wrapper.text()).toContain('Freelance backend developer since 2021')
+    const cards = wrapper.findAll('article.path-card')
+    expect(cards).toHaveLength(3)
+    expect(wrapper.text()).toContain('Economics & Research')
+    expect(wrapper.text()).toContain('DevOps & Infrastructure')
+    // Each card carries a direct interaction (mailto) and proof links.
+    expect(wrapper.findAll('a.path-mail')).toHaveLength(3)
+    expect(wrapper.findAll('a.path-evidence-link').length).toBeGreaterThanOrEqual(3)
+    expect(wrapper.findAll('a.proof-link')).toHaveLength(5)
+    wrapper.findAll('a.proof-link').forEach((a) => {
+      expect(a.attributes('target')).toBe('_blank')
+    })
   })
 
   it('renders the now-focus line with the profile.nowFocus value', () => {

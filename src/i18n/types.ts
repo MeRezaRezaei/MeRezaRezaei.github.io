@@ -65,6 +65,8 @@ export interface UiStrings {
   situationFactsTitle: string
   evidenceHeading: string
   situationForYou: string
+  heroSituation: string
+  selectPath: string
 }
 
 export type PersonaId = 'economics' | 'development' | 'devops'

@@ -69,6 +69,9 @@ export const en: ResumeContent = {
     situationFactsTitle: 'Situation at a glance',
     evidenceHeading: 'Why believe me — the evidence',
     situationForYou: 'Your situation',
+    heroSituation:
+      'Freelance backend developer since 2021, economics undergraduate and published OSF researcher. I build production systems, operate the infrastructure under them, and study how incentives shape both — pick your situation below.',
+    selectPath: 'Select path',
   },
   personas: [
     {
