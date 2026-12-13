@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import GitHubActivity from '../../src/components/GitHubActivity.vue'
+import { formatDate } from '../../src/data/resume'
 import type { LiveGithubEntry } from '../../src/data/resume'
 import liveJson from '../../src/data/live.json'
 
@@ -31,30 +32,32 @@ describe('GitHubActivity', () => {
     expect(section.text()).toContain('from live sources — updated with each deploy')
   })
 
-  it('renders the freshest repo (ui2api) as a link to its htmlUrl', () => {
+  it('renders the freshest repo as a link to its htmlUrl', () => {
     const wrapper = mount(GitHubActivity)
     const repos = repoState.repos
     const link = wrapper.find(`a[href="${repos[0].htmlUrl}"]`)
-    expect(repos[0].name).toBe('ui2api')
     expect(link.exists()).toBe(true)
-    expect(link.text()).toBe('ui2api')
-    expect(link.attributes('href')).toBe('https://github.com/MeRezaRezaei/ui2api')
+    expect(link.text()).toBe(repos[0].name)
+    expect(link.attributes('href')).toBe(repos[0].htmlUrl)
     expect(link.attributes('target')).toBe('_blank')
     expect(link.attributes('rel')).toContain('noopener')
   })
 
-  it('renders a language chip for ui2api', () => {
+  it('renders a language chip for the freshest repo', () => {
     const wrapper = mount(GitHubActivity)
-    const row = wrapper.findAll('.gh-row').find((r) => r.find('.gh-name').text() === 'ui2api')!
-    expect(row.find('.gh-chip-language').text()).toBe('TypeScript')
+    const repos = repoState.repos
+    const row = wrapper.findAll('.gh-row').find((r) => r.find('.gh-name').text() === repos[0].name)!
+    expect(row.find('.gh-chip-language').text()).toBe(repos[0].language)
   })
 
   it('shows the "Updated YYYY-MM-DD" stamp from updatedAt', () => {
     const wrapper = mount(GitHubActivity)
-    const row = wrapper.findAll('.gh-row').find((r) => r.find('.gh-name').text() === 'ui2api')!
+    const repos = repoState.repos
+    const row = wrapper.findAll('.gh-row').find((r) => r.find('.gh-name').text() === repos[0].name)!
     const stamp = row.find('.gh-chip-updated')
     expect(stamp.exists()).toBe(true)
-    expect(stamp.text()).toMatch(/^Updated 2026-09-2\d$/)
+    expect(stamp.text()).toMatch(/^Updated \d{4}-\d{2}-\d{2}$/)
+    expect(stamp.text()).toBe(`Updated ${formatDate(repos[0].updatedAt)}`)
   })
 
   it('links through to the GitHub profile as "More on GitHub"', () => {

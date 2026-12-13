@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import App from '../src/App.vue'
+import liveJson from '../src/data/live.json'
 
 const liveState = vi.hoisted(() => ({ hasLive: false }))
 
@@ -99,9 +100,10 @@ describe('App', () => {
     const wrapper = mount(App)
     const section = wrapper.get('section#github-activity')
     expect(section.find('h2.section-title').text()).toBe('GitHub Activity')
-    const ui2api = section.findAll('a').find((a) => a.text() === 'ui2api')
-    expect(ui2api?.attributes('href')).toBe('https://github.com/MeRezaRezaei/ui2api')
-    expect(section.find('.gh-chip-language').text()).toBe('TypeScript')
+    const freshest = liveJson.github[0]
+    const repoLink = section.findAll('a').find((a) => a.text() === freshest.name)
+    expect(repoLink?.attributes('href')).toBe(freshest.htmlUrl)
+    expect(section.find('.gh-chip-language').text()).toBe(freshest.language)
     expect(section.text()).toContain('More on GitHub')
   })
 

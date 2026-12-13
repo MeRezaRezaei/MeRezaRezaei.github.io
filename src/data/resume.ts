@@ -236,13 +236,10 @@ export const projects: Project[] = [
     skills: ['PHP', 'MTProto', 'Bot API', 'Open Source'],
   },
   {
-    title: 'open-tool-economics (open source, research)',
+    title: 'open-tool-economics (research)',
     summary:
-      "Public economics research project — 'The Missing Key: the path, not the tool' — arguing openness is the only stable long-term strategy for tool economics.",
-    links: [
-      { label: 'GitHub — MeRezaRezaei/open-tool-economics', url: 'https://github.com/MeRezaRezaei/open-tool-economics' },
-      { label: 'Project site', url: 'https://merezarezaei.github.io/open-tool-economics/' },
-    ],
+      "Economics research project — 'The Missing Key: the path, not the tool' — arguing openness is the only stable long-term strategy for tool economics.",
+    links: [],
     skills: ['Economics', 'Research', 'Writing'],
   },
   {
@@ -253,11 +250,11 @@ export const projects: Project[] = [
     skills: ['Laravel', 'Qdrant', 'Meilisearch', 'Semantic Search'],
   },
   {
-    title: 'phrase — Proof-First Language Interpreter (open source)',
+    title: 'phrase — Proof-First Language Interpreter (private)',
     summary:
       'A proof-first programming language — it runs only what it can prove; built in Go with a lexer, gate evaluator and proof-first execution model.',
-    links: [{ label: 'GitHub — MeRezaRezaei/phrase', url: 'https://github.com/MeRezaRezaei/phrase' }],
-    skills: ['Go', 'Compilers & Interpreters', 'Open Source'],
+    links: [],
+    skills: ['Go', 'Compilers & Interpreters'],
   },
 ]
 

@@ -43,22 +43,21 @@ describe('ProjectsSection', () => {
     for (const title of [
       'pubg-sell.ir — Production Laravel Marketplace',
       'teleframe — Telegram Engine & Framework (open source)',
-      'open-tool-economics (open source, research)',
+      'open-tool-economics (research)',
       'lawsearch — Legal Semantic Search (private)',
-      'phrase — Proof-First Language Interpreter (open source)',
+      'phrase — Proof-First Language Interpreter (private)',
     ]) {
       expect(titles).toContain(title)
     }
   })
 
-  it('renders the phrase card with its GitHub link', () => {
+  it('renders the phrase card as private, with no public links', () => {
     const phraseCard = wrapper
       .findAll('article.card')
-      .find((card) => card.find('h3.card-title').text() === 'phrase — Proof-First Language Interpreter (open source)')
+      .find((card) => card.find('h3.card-title').text() === 'phrase — Proof-First Language Interpreter (private)')
     expect(phraseCard).toBeDefined()
-    const link = phraseCard!.find('a[href="https://github.com/MeRezaRezaei/phrase"]')
-    expect(link.exists()).toBe(true)
-    expect(link.attributes('href')).toBe('https://github.com/MeRezaRezaei/phrase')
+    expect(phraseCard!.find('.project-private').text()).toBe('Private')
+    expect(phraseCard!.findAll('a')).toHaveLength(0)
   })
 
   it('links to all four MySQL bug reports, EconoVerse and MenuDigi', () => {
@@ -80,8 +79,6 @@ describe('ProjectsSection', () => {
     const hrefs = wrapper.findAll('a').map((a) => a.attributes('href'))
     expect(hrefs).toContain('https://pubg-sell.ir')
     expect(hrefs).toContain('https://github.com/MeRezaRezaei/teleframe')
-    expect(hrefs).toContain('https://github.com/MeRezaRezaei/open-tool-economics')
-    expect(hrefs).toContain('https://merezarezaei.github.io/open-tool-economics/')
   })
 
   it('shows a Private indicator for the empty-links entry without crashing', () => {
@@ -124,27 +121,26 @@ describe('ProjectsSection', () => {
   })
 
   it('omits stars and updated chips when a repo has no stars or update date', () => {
-    githubLive.set('phrase', {
-      name: 'phrase',
+    githubLive.set('teleframe', {
+      name: 'teleframe',
       description: null,
-      language: 'Go',
+      language: 'PHP',
       stars: 0,
       updatedAt: null,
-      htmlUrl: 'https://github.com/MeRezaRezaei/phrase',
+      htmlUrl: 'https://github.com/MeRezaRezaei/teleframe',
     })
     const wrapper = mount(ProjectsSection)
     const card = wrapper
       .findAll('article.card')
-      .find((c) => c.find('h3.card-title').text().includes('phrase'))
+      .find((c) => c.find('h3.card-title').text().includes('teleframe'))
     expect(card).toBeDefined()
-    expect(card!.find('.live-badge-language').text()).toBe('Go')
+    expect(card!.find('.live-badge-language').text()).toBe('PHP')
     expect(card!.find('.live-badge-stars').exists()).toBe(false)
     expect(card!.find('.live-badge-updated').exists()).toBe(false)
   })
 
   it('renders no live badges for lawsearch when no live entry exists', () => {
     githubLive.delete('teleframe')
-    githubLive.delete('phrase')
     const wrapper = mount(ProjectsSection)
     const card = wrapper
       .findAll('article.card')

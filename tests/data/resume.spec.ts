@@ -94,17 +94,16 @@ describe('resume data', () => {
       'Operated on a 3-node Ubuntu 24.04 cluster',
     )
     expect(titles).toContain('teleframe — Telegram Engine & Framework (open source)')
-    expect(titles).toContain('open-tool-economics (open source, research)')
+    expect(titles).toContain('open-tool-economics (research)')
     expect(titles).toContain('lawsearch — Legal Semantic Search (private)')
   })
 
-  it('includes the phrase proof-first language interpreter entry with its GitHub link', () => {
+  it('includes the phrase proof-first language interpreter entry as a private project', () => {
     const phrase = projects.find(
-      (p) => p.title === 'phrase — Proof-First Language Interpreter (open source)',
+      (p) => p.title === 'phrase — Proof-First Language Interpreter (private)',
     )
     expect(phrase).toBeDefined()
-    expect(phrase!.links).toHaveLength(1)
-    expect(phrase!.links![0].url).toBe('https://github.com/MeRezaRezaei/phrase')
+    expect(phrase!.links).toEqual([])
     expect(phrase!.skills).toContain('Go')
   })
 
