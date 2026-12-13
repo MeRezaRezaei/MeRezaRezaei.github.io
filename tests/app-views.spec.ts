@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import App from '../src/App.vue'
 import WorldView from '../src/components/WorldView.vue'
@@ -7,6 +8,7 @@ import { setCriterion, setPersona } from '../src/lib/persona'
 function resetState(): void {
   setCriterion(null)
   setPersona(null)
+  window.history.replaceState(null, '', '#/')
 }
 
 describe('App views (gateway → world → resume)', () => {
@@ -48,6 +50,23 @@ describe('App views (gateway → world → resume)', () => {
     expect((resume.element as HTMLElement).style.display).not.toBe('none')
     expect(wrapper.find('section#evidence').exists()).toBe(true)
     expect(wrapper.find('section#research').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('deep-links straight to a resume scene from the hash', async () => {
+    window.history.replaceState(null, '', '#/resume/evidence')
+    const wrapper = mount(App)
+    await nextTick()
+    const resume = wrapper.get('.view-resume')
+    expect((resume.element as HTMLElement).style.display).not.toBe('none')
+    expect(wrapper.findAll('button.deck-dot')[7].attributes('aria-current')).toBe('true')
+    wrapper.unmount()
+  })
+
+  it('updates the URL when entering a world (pushState for Back)', async () => {
+    const wrapper = mount(App)
+    await wrapper.get('button.gateway-world--economy').trigger('click')
+    expect(window.location.hash).toBe('#/economy')
     wrapper.unmount()
   })
 

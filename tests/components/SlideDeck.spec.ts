@@ -29,6 +29,9 @@ describe('SlideDeck', () => {
     await wrapper.findAll('button.deck-dot')[2].trigger('click')
     expect(wrapper.findAll('button.deck-dot')[2].attributes('aria-current')).toBe('true')
     expect(wrapper.findAll('.slide')[2].attributes('aria-hidden')).toBe('false')
+    // Inactive slides are inert: not focusable, not in the a11y tree.
+    expect(wrapper.findAll('.slide')[0].attributes('inert')).toBeDefined()
+    expect(wrapper.findAll('.slide')[2].attributes('inert')).toBeUndefined()
     wrapper.unmount()
   })
 

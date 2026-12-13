@@ -6,10 +6,16 @@ import { useResumeContent } from '../i18n'
 import { registerDeckGoTo, unregisterDeckGoTo } from '../lib/scroll'
 import type { SwiperLike } from '../lib/swiper-types'
 
-const props = withDefaults(defineProps<{ active?: boolean; slideCount?: number }>(), {
-  active: true,
-  slideCount: 0,
-})
+const props = withDefaults(
+  defineProps<{ active?: boolean; slideCount?: number; initialIndex?: number }>(),
+  {
+    active: true,
+    slideCount: 0,
+    initialIndex: 0,
+  },
+)
+
+const emit = defineEmits<{ 'slide-change': [{ index: number; slideId: string }] }>()
 
 const content = useResumeContent()
 const containerRef = ref<HTMLElement | null>(null)
@@ -33,8 +39,18 @@ function prefersReducedMotion(): boolean {
 
 function syncA11y(): void {
   containerRef.value?.querySelectorAll('.slide').forEach((slide, index) => {
-    slide.setAttribute('aria-hidden', index === activeIndex.value ? 'false' : 'true')
+    const isActive = index === activeIndex.value
+    slide.setAttribute('aria-hidden', isActive ? 'false' : 'true')
+    // Inactive slides must not be tabbable (WCAG focus-not-obscured/hidden).
+    ;(slide as HTMLElement).inert = !isActive
+    slide.toggleAttribute('inert', !isActive)
   })
+}
+
+function emitSlideChange(): void {
+  const slides = containerRef.value?.querySelectorAll('.slide') ?? []
+  const active = slides[activeIndex.value] as HTMLElement | undefined
+  emit('slide-change', { index: activeIndex.value, slideId: active?.dataset.slideId ?? '' })
 }
 
 function goTo(index: number): void {
@@ -63,12 +79,21 @@ function prev(): void {
 function onSwiper(swiper: SwiperLike): void {
   swiperRef.value = swiper
   registerDeckGoTo(goTo)
+  if (props.initialIndex > 0) {
+    activeIndex.value = props.initialIndex
+    try {
+      swiper.slideTo(props.initialIndex, 0)
+    } catch {
+      // Swiper settles on its next update cycle.
+    }
+  }
   syncA11y()
 }
 
 function onSlideChange(swiper: SwiperLike): void {
   activeIndex.value = swiper.activeIndex
   syncA11y()
+  emitSlideChange()
 }
 
 watch(
@@ -284,6 +309,10 @@ onBeforeUnmount(() => {
   overflow-x: hidden;
   scrollbar-width: none;
   padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 4.5rem;
+  /* Focus-not-obscured (WCAG 2.2 AA): keep focused content clear of the
+     persistent jump buttons (top) and dots pill (bottom). */
+  scroll-padding-top: 4rem;
+  scroll-padding-bottom: 5.5rem;
 }
 
 .deck :deep(.slide-scroll::-webkit-scrollbar) {
