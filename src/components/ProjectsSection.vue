@@ -280,6 +280,13 @@ function nextProject(): void {
   gap: 0.6rem;
 }
 
+/* Keep clear of the deck's own prev/next arrows at the stage edges. */
+@media (min-width: 761px) {
+  .projects-wrap {
+    padding-inline-end: 3.25rem;
+  }
+}
+
 .project-step {
   width: 48px;
   height: 48px;
