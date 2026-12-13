@@ -195,4 +195,8 @@ const reporter = mysqlReporterUrl()
 .research-repository {
   margin: 0;
 }
+
+.research-repository a {
+  overflow-wrap: anywhere;
+}
 </style>

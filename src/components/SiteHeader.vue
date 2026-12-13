@@ -335,7 +335,7 @@ function scrollToIdFromHero(id: string): void {
 
       <button type="button" class="scroll-hint hero-fade" @click="scrollToIdFromHero('about')">
         {{ content.ui.scrollHint }}
-        <span class="scroll-hint-chevron" aria-hidden="true">⌄</span>
+        <span class="scroll-hint-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></span>
       </button>
     </div>
     <div class="marquee" dir="ltr" aria-hidden="true">
@@ -799,6 +799,12 @@ function scrollToIdFromHero(id: string): void {
 .scroll-hint-chevron {
   display: inline-block;
   animation: chevron-bounce 1.8s ease-in-out infinite;
+}
+
+.scroll-hint-chevron svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
 @keyframes chevron-bounce {
