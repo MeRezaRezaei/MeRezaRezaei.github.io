@@ -310,6 +310,12 @@ onBeforeUnmount(() => {
   z-index: 5;
   display: flex;
   gap: 0.15rem;
+  padding: 0 0.5rem;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .deck-dot {

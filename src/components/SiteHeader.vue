@@ -344,6 +344,9 @@ function scrollToAbout(): void {
 
 <style scoped>
 .site-header {
+  /* Hero is always dark: derive a lightened accent for text on it so both
+     color schemes and both criteria palettes keep AA contrast. */
+  --hero-accent-text: color-mix(in srgb, var(--accent) 45%, #ffffff);
   position: relative;
   overflow: hidden;
   margin: 0 -1.25rem 2.5rem;
@@ -353,7 +356,7 @@ function scrollToAbout(): void {
   justify-content: center;
   background-color: #0f172a;
   background-image:
-    radial-gradient(720px 420px at 85% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    radial-gradient(720px 420px at 85% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
     linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
   background-size:
@@ -380,7 +383,7 @@ function scrollToAbout(): void {
 .orb {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 32%, transparent), transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
   pointer-events: none;
 }
 
@@ -414,7 +417,7 @@ function scrollToAbout(): void {
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: var(--accent-dark);
+  color: var(--hero-accent-text);
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   border: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
   border-radius: 8px;
@@ -460,7 +463,7 @@ function scrollToAbout(): void {
   min-height: 1.6em;
   font-size: clamp(1.3rem, 3vw, 1.8rem);
   font-weight: 700;
-  color: var(--accent-dark);
+  color: var(--hero-accent-text);
 }
 
 .typed-caret {
@@ -696,13 +699,13 @@ html[dir='rtl'] .proof-strip-label {
   font-family: 'JetBrains Mono', Vazirmatn, monospace;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent-dark);
+  color: var(--hero-accent-text);
   text-decoration: none;
   min-height: 44px;
 }
 
 .proof-link:hover {
-  color: var(--accent);
+  color: var(--hero-accent-text);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -753,7 +756,7 @@ html[dir='rtl'] .proof-strip-label {
   font-size: 1.8rem;
   font-weight: 700;
   line-height: 1.1;
-  color: var(--accent-dark);
+  color: var(--hero-accent-text);
 }
 
 .hero-stat-label {

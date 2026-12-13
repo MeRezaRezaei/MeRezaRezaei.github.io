@@ -69,12 +69,12 @@ function go(id: string): void {
 .map-node {
   font: inherit;
   font-family: 'JetBrains Mono', Vazirmatn, monospace;
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   font-weight: 600;
   min-height: 48px;
   display: inline-flex;
   align-items: center;
-  padding: 0.8rem 1.35rem;
+  padding: 0.7rem 1.05rem;
   color: var(--text);
   background: var(--chip-bg);
   border: 2px solid var(--border);
