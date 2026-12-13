@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { usePreferredReducedMotion } from '@vueuse/core'
 import gsap from 'gsap'
+import { Flip } from 'gsap/Flip'
 import SectionShell from './SectionShell.vue'
 import { useResumeContent } from '../i18n'
 import type { SkillGroup } from '../i18n/types'
@@ -37,6 +38,31 @@ const visibleGroups = computed(() =>
     ? content.value.skillGroups.filter((group) => group.title === activeGroup.value)
     : content.value.skillGroups,
 )
+
+// MASTER motion preset (Complex): GSAP Flip shared-element reflow when the
+// filter changes the panel set; final state renders immediately if skipped.
+async function selectGroup(value: string | null): Promise<void> {
+  if (activeGroup.value === value) return
+  if (prefersReducedMotion.value) {
+    activeGroup.value = value
+    return
+  }
+  ensureGsapPlugins()
+  let state: ReturnType<typeof Flip.getState> | undefined
+  try {
+    state = Flip.getState('.skill-group')
+  } catch {
+    state = undefined
+  }
+  activeGroup.value = value
+  await nextTick()
+  if (!state) return
+  try {
+    Flip.from(state, { duration: 0.55, ease: 'expo.inOut', absolute: true, nested: true, stagger: 0.05 })
+  } catch {
+    // Final state is already rendered; skipping the transition is safe.
+  }
+}
 
 function chipDelay(groupIndex: number, skillIndex: number): string {
   return `${groupIndex * 140 + skillIndex * 40}ms`
@@ -82,7 +108,7 @@ onUnmounted(() => {
           class="skill-tab"
           :class="{ active: activeGroup === tab.value }"
           :aria-pressed="activeGroup === tab.value"
-          @click="activeGroup = tab.value"
+          @click="selectGroup(tab.value)"
         >
           {{ tab.label }}
         </button>
@@ -139,9 +165,10 @@ onUnmounted(() => {
   font-weight: 600;
   color: var(--text-muted);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.4rem 1.05rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 1.2rem;
+  min-height: 44px;
   cursor: pointer;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
     transform 0.2s ease;
@@ -154,10 +181,10 @@ onUnmounted(() => {
 }
 
 .skill-tab.active {
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-  border-color: transparent;
-  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.32);
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
 }
 
 .skill-grid {
@@ -168,7 +195,7 @@ onUnmounted(() => {
 
 .skill-group {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 1.25rem 1.5rem;
@@ -195,10 +222,10 @@ onUnmounted(() => {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 11px;
-  color: #fff;
+  border-radius: 6px;
+  color: var(--on-accent);
   background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.35);
+  box-shadow: var(--shadow);
 }
 
 .skill-group h3 {
@@ -221,7 +248,7 @@ onUnmounted(() => {
   height: 100%;
   width: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent-dark), var(--accent), #38bdf8);
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
   transform-origin: left center;
 }
 
@@ -240,9 +267,9 @@ onUnmounted(() => {
 
 .skill-item {
   background: var(--chip-bg);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   color: var(--accent-dark);
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 0.84rem;
   padding: 0.22rem 0.7rem;
   max-width: 100%;
@@ -253,7 +280,7 @@ onUnmounted(() => {
 .skill-item:hover {
   transform: translateY(-2px);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .skill-featured {

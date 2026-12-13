@@ -55,8 +55,8 @@ const repos = liveReposForStrip()
   gap: 0.4rem;
   padding: 0.95rem 1.1rem;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }

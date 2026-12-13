@@ -8,9 +8,11 @@ const css = readFileSync(resolve(root, 'src/assets/main.css'), 'utf8')
 const html = readFileSync(resolve(root, 'index.html'), 'utf8')
 
 describe('theme tokens', () => {
-  it('defines a dark mode block overriding --bg', () => {
-    expect(css).toContain('@media (prefers-color-scheme: dark)')
+  it('is dark-first with the ui-ux-pro-max MASTER palette plus a light alternative', () => {
     expect(css).toContain('--bg: #0f172a')
+    expect(css).toContain('--accent: #22c55e')
+    expect(css).toContain('@media (prefers-color-scheme: light)')
+    expect(css).toContain('--accent: #15803d')
   })
 
   it('defines a print stylesheet', () => {

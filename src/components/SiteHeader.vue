@@ -175,12 +175,6 @@ function initHeroAnimations(): void {
         ease: 'none',
         scrollTrigger: { trigger: '.site-header', start: 'top top', end: 'bottom top', scrub: true },
       })
-      gsap.to('.hero-copy', {
-        y: -36,
-        opacity: 0.35,
-        ease: 'none',
-        scrollTrigger: { trigger: '.site-header', start: 'top top', end: 'bottom top', scrub: true },
-      })
       gsap.to('.hero-visual', {
         y: 44,
         ease: 'none',
@@ -363,19 +357,16 @@ function scrollToIdFromHero(id: string): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--accent-dark), var(--accent) 55%, #2563eb, #0ea5e9);
-  background-size: 220% 220%;
-  color: #fff;
-  animation: hero-gradient-shift 14s ease-in-out infinite alternate;
-}
-
-@keyframes hero-gradient-shift {
-  0% {
-    background-position: 0% 40%;
-  }
-  100% {
-    background-position: 90% 60%;
-  }
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(720px 420px at 85% -10%, rgba(34, 197, 94, 0.18), transparent 60%),
+    linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size:
+    auto,
+    44px 44px,
+    44px 44px;
+  color: #f8fafc;
 }
 
 .particle-wrap {
@@ -406,7 +397,7 @@ function scrollToIdFromHero(id: string): void {
 .orb {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.32), rgba(34, 197, 94, 0) 70%);
   pointer-events: none;
 }
 
@@ -440,10 +431,10 @@ function scrollToIdFromHero(id: string): void {
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: #dbeafe;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+  border: 2px solid rgba(34, 197, 94, 0.45);
+  border-radius: 8px;
 }
 
 .hero-badge-dot {
@@ -486,7 +477,7 @@ function scrollToIdFromHero(id: string): void {
   min-height: 1.6em;
   font-size: clamp(1.3rem, 3vw, 1.8rem);
   font-weight: 700;
-  color: #7dd3fc;
+  color: #4ade80;
 }
 
 .typed-caret {
@@ -521,8 +512,8 @@ function scrollToIdFromHero(id: string): void {
   max-width: 52ch;
   font-size: 0.98rem;
   line-height: 1.5;
-  color: #dbeafe;
-  opacity: 0.92;
+  color: #94a3b8;
+  opacity: 1;
 }
 
 .hero-ctas {
@@ -541,31 +532,32 @@ function scrollToIdFromHero(id: string): void {
   font: inherit;
   font-size: 0.98rem;
   font-weight: 700;
-  border-radius: 999px;
-  padding: 0.7rem 1.6rem;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  min-height: 48px;
   cursor: pointer;
-  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .btn-primary {
-  color: var(--accent-dark);
-  background: #fff;
-  border: 1px solid transparent;
-  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.3);
+  color: #0f172a;
+  background: #22c55e;
+  border: 2px solid #22c55e;
+  box-shadow: 6px 6px 0 rgba(34, 197, 94, 0.35);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.42);
+  box-shadow: 9px 9px 0 rgba(34, 197, 94, 0.45);
 }
 
 .btn-ghost {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #f8fafc;
+  background: transparent;
+  border: 2px solid #475569;
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(34, 197, 94, 0.14);
 }
 
 .hero-stats {
@@ -579,12 +571,10 @@ function scrollToIdFromHero(id: string): void {
 }
 
 .hero-stat {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 16px;
+  background: #1b2336;
+  border: 2px solid #475569;
+  border-radius: 6px;
   padding: 0.7rem 1.3rem;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .hero-stat-visual {
@@ -598,12 +588,12 @@ function scrollToIdFromHero(id: string): void {
   font-size: 1.8rem;
   font-weight: 700;
   line-height: 1.1;
-  text-shadow: 0 1px 8px rgba(15, 23, 42, 0.3);
+  color: #4ade80;
 }
 
 .hero-stat-label {
   font-size: 0.82rem;
-  color: #dbeafe;
+  color: #94a3b8;
 }
 
 .sr-only {
@@ -627,21 +617,24 @@ function scrollToIdFromHero(id: string): void {
 }
 
 .academic-profiles a {
-  color: #fff;
+  color: #f8fafc;
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
+  border: 2px solid #475569;
+  background: transparent;
+  border-radius: 8px;
   padding: 0.35rem 1rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .academic-profiles a:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(34, 197, 94, 0.16);
   transform: translateY(-1px);
-  color: #fff;
+  color: #f8fafc;
 }
 
 /* --- Architecture visual panel --- */
@@ -652,13 +645,11 @@ function scrollToIdFromHero(id: string): void {
 }
 
 .hero-visual {
-  background: rgba(2, 6, 23, 0.45);
-  border: 1px solid rgba(125, 211, 252, 0.35);
-  border-radius: 20px;
+  background: #1b2336;
+  border: 2px solid #475569;
+  border-radius: 6px;
   padding: 1rem 1.1rem 0.6rem;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+  box-shadow: 10px 10px 0 rgba(34, 197, 94, 0.25);
 }
 
 .hero-visual-head {
@@ -693,7 +684,7 @@ function scrollToIdFromHero(id: string): void {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #bae6fd;
+  color: #94a3b8;
 }
 
 .arch-diagram {
@@ -704,7 +695,7 @@ function scrollToIdFromHero(id: string): void {
 
 .arch-diagram .flow-path {
   fill: none;
-  stroke: rgba(125, 211, 252, 0.65);
+  stroke: rgba(74, 222, 128, 0.8);
   stroke-width: 2;
   stroke-dasharray: 6 8;
   animation: flow-dash 1.1s linear infinite;
@@ -717,31 +708,31 @@ function scrollToIdFromHero(id: string): void {
 }
 
 .arch-diagram .node rect {
-  fill: rgba(255, 255, 255, 0.07);
-  stroke: rgba(186, 230, 253, 0.45);
-  stroke-width: 1.5;
+  fill: rgba(15, 23, 42, 0.55);
+  stroke: #475569;
+  stroke-width: 2;
 }
 
 .arch-diagram .node-accent rect {
-  fill: rgba(56, 189, 248, 0.18);
-  stroke: rgba(125, 211, 252, 0.85);
+  fill: rgba(34, 197, 94, 0.16);
+  stroke: #22c55e;
 }
 
 .arch-diagram .node-service rect {
-  fill: rgba(255, 255, 255, 0.045);
+  fill: rgba(15, 23, 42, 0.35);
 }
 
 .arch-diagram .node text {
-  fill: #e0f2fe;
+  fill: #f8fafc;
   font-size: 15px;
   font-weight: 600;
   text-anchor: middle;
-  font-family: 'Space Grotesk', Vazirmatn, Inter, sans-serif;
+  font-family: 'JetBrains Mono', Vazirmatn, monospace;
 }
 
 .arch-diagram .node-service text {
   font-size: 13.5px;
-  fill: #bae6fd;
+  fill: #94a3b8;
 }
 
 .hero-chip {
@@ -753,13 +744,11 @@ function scrollToIdFromHero(id: string): void {
   padding: 0.45rem 0.95rem;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #e0f2fe;
-  background: rgba(2, 6, 23, 0.72);
-  border: 1px solid rgba(125, 211, 252, 0.5);
-  border-radius: 999px;
-  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.5);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  color: #f8fafc;
+  background: #0f172a;
+  border: 2px solid #22c55e;
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 rgba(34, 197, 94, 0.3);
   white-space: nowrap;
 }
 
@@ -789,11 +778,12 @@ function scrollToIdFromHero(id: string): void {
   margin: 2.4rem auto 0;
   font: inherit;
   font-size: 0.9rem;
-  color: #dbeafe;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
+  color: #cbd5e1;
+  background: #1b2336;
+  border: 2px solid #475569;
+  border-radius: 8px;
   padding: 0.5rem 1.25rem;
+  min-height: 44px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -802,7 +792,7 @@ function scrollToIdFromHero(id: string): void {
 }
 
 .scroll-hint:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(34, 197, 94, 0.16);
   transform: translateY(2px);
 }
 
@@ -846,7 +836,7 @@ function scrollToIdFromHero(id: string): void {
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: rgba(219, 234, 254, 0.85);
+  color: #94a3b8;
 }
 
 @keyframes marquee-scroll {

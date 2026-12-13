@@ -107,7 +107,7 @@ const reporter = mysqlReporterUrl()
 }
 
 .research-featured {
-  border: 1px solid var(--accent);
+  border: 2px solid var(--accent);
   padding: 1.5rem 1.75rem;
   background: linear-gradient(
     135deg,

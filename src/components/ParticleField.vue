@@ -60,7 +60,7 @@ function draw(): void {
     if (particle.x < 0 || particle.x > width) particle.vx *= -1
     if (particle.y < 0 || particle.y > height) particle.vy *= -1
   }
-  ctx.strokeStyle = 'rgba(191, 219, 254, 0.16)'
+  ctx.strokeStyle = 'rgba(74, 222, 128, 0.16)'
   ctx.lineWidth = 1
   for (let i = 0; i < particles.length; i++) {
     const a = particles[i]
@@ -87,7 +87,7 @@ function draw(): void {
     }
   }
   ctx.globalAlpha = 1
-  ctx.fillStyle = 'rgba(219, 234, 254, 0.85)'
+  ctx.fillStyle = 'rgba(187, 247, 208, 0.9)'
   for (const particle of particles) {
     ctx.beginPath()
     ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2)

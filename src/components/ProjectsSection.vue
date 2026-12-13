@@ -121,7 +121,7 @@ const projectEntries = computed(() =>
   position: absolute;
   top: 0.85rem;
   inset-inline-end: 1.3rem;
-  font-family: 'Space Grotesk', Vazirmatn, sans-serif;
+  font-family: 'JetBrains Mono', Vazirmatn, monospace;
   font-size: 2.6rem;
   font-weight: 700;
   line-height: 1;

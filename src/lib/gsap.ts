@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Flip } from 'gsap/Flip'
 
 let registered = false
 
@@ -12,11 +13,11 @@ let registered = false
 export function ensureGsapPlugins(): void {
   if (registered) return
   try {
-    gsap.registerPlugin(ScrollTrigger)
+    gsap.registerPlugin(ScrollTrigger, Flip)
     registered = true
   } catch {
     // Non-visual environment — animations stay disabled, content visible.
   }
 }
 
-export { gsap, ScrollTrigger }
+export { gsap, ScrollTrigger, Flip }

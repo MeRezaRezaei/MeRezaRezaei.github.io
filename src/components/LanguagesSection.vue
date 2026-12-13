@@ -25,8 +25,8 @@ const content = useResumeContent()
 
 .language-list li {
   background: var(--chip-bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
   padding: 0.55rem 1.4rem;
   font-size: 1.02rem;
   font-weight: 600;

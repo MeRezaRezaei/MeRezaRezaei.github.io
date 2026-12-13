@@ -110,8 +110,11 @@ function onNavClick(event: MouseEvent, href: string): void {
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.9rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 6px;
   white-space: nowrap;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
@@ -127,26 +130,26 @@ function onNavClick(event: MouseEvent, href: string): void {
   font: inherit;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-  border: 1px solid transparent;
-  border-radius: 999px;
-  padding: 0.35rem 1rem;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.65rem 1.3rem;
+  min-height: 44px;
   cursor: pointer;
   box-shadow: var(--shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .locale-toggle:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.1);
-  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
-  color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lift);
+  color: var(--on-accent);
 }
 
 .scroll-progress {
   height: 3px;
-  background: linear-gradient(90deg, var(--accent-dark), var(--accent), #38bdf8);
+  background: var(--accent);
   transform: scaleX(0);
 }
 
