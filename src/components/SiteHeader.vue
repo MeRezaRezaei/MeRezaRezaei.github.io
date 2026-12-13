@@ -106,31 +106,8 @@ const stats = computed(() => {
   ]
 })
 
-const displayedStats = ref<number[]>(stats.value.map(() => 0))
-const counterTweens: ReturnType<typeof gsap.to>[] = []
-
-function animateCounters(): void {
-  if (prefersReducedMotion.value) {
-    displayedStats.value = stats.value.map((stat) => stat.value)
-    return
-  }
-  try {
-    stats.value.forEach((stat, index) => {
-      const progress = { value: 0 }
-      counterTweens.push(gsap.to(progress, {
-        value: stat.value,
-        duration: 1.5,
-        delay: 0.9 + index * 0.12,
-        ease: 'power2.out',
-        onUpdate: () => {
-          displayedStats.value[index] = Math.round(progress.value)
-        },
-      }))
-    })
-  } catch {
-    displayedStats.value = stats.value.map((stat) => stat.value)
-  }
-}
+// (Stats values feed the proof strip count; the animated counters were
+// removed so the hero fits the fixed stage without internal scrolling.)
 
 // ---- Path cards ------------------------------------------------------------
 const svgAttrs =
@@ -201,19 +178,14 @@ function initHeroAnimations(): void {
 onMounted(() => {
   startTyping()
   initHeroAnimations()
-  animateCounters()
 })
 
 onUnmounted(() => {
   stopTyping()
-  counterTweens.forEach((tween) => tween.kill())
-  counterTweens.length = 0
   heroContext?.revert()
 })
 
-function scrollToAbout(): void {
-  scrollToId('about')
-}
+
 </script>
 
 <template>
@@ -305,15 +277,6 @@ function scrollToAbout(): void {
       </div>
 
       <div class="hero-meta-row">
-        <ul class="hero-stats">
-          <li v-for="(stat, index) in stats" :key="stat.label" class="hero-stat">
-            <span class="sr-only">{{ stat.value }} {{ stat.label }}</span>
-            <span class="hero-stat-visual" aria-hidden="true">
-              <strong>{{ displayedStats[index] }}</strong>
-              <span class="hero-stat-label">{{ stat.label }}</span>
-            </span>
-          </li>
-        </ul>
         <nav
           v-if="content.academicProfiles.length"
           :aria-label="content.ui.academicNavLabel"
@@ -331,10 +294,6 @@ function scrollToAbout(): void {
         </nav>
       </div>
 
-      <button type="button" class="scroll-hint hero-fade" @click="scrollToAbout">
-        {{ content.ui.scrollHint }}
-        <span class="scroll-hint-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></span>
-      </button>
     </div>
     <div class="marquee" dir="ltr" aria-hidden="true">
       <div class="marquee-track">

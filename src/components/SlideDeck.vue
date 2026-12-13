@@ -45,6 +45,26 @@ function syncA11y(): void {
     ;(slide as HTMLElement).inert = !isActive
     slide.toggleAttribute('inert', !isActive)
   })
+  updateAllScrollCues()
+}
+
+// Hidden-scrollbar scenes need a visible affordance: fade the bottom edge
+// while more content remains below (removed once scrolled to the end).
+function updateScrollCue(scroller: HTMLElement): void {
+  const scrollable = scroller.scrollHeight > scroller.clientHeight + 4
+  const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4
+  scroller.classList.toggle('is-scrollable', scrollable && !atBottom)
+}
+
+function updateAllScrollCues(): void {
+  containerRef.value
+    ?.querySelectorAll('.slide-scroll')
+    .forEach((el) => updateScrollCue(el as HTMLElement))
+}
+
+function onDeckScroll(event: Event): void {
+  const target = event.target as HTMLElement | null
+  if (target?.classList?.contains('slide-scroll')) updateScrollCue(target)
 }
 
 function emitSlideChange(): void {
@@ -165,6 +185,8 @@ function onGestureEnd(event: PointerEvent): void {
 
 function onWheel(event: WheelEvent): void {
   if (!props.active || swiperRef.value?.animating) return
+  // The Projects scene owns its vertical wheel (nested vertical Swiper).
+  if ((event.target as HTMLElement)?.closest?.('.projects-swiper')) return
   const dominant = Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX
   wheelAccum += dominant
   if (wheelTimer) clearTimeout(wheelTimer)
@@ -215,6 +237,7 @@ onBeforeUnmount(() => {
     @pointerdown="onGestureStart"
     @pointerup="onGestureEnd"
     @pointercancel="gestureStart = null"
+    @scroll="onDeckScroll"
   >
     <button
       type="button"
@@ -223,14 +246,6 @@ onBeforeUnmount(() => {
       @click="goTo(evidenceIndex())"
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
-    </button>
-    <button
-      type="button"
-      class="deck-jump deck-jump-start"
-      :aria-label="content.ui.jumpStart"
-      @click="goTo(0)"
-    >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
     </button>
     <Swiper
       class="deck-swiper"
@@ -319,6 +334,11 @@ onBeforeUnmount(() => {
   display: none;
 }
 
+.deck :deep(.slide-scroll.is-scrollable) {
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 2.5rem), transparent);
+}
+
 .deck :deep(.section) {
   margin-top: 0.75rem;
 }
@@ -354,10 +374,13 @@ onBeforeUnmount(() => {
 
 .deck-jump-proof {
   top: 0.9rem;
+  left: auto;
+  inset-inline-end: 0.9rem;
+  transform: none;
 }
 
-.deck-jump-start {
-  bottom: 4.4rem;
+.deck-jump-proof:hover {
+  transform: scale(1.06);
 }
 
 .deck-arrow {

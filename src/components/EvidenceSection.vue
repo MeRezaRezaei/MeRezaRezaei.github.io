@@ -86,6 +86,10 @@ function isDimmed(item: EvidenceItem): boolean {
   filter: saturate(0.35);
 }
 
+.evidence-card {
+  padding: 1.1rem 1.25rem;
+}
+
 .evidence-tags {
   display: flex;
   flex-wrap: wrap;
@@ -107,7 +111,8 @@ function isDimmed(item: EvidenceItem): boolean {
 .evidence-description {
   margin: 0;
   color: var(--text-muted);
-  line-height: 1.6;
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 
 .evidence-verify {

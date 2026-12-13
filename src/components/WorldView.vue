@@ -316,6 +316,9 @@ function onEdgeEnd(event: PointerEvent): void {
   height: 100%;
   overflow-y: auto;
   scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: 1.6rem 1.7rem;
   background: var(--surface);
   border: 2px solid var(--border);
