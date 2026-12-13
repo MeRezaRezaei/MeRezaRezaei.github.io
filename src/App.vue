@@ -56,7 +56,7 @@ function slideIndexForId(slideId: string | undefined): number {
   if (slideId === 'top') return 0
   if (slideId === 'map') return 1
   if (slideId === 'paths') return 2
-  if (slideId === 'contact') return RESUME_STRUCTURE.length + 3
+  if (slideId === 'contact') return RESUME_STRUCTURE.length + 2
   const index = RESUME_STRUCTURE.findIndex((section) => section.id === slideId)
   return index >= 0 ? index + 3 : 0
 }
@@ -188,7 +188,7 @@ onUnmounted(() => {
       <SlideDeck
         id="main-content"
         :active="view === 'resume'"
-        :slide-count="RESUME_STRUCTURE.length + 4"
+        :slide-count="RESUME_STRUCTURE.length + 3"
         :initial-index="initialSlideIndex"
         @slide-change="onDeckSlideChange"
       >
@@ -215,13 +215,10 @@ onUnmounted(() => {
         >
           <div class="slide-scroll">
             <component :is="slideComponents[section.kind]" />
+            <SiteFooter v-if="section.id === 'languages'" />
           </div>
         </SwiperSlide>
-        <SwiperSlide class="slide" data-slide-id="contact">
-          <div class="slide-scroll">
-            <SiteFooter />
-          </div>
-        </SwiperSlide>
+
       </SlideDeck>
     </div>
   </div>

@@ -323,7 +323,7 @@ onBeforeUnmount(() => {
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
-  padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 4.5rem;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem) 4.5rem;
   /* Focus-not-obscured (WCAG 2.2 AA): keep focused content clear of the
      persistent jump buttons (top) and dots pill (bottom). */
   scroll-padding-top: 4rem;
@@ -352,7 +352,24 @@ onBeforeUnmount(() => {
    the fixed stage without internal scrolling at desktop heights. */
 .deck :deep(.education-grid .card),
 .deck :deep(.timeline-card) {
-  padding: 0.95rem 1.15rem;
+  padding: 0.85rem 1.05rem;
+}
+
+.deck :deep(.education-grid .card-title) {
+  font-size: 1rem;
+}
+
+.deck :deep(.education-grid .meta) {
+  font-size: 0.82rem;
+}
+
+.deck :deep(.education-grid p),
+.deck :deep(.timeline-card p) {
+  font-size: 0.92rem;
+}
+
+.deck :deep([data-slide-id='languages'] .site-footer) {
+  margin-top: 2rem;
 }
 
 @media (max-width: 760px) {

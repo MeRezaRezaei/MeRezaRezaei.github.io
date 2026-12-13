@@ -281,9 +281,9 @@ html[dir='rtl'] .persona-title {
 .need-row {
   display: grid;
   grid-template-columns: 1.7fr 0.6fr;
-  gap: 1.25rem;
+  gap: 1rem;
   align-items: start;
-  padding: 1.3rem 1.4rem;
+  padding: 1rem 1.15rem;
   background: var(--surface);
   border: 2px solid var(--border);
   border-inline-start: 6px solid var(--card-accent);
@@ -307,16 +307,22 @@ html[dir='rtl'] .persona-title {
 }
 
 .need-title {
-  margin: 0 0 0.55rem;
-  font-size: 1.18rem;
-  line-height: 1.4;
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .need-why {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.7rem;
   color: var(--text-muted);
-  line-height: 1.65;
+  font-size: 0.95rem;
+  line-height: 1.55;
   max-width: 68ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .need-why-kicker {

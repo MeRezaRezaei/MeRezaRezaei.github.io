@@ -118,7 +118,7 @@ function nextEvidence(): void {
 }
 
 .evidence-swiper {
-  height: clamp(430px, 62svh, 620px);
+  height: clamp(420px, 58svh, 540px);
   width: 100%;
   min-width: 0;
 }

@@ -14,6 +14,14 @@ const content = useResumeContent()
 </template>
 
 <style scoped>
+/* Scene-filling layout: vertically centered in its fixed stage. */
+.section {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .language-list {
   display: flex;
   flex-wrap: wrap;
@@ -27,8 +35,8 @@ const content = useResumeContent()
   background: var(--chip-bg);
   border: 2px solid var(--border);
   border-radius: 6px;
-  padding: 0.55rem 1.4rem;
-  font-size: 1.02rem;
+  padding: 0.8rem 1.9rem;
+  font-size: 1.25rem;
   font-weight: 600;
   transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
