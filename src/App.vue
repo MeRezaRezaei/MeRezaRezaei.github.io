@@ -42,7 +42,7 @@ function openResume(): void {
   nextTick(() => {
     scrollToId('top')
     try {
-      registerGsap()
+      ensureGsapPlugins()
       ScrollTrigger.refresh()
     } catch {
       // ScrollTrigger measurements settle on resize/scroll in gsap itself.
