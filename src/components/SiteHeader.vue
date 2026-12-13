@@ -356,7 +356,7 @@ function scrollToAbout(): void {
   justify-content: center;
   background-color: #0f172a;
   background-image:
-    radial-gradient(720px 420px at 85% -10%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
+    radial-gradient(720px 420px at 85% -10%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 60%),
     linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
   background-size:
@@ -383,7 +383,7 @@ function scrollToAbout(): void {
 .orb {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%);
   pointer-events: none;
 }
 
