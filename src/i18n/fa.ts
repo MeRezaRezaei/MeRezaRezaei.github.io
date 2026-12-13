@@ -1,4 +1,6 @@
-import type { ResumeContent } from './types'
+// Language DTO (Persian values) — implements the structural contract in
+// src/dto/structure.ts. Structure and values evolve independently.
+import type { ResumeContent } from '../dto/structure'
 
 export const fa: ResumeContent = {
   profile: {
@@ -97,6 +99,9 @@ export const fa: ResumeContent = {
     mapNeed: 'نیازتان را در آینه ببینید',
     mapProof: 'شاهد را بررسی کنید',
     mapInteract: 'تعامل کنید',
+    slidePrev: 'اسلاید قبلی',
+    slideNext: 'اسلاید بعدی',
+    slideTo: 'رفتن به اسلاید',
   },
   criteria: [
     {

@@ -6,7 +6,7 @@ const content = useResumeContent()
 </script>
 
 <template>
-  <SectionShell id="about" index="01" :title="content.ui.about" :question="content.ui.qAbout">
+  <SectionShell id="about" :title="content.ui.about">
     <p class="about-text">{{ content.profile.summary }}</p>
     <h3 class="situation-title">{{ content.ui.situationFactsTitle }}</h3>
     <dl class="situation-grid">

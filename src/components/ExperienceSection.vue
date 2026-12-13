@@ -43,7 +43,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <SectionShell id="experience" index="07" :title="content.ui.experience" :question="content.ui.qExperience">
+  <SectionShell id="experience" :title="content.ui.experience">
     <div ref="rootRef" class="timeline">
       <span class="timeline-rail" aria-hidden="true"><span class="timeline-rail-fill" /></span>
       <EntryCard

@@ -19,7 +19,7 @@ function isDimmed(item: EvidenceItem): boolean {
 </script>
 
 <template>
-  <SectionShell id="evidence" index="05" :title="content.ui.evidence" :question="content.ui.qEvidence">
+  <SectionShell id="evidence" :title="content.ui.evidence">
     <div class="evidence-grid">
       <article
         v-for="(item, index) in content.evidenceItems"

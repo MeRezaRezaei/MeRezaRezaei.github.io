@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch, type Component } from 'vue'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import GatewayView from './components/GatewayView.vue'
 import WorldView from './components/WorldView.vue'
+import SlideDeck from './components/SlideDeck.vue'
 import SiteNav from './components/SiteNav.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteMap from './components/SiteMap.vue'
@@ -18,9 +19,10 @@ import EducationSection from './components/EducationSection.vue'
 import LanguagesSection from './components/LanguagesSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { useResumeContent } from './i18n'
+import { RESUME_STRUCTURE } from './dto/structure'
 import { destroySmoothScroll, initSmoothScroll, scrollToId } from './lib/scroll'
-import { usePersona } from './lib/persona'
 import { ensureGsapPlugins } from './lib/gsap'
+import { usePersona } from './lib/persona'
 
 const content = useResumeContent()
 const { activeCriterion } = usePersona()
@@ -32,6 +34,17 @@ const view = ref<AppView>(activeCriterion.value ? 'world' : 'gateway')
 watch(activeCriterion, (criterion) => {
   if (!criterion && view.value === 'world') view.value = 'gateway'
 })
+
+// The resume is a fixed-size stage: no page scroll (deck swaps instead).
+watch(
+  view,
+  (current) => {
+    document.documentElement.dataset.view = current
+    if (current === 'resume') destroySmoothScroll()
+    else initSmoothScroll()
+  },
+  { immediate: true },
+)
 
 function enterWorld(): void {
   view.value = 'world'
@@ -50,6 +63,21 @@ function openResume(): void {
   })
 }
 
+// DTO-driven rendering: the resume deck walks RESUME_STRUCTURE (the
+// language-free contract in src/dto/structure.ts) and maps each section
+// kind to its component. Adding/reordering screens is a structure edit.
+const slideComponents: Record<string, Component> = {
+  about: AboutSection,
+  skills: SkillsSection,
+  projects: ProjectsSection,
+  'github-activity': GitHubActivity,
+  evidence: EvidenceSection,
+  research: ResearchSection,
+  experience: ExperienceSection,
+  education: EducationSection,
+  languages: LanguagesSection,
+}
+
 onMounted(() => {
   initSmoothScroll()
 })
@@ -66,21 +94,38 @@ onUnmounted(() => {
     <WorldView v-else-if="view === 'world'" @back="view = 'gateway'" @resume="openResume" />
     <div v-show="view === 'resume'" class="view-resume">
       <SiteNav />
-      <SiteHeader />
-      <main id="main-content">
-        <SiteMap />
-        <CriteriaPaths />
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <GitHubActivity />
-        <EvidenceSection />
-        <ResearchSection />
-        <ExperienceSection />
-        <EducationSection />
-        <LanguagesSection />
-      </main>
-      <SiteFooter />
+      <SlideDeck id="main-content" :active="view === 'resume'">
+        <div class="slide" data-slide-id="top">
+          <div class="slide-scroll">
+            <SiteHeader />
+          </div>
+        </div>
+        <div class="slide" data-slide-id="map">
+          <div class="slide-scroll">
+            <SiteMap />
+          </div>
+        </div>
+        <div class="slide" data-slide-id="paths">
+          <div class="slide-scroll">
+            <CriteriaPaths />
+          </div>
+        </div>
+        <div
+          v-for="section in RESUME_STRUCTURE"
+          :key="section.id"
+          class="slide"
+          :data-slide-id="section.id"
+        >
+          <div class="slide-scroll">
+            <component :is="slideComponents[section.kind]" />
+          </div>
+        </div>
+        <div class="slide" data-slide-id="contact">
+          <div class="slide-scroll">
+            <SiteFooter />
+          </div>
+        </div>
+      </SlideDeck>
     </div>
   </div>
 </template>

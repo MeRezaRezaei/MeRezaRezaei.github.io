@@ -1,4 +1,6 @@
-import type { ResumeContent } from './types'
+// Language DTO (English values) — implements the structural contract in
+// src/dto/structure.ts. Structure and values evolve independently.
+import type { ResumeContent } from '../dto/structure'
 
 export const en: ResumeContent = {
   profile: {
@@ -97,6 +99,9 @@ export const en: ResumeContent = {
     mapNeed: 'See your need mirrored',
     mapProof: 'Check the proof',
     mapInteract: 'Interact',
+    slidePrev: 'Previous slide',
+    slideNext: 'Next slide',
+    slideTo: 'Go to slide',
   },
   criteria: [
     {

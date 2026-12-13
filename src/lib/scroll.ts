@@ -42,10 +42,32 @@ export function destroySmoothScroll(): void {
   lenis = null
 }
 
+// ─── Slide-deck routing ─────────────────────────────────────────────────────
+// The resume deck registers a goTo(index) handler; scrollToId then routes
+// element targets to their slide instead of performing a native scroll.
+
+let deckGoToHandler: ((index: number) => void) | null = null
+
+export function registerDeckGoTo(handler: (index: number) => void): void {
+  deckGoToHandler = handler
+}
+
+export function unregisterDeckGoTo(handler: (index: number) => void): void {
+  if (deckGoToHandler === handler) deckGoToHandler = null
+}
+
 /** Smooth-scroll to an element id. Returns false when the id is unknown. */
 export function scrollToId(id: string): boolean {
   const el = document.getElementById(id)
   if (!el) return false
+  const slide = el.closest?.('.slide') as HTMLElement | null
+  if (slide && deckGoToHandler) {
+    const index = Number(slide.dataset.slideIndex)
+    if (Number.isFinite(index)) {
+      deckGoToHandler(index)
+      return true
+    }
+  }
   try {
     if (lenis) {
       lenis.scrollTo(el, { offset: -64, duration: 1.2 })
